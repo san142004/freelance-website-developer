@@ -1,0 +1,147 @@
+# Project Memory
+
+## 1. Project summary
+
+Royal Portfolio is a production-quality creative freelance web developer portfolio using Next.js, a Royal Black and Champagne Gold visual system, GSAP-led motion, optional Three.js enhancement, and a secure server-side inquiry flow.
+
+## 2. Confirmed decisions
+
+- Project name: Royal Portfolio
+- Visual identity: Royal Black + Champagne Gold
+- Primary background: `#080808`
+- Secondary background: `#191919`
+- Primary accent: `#C9A96E`
+- Light gold: `#E8D5AE`
+- Primary text: `#F5F1E8`
+- Secondary text: `#A3A3A3`
+- Decorative dark gold: `#806638`
+- Core framework: Next.js App Router, React, and TypeScript strict mode
+- Animation system: GSAP, ScrollTrigger, `@gsap/react`, and Lenis
+- 3D system: Three.js, React Three Fiber, and Drei
+- Email provider: Resend
+- Accessibility target: WCAG 2.2 AA
+- Phase 0 is documentation-only
+
+## 3. Proposed technical decisions
+
+- Tailwind CSS and semantic CSS custom properties
+- Zod for runtime validation
+- Vercel deployment
+- Lucide React icons
+- Vitest and React Testing Library
+- Playwright
+- Static-first content until a CMS is approved
+- A server-side Next.js contact endpoint
+
+These proposals require implementation-phase validation and are not deployment commitments.
+
+## 4. Current phase
+
+**Phase 5 — Premium Freelance Services and Interactive Service Showcase**
+
+## 5. Completed work
+
+- Workspace inspected
+- Reference website was accessible for high-level inspiration
+- Eight required planning documents created
+- Roadmap from Phase 0 through Phase 11 recorded
+- Personal and commercial placeholders identified
+- Phase 0 documentation and consistency verification completed
+- No application source or dependency manifests were found or created
+- Phase 1 application foundation initialized
+- Royal design tokens and reusable UI primitives implemented
+- Development design-system route implemented
+- Unit and browser test infrastructure implemented
+- Production build and route verification completed
+- Installed: Next.js 16.5.0, React 19.3.1, Tailwind CSS 4.3.3, TypeScript 5, Vitest 3.2.7, Playwright 1.65.2, Lucide React 1.87.0
+- Installed: GSAP 3.15.1, `@gsap/react` 2.1.2, and Lenis 1.3.30
+- Added one coordinated Lenis/GSAP ticker scroll system
+- Added lifecycle-safe preloader, header, fullscreen menu, custom cursor, magnetic primitive, text reveal, and scroll progress
+- Added development-only `/dev/animations` preview route
+- Installed: Three.js 0.187.0, React Three Fiber 9.8.2, Drei 10.7.9
+- Implemented the cinematic homepage hero and introduction marquee
+- Implemented procedural gold ribbon geometry, studio lighting, liquid shader, particles, spotlight, quality tiers, and static fallback
+- Added development-only `/dev/hero` controls
+- Phase 3 visual screenshots captured and reviewed at 1440px and 375px
+- Added typed profile and skills data configurations
+- Added About homepage section and `/about` route
+- Added profile placeholder, image reveal, developer values, and conditional resume action
+- Added responsive skill bento grid, candidate labels, verified technology marquee, tilt, and orbital background
+- Added development-only `/dev/about-skills` preview
+- Added six typed freelance service records and shared homepage / Services route data
+- Added homepage Services accordion, dedicated `/services` page, and development-only `/dev/services` preview
+- Added six original local abstract SVG concept previews, responsive cards, scope notes, deliverables, technology tags, and service anchors
+- Added single-open accessible accordion, fine-pointer GSAP image preview, inline mobile alternative, reduced-motion CSS, animated border, and viewport-paused SVG lines
+- Fixed the existing hero hydration mismatch by keeping the initial scene fallback consistent through hydration; guarded the preloader completion callback against repeat cleanup
+- Contact inquiry action remains intentionally unavailable until Phase 8; current actions route to `/services#SERVICE_SLUG`
+- Verified 320, 375, 768, 1024, 1440, and 1920px layouts with no horizontal overflow
+- Unit suite: 21 passed. Browser suite: 21 passed, including direct route, menu destination, keyboard accordion, reduced motion, fallback preview, and console error checks
+- Captured and reviewed `artifacts/phase5/home-services-desktop.png`, `home-services-hover-preview.png`, `services-accordion-expanded.png`, `services-page-desktop.png`, `services-tablet.png`, `services-mobile.png`, `services-reduced-motion.png`, and `services-development-preview.png`
+- Lint, strict TypeScript, formatting, production build, and production route smoke checks passed
+
+## 6. Pending work
+
+- Verify unconfirmed personal information before publication
+- Review and schedule a compatible Vitest 5 upgrade to resolve the development-only audit findings
+- Replace abstract service concepts with approved images when supplied
+
+## 7. Known limitations
+
+- Developer identity and contact details are unavailable.
+- Real project assets and URLs are unavailable.
+- Final pricing is not approved.
+- Genuine testimonials are unavailable.
+- Full npm audit reports three development-only findings: one moderate and two critical across `@vitest/mocker` and `tinypool`; automated remediation requires breaking Vitest 5.1.2.
+- Production dependency audit reports zero vulnerabilities.
+- Manual screen-reader and full WCAG 2.2 AA verification are not claimed; keyboard, accordion attributes, responsive widths, reduced motion, and visual states were checked.
+- Lighthouse and Web Vitals are targets, not measured results. Next.js development output showed an LCP image hint for the first service concept in full-page screenshot capture; no performance score was measured.
+- The existing Three.js dependency emits a `THREE.Clock` deprecation warning in development; browser console error checks passed.
+- Service illustrations are original abstract concepts, not real service or client screenshots; approved imagery remains a publication enhancement.
+
+## 8. Open questions
+
+- What is the developer name and personal brand?
+- Which logo or monogram should be used?
+- Which profile photo is approved?
+- What are the real email and WhatsApp details?
+- What are the GitHub and LinkedIn URLs?
+- Which resume may be published?
+- Which projects are verified and should be shown?
+- What is the approved production domain?
+- What are the final package prices and terms?
+- Is freelance availability currently active?
+- Are genuine testimonials available with permission?
+
+## 9. Important constraints
+
+- Preserve all existing source code and user changes.
+- Do not initialize Next.js in Phase 0.
+- Do not install dependencies in Phase 0.
+- Do not implement UI or animation.
+- Do not create a database or backend.
+- Do not deploy.
+- Do not fabricate portfolio facts.
+- Do not expose credentials.
+- Stop after Phase 0 unless explicitly asked to continue.
+
+## 10. Decision log
+
+| Date       | Decision                                 | Status    | Notes                                                                                  |
+| ---------- | ---------------------------------------- | --------- | -------------------------------------------------------------------------------------- |
+| 2026-12-04 | Royal Black and Champagne Gold identity  | Confirmed | `#080808`, `#191919`, `#C9A96E`, `#E8D5AE`, `#F5F1E8`, `#A3A3A3`, `#806638`            |
+| 2026-12-04 | Documentation-only Phase 0               | Confirmed | No source or dependencies                                                              |
+| 2026-12-04 | GSAP with Lenis                          | Proposed  | Implementation requires package compatibility check                                    |
+| 2026-12-04 | Resend contact email                     | Proposed  | Credentials and provider setup remain future work                                      |
+| 2026-12-04 | Vercel deployment                        | Proposed  | No deployment in Phase 0                                                               |
+| 2026-12-05 | Next.js 16.5.0 foundation                | Confirmed | Installed with React 19.3.1 and Tailwind CSS 4.3.3                                     |
+| 2026-12-05 | Cormorant Garamond and Manrope           | Confirmed | Loaded through `next/font`                                                             |
+| 2026-12-05 | Development design-system route          | Confirmed | Returns 404 in production                                                              |
+| 2026-12-05 | GSAP 3.15.1 and Lenis 1.3.30             | Confirmed | One GSAP ticker coordinates Lenis updates                                              |
+| 2026-12-05 | Phase 2 navigation and motion foundation | Confirmed | Preloader, menu, cursor, magnetic, reveal, and progress primitives included            |
+| 2026-12-05 | Three.js 0.187.0 hero scene              | Confirmed | Procedural ribbon, metallic material, lighting, shader, particles, and static fallback |
+| 2026-12-05 | Phase 4 profile placeholders             | Confirmed | Developer identity, portrait, availability, and resume remain intentionally absent     |
+| 2026-12-05 | Phase 4 skill status labels              | Confirmed | Implemented technologies may be verified; unconfirmed technologies remain candidates   |
+
+## 11. Next recommended action
+
+Resolve the development dependency audit findings in a separately scoped maintenance change before final Phase 5 signoff. Wait for explicit Phase 6 authorization.

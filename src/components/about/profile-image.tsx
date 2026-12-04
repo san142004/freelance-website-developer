@@ -1,0 +1,49 @@
+import Image from "next/image";
+import { profile } from "@/data/profile";
+import { ImageReveal } from "@/components/animations/image-reveal";
+
+export function ProfileImage({ replayKey = 0 }: { replayKey?: number }) {
+  return (
+    <ImageReveal once={replayKey === 0}>
+      <div
+        className="relative mx-auto aspect-[4/5] w-full max-w-[520px]"
+        key={replayKey}
+      >
+        <div
+          data-image-frame
+          className="absolute -right-4 -bottom-4 h-[92%] w-[88%] border border-border-accent"
+          aria-hidden="true"
+        />
+        <div
+          data-image-media
+          className="absolute inset-0 overflow-hidden border border-border-subtle bg-secondary"
+        >
+          {profile.profileImagePath ? (
+            <Image
+              src={profile.profileImagePath}
+              alt={profile.profileImageAlt}
+              fill
+              sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 520px"
+              className="object-cover"
+            />
+          ) : (
+            <div
+              className="grid h-full place-items-center"
+              role="img"
+              aria-label="Developer profile photograph placeholder"
+            >
+              <div className="grid size-32 place-items-center rounded-full border border-border-accent text-5xl font-semibold text-accent-light">
+                RP
+              </div>
+            </div>
+          )}
+        </div>
+        <div
+          data-image-mask
+          className="absolute inset-0 z-10 origin-top bg-accent"
+          aria-hidden="true"
+        />
+      </div>
+    </ImageReveal>
+  );
+}

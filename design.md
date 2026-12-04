@@ -1,0 +1,256 @@
+# Design System
+
+## 1. Design philosophy
+
+Royal Portfolio should feel like a premium independent creative developer studio. The direction combines:
+
+- Royal Luxury
+- Premium Minimalism
+- Cinematic pacing
+- Modern editorial composition
+- Strong typographic contrast
+- Restrained champagne-gold details
+
+The design should remain original. The reference [Davies portfolio](https://wpriverthemes.com/HTML/davies/index.html) may inform overall editorial rhythm, oversized typography, selected-work presentation, and process storytelling. It must not determine the brand identity or provide copied source code, assets, or exact composition.
+
+## 2. Approved color palette
+
+| Role                 | Token                          | Hex       |
+| -------------------- | ------------------------------ | --------- |
+| Dominant background  | `--color-background`           | `#080808` |
+| Secondary background | `--color-background-secondary` | `#191919` |
+| Primary accent       | `--color-accent`               | `#C9A96E` |
+| Light gold           | `--color-accent-light`         | `#E8D5AE` |
+| Primary text         | `--color-text-primary`         | `#F5F1E8` |
+| Secondary text       | `--color-text-secondary`       | `#A3A3A3` |
+| Decorative dark gold | `--color-accent-dark`          | `#806638` |
+
+Metallic gradient:
+`#806638 -> #C9A96E -> #F5E6C8 -> #C9A96E -> #806638`
+
+Gold is for accents, borders, highlights, and controlled motion. It must not reduce text contrast or become a dominant surface color.
+
+## 3. Semantic design tokens
+
+- `--surface-page`
+- `--surface-raised`
+- `--surface-subtle`
+- `--text-primary`
+- `--text-secondary`
+- `--text-accent`
+- `--border-subtle`
+- `--border-accent`
+- `--focus-ring`
+- `--motion-fast`
+- `--motion-standard`
+- `--motion-reveal`
+- `--motion-cinematic`
+
+CSS custom properties will own semantic values. Components must not repeat raw hex values.
+
+## 4. Typography
+
+The preferred display direction is Cormorant Garamond, with Space Grotesk or Manrope as a modern interface companion. The implementation should prefer a maximum of two primary font families:
+
+- **Cormorant Garamond** for expressive editorial display headlines
+- **Manrope** for body copy, navigation, labels, and UI
+
+Space Grotesk may replace Manrope if a more geometric corporate tone is desired, but the pair is not to be changed casually. Playfair Display is optional and should not be loaded as a fourth regular dependency.
+
+Planned hierarchy:
+
+- Display: fluid `clamp(4rem, 9vw, 9rem)`
+- H1: fluid `clamp(3.25rem, 7vw, 7rem)`
+- H2: fluid `clamp(2.5rem, 5vw, 5rem)`
+- H3: `clamp(1.5rem, 2.5vw, 2.25rem)`
+- H4: 1.25–1.5rem
+- Body: 1rem–1.125rem
+- Small: 0.875rem
+- Micro label: 0.75rem
+
+Use balanced line lengths, approximately 1.05 for display and 1.6–1.75 for body copy. Reserve letter spacing for labels and uppercase navigation rather than applying it globally.
+
+Fonts must use `next/font` during implementation, with local fallback stacks and `font-display: swap` behavior.
+
+## 5. Spacing system
+
+Use a 4px base and 8px progression:
+
+- 4, 8, 12, 16, 24, 32, 48, 64, 96, 128
+
+Sections use 96–128px spacing on desktop and 64–80px on mobile. Avoid every section receiving the same height or rhythm; editorial pacing should vary intentionally.
+
+## 6. Grid and container
+
+- Outer container: `min(100% - 32px, 1440px)` on mobile
+- Desktop: `min(100% - 96px, 1440px)`
+- Optional full-bleed project media
+- 12-column desktop grid
+- 6-column tablet grid
+- 4-column mobile grid
+- 24px desktop gutter and 16px mobile gutter
+
+## 7. Responsive breakpoints
+
+- 320px minimum mobile
+- 375px mobile
+- 768px tablet
+- 1024px laptop
+- 1440px desktop
+- 1920px large desktop
+
+Navigation, media, cards, and inquiry forms must reflow without horizontal overflow.
+
+## 8. Buttons
+
+### Primary
+
+- Champagne-gold fill or metallic border treatment
+- Dark text for contrast
+- Minimum 44px touch target
+- Clear hover, focus, active, and loading states
+
+### Secondary
+
+- Transparent with ivory text and subtle border
+- Gold underline or border shift on hover
+
+### Text
+
+- Inline CTA with arrow or external-link affordance
+- Visible focus ring and accessible label
+
+Magnetic behavior is progressive enhancement only and must not displace text or reduce hit areas.
+
+## 9. Navigation
+
+- Minimal monogram or personal brand mark
+- Home, About, Services, Projects, Pricing, Contact
+- Availability indicator
+- Start a Project CTA
+- Fullscreen animated overlay on mobile and when intentionally activated
+- Escape-to-close, focus trapping, focus restoration, and scroll locking
+- Scroll-aware surface styling
+
+Desktop navigation remains compact and calm. The mobile menu should not obscure essential state or trap keyboard users.
+
+## 10. Card design
+
+Cards use subtle borders, black or nearly-black surfaces, generous padding, and sparse gold accents. They must not imitate dashboards or uncontrolled glassmorphism.
+
+Hover effects are limited to image or border reveal, controlled depth, and light icon transitions. Touch devices receive simplified interactions.
+
+## 11. Form design
+
+- One logical label per field
+- Persistent labels rather than placeholders-only
+- 16px minimum input font size on mobile
+- Clear required/optional labels
+- Inline errors associated by `aria-describedby`
+- Visible error summaries where useful
+- Privacy notice adjacent to submit
+- Loading, success, and error states
+
+## 12. Iconography
+
+Use Lucide React for interface icons. Decorative icons should be hidden from assistive technology. Icons must have consistent stroke weight and use gold only when it does not reduce recognizability.
+
+## 13. Image direction
+
+- Original, high-quality project screenshots
+- Desktop and mobile mockups
+- Dark, refined crops
+- Meaningful alternative text
+- Lazy loading for below-the-fold media
+- Reserved dimensions or intrinsic aspect ratios
+- No invented products, brands, metrics, or client scenes
+
+Profile images and project assets remain placeholders until supplied and approved.
+
+## 14. 3D visual direction
+
+Create one signature abstract gold sculpture for the hero. It should communicate depth and craftsmanship rather than serve as a literal metal object or heavy particle system.
+
+Additional effects must be subtle:
+
+- Slow metallic reflection
+- Mouse-reactive lighting
+- Sparse gold particles
+- A reduced mobile treatment
+- Static fallback for unsupported WebGL
+
+The 3D scene is decorative and must not obstruct text or controls.
+
+## 15. Section-wise layout specifications
+
+- **Preloader:** centered monogram, restrained gold reveal, no artificial delay.
+- **Hero:** two-column desktop composition, copy-first hierarchy, decorative scene on a separate visual plane.
+- **Marquee:** continuous text strip with pause/reduced-motion alternatives.
+- **About:** portrait, concise introduction, background, philosophy, availability, and real resume action.
+- **Services:** premium six-card grid or controlled editorial list.
+- **Projects:** large cinematic cards, horizontal desktop treatment where suitable, natural vertical mobile layout.
+- **Skills:** grouped technology grid or restrained marquee.
+- **Process:** six-step gold timeline.
+- **Pricing:** three configurable cards with no visual unsupported endorsement.
+- **FAQ:** accessible single or multi-open accordion.
+- **Contact:** large heading, concise form, direct contact actions.
+- **Footer:** brand, navigation, services, verified social links, privacy, copyright, and back-to-top.
+
+## 16. Accessibility
+
+- Logical heading hierarchy
+- Skip navigation link
+- Visible focus ring
+- 44px minimum control targets
+- Sufficient text contrast
+- Meaningful alternative text
+- Screen-reader-safe 3D and decorative media
+- Keyboard-operable navigation and dialogs
+- Reduced-motion alternatives
+- Pause controls for applicable continuous motion
+
+## 17. Phase 3 hero composition
+
+- The homepage hero uses left-aligned editorial copy and a right-side visual plane.
+- The primary headline combines ivory text with a champagne-gold italic accent.
+- The visual canvas remains decorative and cannot cover text or CTA hit areas.
+- The introduction marquee provides a thin gold-bordered editorial transition beneath the hero.
+- Mobile layouts stack the copy above a lightweight visual and preserve touch-friendly CTAs.
+
+## 18. Phase 4 About and Skills composition
+
+- About uses an asymmetric two-column desktop layout with the portrait on the left and introduction on the right.
+- The profile fallback is an original monogram and framed neutral placeholder, not a fabricated person.
+- Developer values use a restrained editorial grid and no invented metrics.
+- Skills use asymmetric responsive bento cards with thin gold borders and clearly labeled candidate technologies.
+- Mobile layouts stack the portrait, introduction, values and technology cards naturally.
+
+## 20. Phase 5 Services composition
+
+- The homepage Services section sits between About and Skills and uses an editorial split introduction with a numbered expandable service list.
+- Service rows use an accessible single-open accordion, charcoal surfaces, thin gold separators, service-specific icons, and a pointer-following concept preview on fine-pointer devices.
+- Expanded details include a clear description, selected potential deliverables, technologies, scope notes, and a route to the matching service anchor.
+- The dedicated Services page presents a compact overview and six detailed editorial cards with original abstract SVG concept illustrations.
+- Mobile layouts stack all content, keep descriptions and deliverables available through touch controls, and show the image inline.
+- Contact actions remain visibly unavailable until the Contact phase; the current links navigate to service details.
+
+## 19. Visual do's and don'ts
+
+**Do**
+
+- Use generous whitespace
+- Use black as the dominant surface
+- Use gold as a disciplined accent
+- Prefer editorial asymmetry
+- Provide strong text hierarchy
+- Preserve content without JavaScript
+
+**Do not**
+
+- Use excessive glow or neon
+- Use large gold text surfaces
+- Use generic dashboard styling
+- Depend on glassmorphism
+- Overuse parallax or 3D
+- Copy the reference website
+- Invent reviews or project data

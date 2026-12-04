@@ -1,0 +1,273 @@
+# Architecture
+
+## 1. Technology stack
+
+### Core
+
+- Next.js App Router
+- React
+- TypeScript strict mode
+- Tailwind CSS
+- CSS custom properties
+
+### Animation
+
+- GSAP
+- GSAP ScrollTrigger
+- GSAP SplitText
+- `@gsap/react`
+- Lenis
+
+### 3D
+
+- Three.js
+- React Three Fiber
+- Drei
+- GLSL shaders
+
+### Supporting tools
+
+- Swiper.js, only if a real touch-carousel requirement remains after implementation review
+- Lucide React
+- Zod
+- Resend
+- ESLint
+- Prettier
+- Vitest
+- React Testing Library
+- Playwright
+- Git and GitHub
+- Vercel
+
+Package versions must not be invented in this phase. Phase 1 will verify stable, mutually compatible versions and licensing.
+
+## 2. Proposed future structure
+
+```text
+royal-portfolio/
+├── src/
+│   ├── app/
+│   │   ├── about/
+│   │   ├── services/
+│   │   ├── projects/
+│   │   │   └── [slug]/
+│   │   ├── pricing/
+│   │   ├── contact/
+│   │   ├── privacy-policy/
+│   │   ├── api/contact/
+│   │   ├── layout.tsx
+│   │   ├── page.tsx
+│   │   ├── globals.css
+│   │   ├── not-found.tsx
+│   │   ├── sitemap.ts
+│   │   └── robots.ts
+│   ├── components/
+│   │   ├── layout/
+│   │   ├── ui/
+│   │   ├── sections/
+│   │   ├── animations/
+│   │   ├── three/
+│   │   ├── projects/
+│   │   └── forms/
+│   ├── hooks/
+│   ├── lib/
+│   │   ├── animations/
+│   │   ├── validation/
+│   │   ├── email/
+│   │   ├── seo/
+│   │   └── utils/
+│   ├── data/
+│   ├── config/
+│   ├── styles/
+│   └── types/
+├── public/
+│   ├── images/
+│   ├── projects/
+│   ├── models/
+│   └── icons/
+└── tests/
+    ├── unit/
+    ├── integration/
+    └── e2e/
+```
+
+This structure is proposed only. No application directories or source files are created in Phase 0.
+
+## 3. Rendering strategy
+
+- Use Server Components by default.
+- Render static content and metadata on the server.
+- Add Client Components only for menus, motion, forms, interactive project previews, and 3D rendering.
+- Generate static or statically reusable project case studies where possible.
+- Use dynamic rendering only for behavior that genuinely requires it.
+- Avoid `useEffect` for data that can be resolved during server rendering.
+
+## 4. Server and Client Component boundaries
+
+| Responsibility               | Preferred boundary                 |
+| ---------------------------- | ---------------------------------- |
+| Page shell and layout        | Server                             |
+| Page metadata                | Server                             |
+| Static section copy          | Server                             |
+| Project content              | Server                             |
+| Navigation state             | Client                             |
+| Fullscreen menu              | Client                             |
+| GSAP and Lenis orchestration | Client                             |
+| Preloader                    | Small client boundary              |
+| Three.js scene               | Dynamically loaded client boundary |
+| Contact form                 | Client form with server endpoint   |
+| Email delivery               | Server                             |
+| Validation schema            | Shared type-safe module            |
+
+## 5. Component architecture
+
+Components should have one clear responsibility:
+
+- Layout components control page shell and navigation.
+- Section components compose content for homepage routes.
+- UI components provide reusable design primitives.
+- Animation components own lifecycle and cleanup.
+- Three components own scene loading and rendering.
+- Project components own project cards and case-study presentation.
+- Form components manage user interaction and display server outcomes.
+
+Avoid wrapper components that add no semantic or reusable behavior.
+
+## 6. Content data models
+
+Initial content may be represented as typed TypeScript configuration files. Candidate models include:
+
+- `NavItem`
+- `Service`
+- `Project`
+- `ProjectStatus`
+- `SkillGroup`
+- `ProcessStep`
+- `Package`
+- `FaqItem`
+- `SocialLink`
+- `ContactPolicy`
+
+Models must require explicit status and verification fields. Missing assets must be null or placeholder values, not fabricated content.
+
+## 7. Project case study structure
+
+A project record should include:
+
+- Slug
+- Name
+- Category
+- Status
+- Summary
+- Role
+- Challenge
+- Approach
+- Outcome
+- Technologies
+- Screenshots
+- Live URL, only if verified
+- Repository URL, only if public and appropriate
+- Verification date
+
+## 8. Contact API architecture
+
+The contact route will accept JSON or form data and return JSON outcomes. Flow:
+
+1. Size-limit the request.
+2. Parse and validate input.
+3. Apply honeypot and spam checks.
+4. Apply rate limiting appropriate to serverless constraints.
+5. Construct a safe email template.
+6. Send through Resend.
+7. Return a generic success or actionable validation response.
+
+The form must not expose API keys or sensitive provider details.
+
+## 9. Email delivery flow
+
+Browser -> Next.js server endpoint -> Zod validation -> spam/rate-limit checks -> Resend API -> developer recipient
+
+Environment variables are placeholders only:
+
+- `RESEND_API_KEY`
+- `CONTACT_RECIPIENT_EMAIL`
+- `CONTACT_FROM_EMAIL`
+
+Real credentials must be stored only in deployment or local secret configuration, never in source control.
+
+## 10. Security strategy
+
+- Strict server-side validation
+- Request size limits
+- Rate limiting
+- Spam honeypot
+- Header-injection-safe email construction
+- Secure environment variables
+- Security headers
+- Minimal personal data collection
+- No sensitive form payload logging
+- No secrets in Git
+- Privacy policy and consent notice
+
+The serverless rate limiter may require an external provider for durable enforcement. This remains a deployment decision, not a hardcoded implementation assumption.
+
+## 11. Performance strategy
+
+- Next.js image optimization
+- Responsive image sources
+- `next/font`
+- Dynamic imports for 3D and heavy visual modules
+- One coordinated scroll system
+- Capped device pixel ratio
+- WebGL capability detection
+- Static fallback
+- Quality tiers
+- Pause offscreen or hidden-tab rendering
+- Lifecycle cleanup
+- No layout shifts for media or fonts
+
+## 12. Testing architecture
+
+- Unit: pure functions, validation, formatters
+- Component: React Testing Library
+- Integration: contact flow and route behavior
+- End-to-end: navigation, forms, 404, responsive states
+- Accessibility: automated axe-style checks and keyboard testing
+- Performance: repeatable Lighthouse and Web Vitals checks
+- Visual: responsive screenshots as approved tooling becomes available
+
+Tests must not claim real user or production performance verification.
+
+## 13. Deployment strategy
+
+Recommended platform: Vercel. Requirements include environment variables, redirect and canonical configuration, sitemap and robots generation, contact provider setup, domain verification, HTTPS, preview deployments, and production error monitoring.
+
+No deployment is performed during Phase 0.
+
+## 14. Architectural decisions and trade-offs
+
+| Decision              | Rationale                                   | Trade-off                                       |
+| --------------------- | ------------------------------------------- | ----------------------------------------------- |
+| App Router            | Modern Next.js routing and server rendering | Requires clear Server/Client boundaries         |
+| Static-first content  | Speed and SEO                               | Content requires source updates                 |
+| GSAP primary animator | Mature timelines and ScrollTrigger          | Requires disciplined lifecycle cleanup          |
+| Lenis                 | Refined smooth scrolling                    | Must integrate once with ScrollTrigger          |
+| Three.js              | Signature 3D visual                         | Cost, fallback, and bundle concerns             |
+| Resend                | Simple server-side email delivery           | Third-party account and domain setup required   |
+| Zod                   | Shared typed validation                     | Server and browser validation must stay aligned |
+
+## 15. Phase 2 implementation boundary
+
+The root layout remains a Server Component. `AppProviders` is the small client boundary for Lenis and animation infrastructure. The preloader, header, menu, cursor, magnetic primitive, text reveal, and scroll progress are isolated client components. GSAP plugins are registered only inside the client module graph.
+
+## 16. Phase 3 implementation boundary
+
+The homepage hero copy remains server-rendered in the page and section composition. The interactive 3D canvas is dynamically loaded through an isolated client component. Quality detection, WebGL support detection, the scene, shader, particles, and context-loss fallback remain inside dedicated Three.js modules. The development hero route uses a server-side production guard with a client-only controls component.
+
+## 17. Phase 4 profile and skill boundaries
+
+Profile and skill content are typed in `src/data/profile.ts` and `src/data/skills.ts`. Presentation components remain separate from content data. About, DeveloperIntro, DeveloperValues, and SkillGrid are primarily server-safe composition; image reveal, card tilt, marquee, orbital, and other pointer or motion behavior use small client boundaries.
+
+## 18. Phase 5 service boundaries
+
+Service records are defined in `src/data/services.ts` and checked against `FreelanceService` in `src/types/service.ts`. The homepage and `/services` use the same published records. Service pages and cards render on the server; the accordion, optimized image fallback, and pointer preview are isolated client components. Local concept SVGs are configured by each record's `previewImage` and `imageAlt` fields. Service actions currently link to `/services#SERVICE_SLUG`; Phase 8 may change these to `/contact?service=SERVICE_SLUG` only after that route exists. No email, WhatsApp, form submission, or inquiry success is simulated.
