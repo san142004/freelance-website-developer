@@ -144,8 +144,9 @@ test("homepage includes Sanchit Pawar Experience, Education, Projects, and Skill
   ).toBeAttached();
   await expect(page.locator("#experience")).toBeAttached();
   await expect(
-    page.getByText("Frontend Developer Intern — BrightWave Software"),
+    page.getByRole("heading", { name: "Frontend Developer Intern" }),
   ).toBeAttached();
+  await expect(page.getByText("BrightWave Software")).toBeAttached();
   await expect(page.locator("#education")).toBeAttached();
   await expect(
     page.getByText("B.Sc. in Information Technology"),

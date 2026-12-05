@@ -162,16 +162,22 @@ export function FullscreenMenu({
           <div className="mt-8 border-t border-border-subtle pt-6">
             <p className="eyebrow mb-4">On This Page</p>
             <div className="flex flex-wrap gap-3">
-              {homepageSectionNavigation.map((section) => (
-                <Link
-                  key={section.href}
-                  href={section.href}
-                  onClick={() => onClose()}
-                  className="rounded-sm border border-border-subtle px-3.5 py-2 text-xs font-medium tracking-[0.12em] text-secondary uppercase transition-colors hover:border-border-accent hover:text-accent-light"
-                >
-                  {section.label}
-                </Link>
-              ))}
+              {homepageSectionNavigation
+                .filter((section) =>
+                  ["/#experience", "/#skills", "/#education"].includes(
+                    section.href,
+                  ),
+                )
+                .map((section) => (
+                  <Link
+                    key={section.href}
+                    href={section.href}
+                    onClick={() => onClose()}
+                    className="rounded-sm border border-border-subtle px-3.5 py-2 text-xs font-medium tracking-[0.12em] text-secondary uppercase transition-colors hover:border-border-accent hover:text-accent-light"
+                  >
+                    {section.label}
+                  </Link>
+                ))}
             </div>
           </div>
         </nav>
