@@ -1,8 +1,9 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { Pause, Play } from "lucide-react";
-import { useReducedMotion } from "@/hooks/use-reduced-motion";
+import { useAnimationVisibility } from "@/hooks/use-animation-visibility";
+import { useMotionQuality } from "@/hooks/use-motion-quality";
 
 const phrases = [
   "WEB DEVELOPMENT",
@@ -14,13 +15,17 @@ const phrases = [
 
 export function IntroMarquee() {
   const [paused, setPaused] = useState(false);
-  const reducedMotion = useReducedMotion();
-  const motionPaused = paused || reducedMotion;
+  const ref = useRef<HTMLDivElement>(null);
+  const visible = useAnimationVisibility(ref);
+  const quality = useMotionQuality();
+  const reducedMotion = quality === "minimal" || quality === "reduced";
+  const motionPaused = paused || reducedMotion || !visible;
   const repeatedPhrases = [...phrases, ...phrases];
 
   return (
     <section
       id="intro-marquee"
+      ref={ref}
       className="intro-marquee relative overflow-hidden border-y border-border-accent bg-background"
       aria-label="Areas of expertise"
     >

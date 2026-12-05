@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef } from "react";
+import { useScrollVelocity } from "@/hooks/use-scroll-velocity";
 import { useFrame } from "@react-three/fiber";
 import * as THREE from "three";
 import type { RenderQuality } from "@/hooks/use-render-quality";
@@ -11,6 +12,7 @@ type GoldSculptureProps = {
 };
 
 export function GoldSculpture({ quality, reducedMotion }: GoldSculptureProps) {
+  const readScroll = useScrollVelocity();
   const groupRef = useRef<THREE.Group>(null);
   const geometry = useMemo(() => {
     const segments = quality === "high" ? 220 : quality === "medium" ? 150 : 96;
@@ -72,7 +74,7 @@ export function GoldSculpture({ quality, reducedMotion }: GoldSculptureProps) {
     if (!groupRef.current) return;
     const group = groupRef.current;
     const pointer = state.pointer;
-    const scroll = Math.min(1, window.scrollY / 900);
+    const scroll = Math.min(1, readScroll().position / 900);
     const smoothing = 1 - Math.exp(-delta * 3);
 
     if (!reducedMotion) {
@@ -100,8 +102,8 @@ export function GoldSculpture({ quality, reducedMotion }: GoldSculptureProps) {
       <mesh geometry={geometry}>
         <meshPhysicalMaterial
           color="#C9A96E"
-          metalness={0.96}
-          roughness={0.28}
+          metalness={0.82}
+          roughness={0.36}
           clearcoat={0.32}
           clearcoatRoughness={0.22}
           envMapIntensity={1.15}

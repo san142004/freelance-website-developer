@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useRef } from "react";
+import { useAnimationVisibility } from "@/hooks/use-animation-visibility";
 import { Canvas } from "@react-three/fiber";
 import * as THREE from "three";
 import type { RenderQuality } from "@/hooks/use-render-quality";
@@ -17,19 +18,6 @@ type HeroSceneProps = {
   onContextLost?: () => void;
 };
 
-function PauseWhenHidden({ children }: { children: React.ReactNode }) {
-  const [active, setActive] = useState(true);
-
-  useEffect(() => {
-    const update = () => setActive(!document.hidden);
-    update();
-    document.addEventListener("visibilitychange", update);
-    return () => document.removeEventListener("visibilitychange", update);
-  }, []);
-
-  return active ? children : null;
-}
-
 export function HeroScene({
   quality,
   liquidEnabled,
@@ -37,42 +25,51 @@ export function HeroScene({
   reducedMotion,
   onContextLost,
 }: HeroSceneProps) {
+  const wrapper = useRef<HTMLDivElement>(null);
+  const onscreen = useAnimationVisibility(wrapper);
   const dpr = quality === "high" ? 1.5 : quality === "medium" ? 1.25 : 1;
   return (
-    <Canvas
-      dpr={[1, dpr]}
-      gl={{
-        alpha: true,
-        antialias: quality !== "low",
-        powerPreference: "high-performance",
-      }}
-      camera={{ position: [0, 0, 5.2], fov: 38 }}
-      onCreated={({ gl }) => {
-        gl.toneMapping = THREE.ACESFilmicToneMapping;
-        gl.toneMappingExposure = 1;
-        gl.outputColorSpace = THREE.SRGBColorSpace;
-        gl.domElement.addEventListener(
-          "webglcontextlost",
-          (event) => {
-            event.preventDefault();
-            onContextLost?.();
-          },
-          { once: true },
-        );
-      }}
-      aria-hidden="true"
+    <div
+      ref={wrapper}
+      data-hero-rendering={onscreen ? "active" : "paused"}
+      className="absolute inset-0"
     >
-      <SceneLighting />
-      <PauseWhenHidden>
-        <LiquidGold
-          enabled={liquidEnabled && quality !== "low"}
-          reducedMotion={reducedMotion}
-        />
-        {particlesEnabled ? (
-          <GoldParticles quality={quality} reducedMotion={reducedMotion} />
-        ) : null}
-        <GoldSculpture quality={quality} reducedMotion={reducedMotion} />
-      </PauseWhenHidden>
-    </Canvas>
+      <Canvas
+        frameloop={onscreen ? "always" : "never"}
+        dpr={[1, dpr]}
+        gl={{
+          alpha: true,
+          antialias: quality !== "low",
+          powerPreference: "high-performance",
+        }}
+        camera={{ position: [0, 0, 5.2], fov: 38 }}
+        onCreated={({ gl }) => {
+          gl.toneMapping = THREE.ACESFilmicToneMapping;
+          gl.toneMappingExposure = 1;
+          gl.outputColorSpace = THREE.SRGBColorSpace;
+          gl.domElement.addEventListener(
+            "webglcontextlost",
+            (event) => {
+              event.preventDefault();
+              onContextLost?.();
+            },
+            { once: true },
+          );
+        }}
+        aria-hidden="true"
+      >
+        <SceneLighting />
+        <>
+          <LiquidGold
+            enabled={liquidEnabled && quality !== "low"}
+            reducedMotion={reducedMotion}
+          />
+          {particlesEnabled ? (
+            <GoldParticles quality={quality} reducedMotion={reducedMotion} />
+          ) : null}
+          <GoldSculpture quality={quality} reducedMotion={reducedMotion} />
+        </>
+      </Canvas>
+    </div>
   );
 }

@@ -1,13 +1,12 @@
 "use client";
 
+import { TransitionLink as Link } from "@/components/animations/transition-link";
 import { Menu } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { BrandLogo } from "@/components/layout/brand-logo";
 import { FullscreenMenu } from "@/components/layout/fullscreen-menu";
 import { MagneticButton } from "@/components/animations/magnetic-button";
-import { motionTokens } from "@/lib/animations/motion-tokens";
-import { gsap } from "@/lib/animations/gsap";
 
 export function Header() {
   const pathname = usePathname();
@@ -23,19 +22,10 @@ export function Header() {
     return () => window.removeEventListener("scroll", updateHeader);
   }, []);
 
-  const closeMenu = () => {
+  const closeMenu = useCallback(() => {
     setMenuState({ pathname, open: false });
     window.requestAnimationFrame(() => triggerRef.current?.focus());
-  };
-
-  useEffect(() => {
-    gsap.to(".site-header", {
-      duration: motionTokens.duration.fast,
-      backgroundColor: scrolled
-        ? "var(--color-background)"
-        : "rgba(8, 8, 8, 0)",
-    });
-  }, [scrolled]);
+  }, [pathname]);
 
   return (
     <>
@@ -50,12 +40,12 @@ export function Header() {
           <BrandLogo compact />
           <div className="flex items-center gap-2 sm:gap-4">
             <MagneticButton strength={8}>
-              <a
-                href="#main-content"
+              <Link
+                href="/contact"
                 className="hidden min-h-11 items-center rounded-sm border border-border-interactive px-5 text-sm font-semibold text-accent-light md:inline-flex"
               >
                 Start a Project
-              </a>
+              </Link>
             </MagneticButton>
             <button
               ref={triggerRef}
@@ -71,7 +61,7 @@ export function Header() {
           </div>
         </div>
       </header>
-      <FullscreenMenu open={menuOpen} onClose={closeMenu} />
+      <FullscreenMenu open={menuOpen} onClose={closeMenu} pathname={pathname} />
     </>
   );
 }

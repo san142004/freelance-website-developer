@@ -134,3 +134,33 @@ npm run test:e2e
 ```
 
 Phase 1 does not include production deployment or performance-budget verification.
+
+## Phase 6 projects
+
+- `/projects` lists approved work and generates filters from populated categories.
+- `/projects/[slug]` renders approved case studies.
+- `/dev/projects` and `/dev/projects/[slug]` show development samples.
+
+After approval, add a typed record to `src/data/projects.ts`. Add approved screenshots under `public/projects/<slug>/`, supply their dimensions and alternative text, and document approval in the [verification register](project-content-verification.md). Mark each verified external link explicitly. Run `npm run test` and `npm run build` after changing the catalog.
+
+## Phase 7 process, pricing and FAQ
+
+- `/#process`, `/#pricing` and `/#faq` introduce the engagement process and package scopes.
+- `/pricing` provides package details, a scrollable comparison and pricing questions.
+- `/dev/process-pricing-faq` provides motion, pricing-state and FAQ previews during development.
+
+Edit `src/data/process.ts`, `src/data/pricing.ts` and `src/data/faq.ts` to update content. Public packages display Custom Pricing until an approved amount is supplied. Provisional fixtures belong in the development preview module. Review business terms before switching a package to approved.
+
+## Phase 8 inquiries
+
+Public pages are available at `/contact` and `/privacy-policy`. The homepage inquiry form is at `/#contact`. The local route `/dev/contact-footer` simulates submission responses without contacting delivery services.
+
+Copy `.env.example` to the ignored `.env.local` for local configuration. Set `RESEND_API_KEY`, `CONTACT_FROM_EMAIL` and `CONTACT_TO_EMAIL` with an account authorized to send from the verified sender domain and with the intended private recipient. Use separate test credentials and infrastructure when testing a configured integration. Leave `CONTACT_CONFIRMATION_ENABLED=false` until transactional confirmations have been reviewed.
+
+Production requires `UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN`, an independent random `CONTACT_RATE_SECRET` of at least 32 characters, and an approved HTTPS `NEXT_PUBLIC_SITE_URL`. Use a writable Redis REST token. Keep production and other deployments on separate rate stores. The public settings are optional and should only contain approved details. Server recipient and provider credentials stay private.
+
+The form shows unavailable when configuration is missing. A limiting service error returns 503. Run `npm run test` for mocked email and Redis tests. With a local Chrome installation, PowerShell can run browser tests using `$env:PLAYWRIGHT_BROWSER_CHANNEL='chrome'; npm.cmd run test:e2e -- --workers=1`. Fixtures never send mail. A controlled live test requires a verified sender and an explicitly authorized test recipient.
+
+## Phase 9 Motion Lab
+
+Open `/dev/motion-lab` in development to preview the route curtain, simulated delay and cancellation, typography masks, static scene fallback, and the sample horizontal project track. The controls never send inquiries. The diagnostics show an approximate GSAP ticker sample, not GPU frame-rate instrumentation. The preview is blocked in production. The portfolio follows the system reduced-motion preference and uses native controls on small screens.

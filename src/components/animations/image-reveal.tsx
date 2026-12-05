@@ -1,82 +1,82 @@
 "use client";
-
 import type { ReactNode } from "react";
 import { useRef } from "react";
-import { gsap, ScrollTrigger, useGSAP } from "@/lib/animations/gsap";
+import { gsap, useGSAP } from "@/lib/animations/gsap";
 import { motionTokens } from "@/lib/animations/motion-tokens";
-import { useReducedMotion } from "@/hooks/use-reduced-motion";
+import { useMotionQuality } from "@/hooks/use-motion-quality";
 
 export function ImageReveal({
   children,
   once = true,
+  direction = "vertical",
 }: {
   children: ReactNode;
   once?: boolean;
+  direction?: "vertical" | "horizontal";
 }) {
   const ref = useRef<HTMLDivElement>(null);
-  const reducedMotion = useReducedMotion();
-
+  const quality = useMotionQuality();
   useGSAP(
     () => {
-      if (!ref.current || reducedMotion) return;
-      const mask = ref.current.querySelector("[data-image-mask]");
-      const media = ref.current.querySelector("[data-image-media]");
-      const frame = ref.current.querySelector("[data-image-frame]");
-
-      gsap.set(media, { scale: 1.08 });
+      const root = ref.current;
+      if (!root || quality === "minimal" || quality === "reduced") return;
+      const mask = root.querySelector("[data-image-mask]");
+      const media = root.querySelector("[data-image-media]");
+      const frame = root.querySelector("[data-image-frame]");
+      if (!mask || !media) return;
+      const axis = direction === "horizontal" ? "scaleX" : "scaleY";
       const timeline = gsap.timeline({
         scrollTrigger: {
-          trigger: ref.current,
-          start: "top 82%",
+          trigger: root,
+          start: "top 88%",
           once,
           toggleActions: once
             ? "play none none none"
             : "play none none reverse",
         },
       });
-
-      timeline
-        .fromTo(
-          mask,
-          { scaleY: 1, transformOrigin: "top" },
-          {
-            scaleY: 0,
-            duration: motionTokens.duration.reveal,
-            ease: motionTokens.ease.reveal,
-          },
-        )
-        .to(
-          media,
-          {
-            scale: 1,
-            duration: motionTokens.duration.cinematic,
-            ease: motionTokens.ease.entrance,
-          },
-          "-=0.55",
-        )
-        .from(
+      timeline.fromTo(
+        mask,
+        {
+          [axis]: 1,
+          transformOrigin: direction === "horizontal" ? "right" : "top",
+        },
+        {
+          [axis]: 0,
+          duration: motionTokens.duration.reveal,
+          ease: motionTokens.ease.reveal,
+          immediateRender: false,
+        },
+        0,
+      );
+      timeline.from(
+        media,
+        {
+          scale: 1.045,
+          duration: motionTokens.duration.reveal,
+          ease: motionTokens.ease.entrance,
+          immediateRender: false,
+        },
+        0,
+      );
+      if (frame)
+        timeline.from(
           frame,
           {
             opacity: 0,
-            x: 18,
-            y: 18,
+            y: 6,
             duration: motionTokens.duration.standard,
-            ease: motionTokens.ease.entrance,
+            immediateRender: false,
           },
-          "-=0.35",
+          0.18,
         );
-
-      return () => {
-        timeline.scrollTrigger?.kill();
-        timeline.kill();
-        ScrollTrigger.getAll().forEach((trigger) => {
-          if (trigger.trigger === ref.current) trigger.kill();
-        });
-      };
     },
-    { dependencies: [reducedMotion, once] },
+    {
+      scope: ref,
+      dependencies: [quality, once, direction],
+      revertOnUpdate: true,
+    },
   );
-
   return (
     <div ref={ref} className="relative">
       {children}

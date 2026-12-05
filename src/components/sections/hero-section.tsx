@@ -1,12 +1,14 @@
 "use client";
 
 import dynamic from "next/dynamic";
+import { TransitionLink as Link } from "@/components/animations/transition-link";
 import { useSyncExternalStore } from "react";
 import { ArrowRight } from "lucide-react";
 import {
   useRenderQuality,
   type RenderQuality,
 } from "@/hooks/use-render-quality";
+import { useMotionQuality } from "@/hooks/use-motion-quality";
 import { useReducedMotion } from "@/hooks/use-reduced-motion";
 import { HeroAnimation } from "@/components/animations/hero-animation";
 import { MagneticButton } from "@/components/animations/magnetic-button";
@@ -44,7 +46,15 @@ export function HeroSection({
   particlesEnabled = true,
   spotlightEnabled = true,
 }: HeroSectionProps) {
-  const quality = useRenderQuality(forcedQuality);
+  const motionQuality = useMotionQuality();
+  const detected = useRenderQuality(forcedQuality);
+  const quality =
+    forcedQuality ??
+    (motionQuality === "minimal" || motionQuality === "reduced"
+      ? "static"
+      : motionQuality === "balanced" && detected === "high"
+        ? "medium"
+        : detected);
   const reducedMotion = useReducedMotion();
   const mounted = useSyncExternalStore(
     subscribeToHydration,
@@ -88,23 +98,23 @@ export function HeroSection({
             </p>
             <div className="mt-9 flex flex-wrap items-center gap-4">
               <MagneticButton strength={10}>
-                <a
+                <Link
                   data-hero-cta
-                  href="#intro-marquee"
+                  href="/contact"
                   className="inline-flex min-h-12 items-center justify-center gap-2 rounded-sm border border-border-accent bg-accent px-6 text-sm font-semibold text-background"
                 >
                   Start a Project
                   <ArrowRight size={16} aria-hidden="true" />
-                </a>
+                </Link>
               </MagneticButton>
               <MagneticButton strength={8}>
-                <a
+                <Link
                   data-hero-cta
-                  href="#intro-marquee"
+                  href="/#projects"
                   className="inline-flex min-h-12 items-center justify-center rounded-sm border border-border-interactive px-6 text-sm font-semibold text-accent-light"
                 >
                   Explore My Work
-                </a>
+                </Link>
               </MagneticButton>
             </div>
           </div>
@@ -121,7 +131,10 @@ export function HeroSection({
                 quality={quality}
                 sculptureEnabled={sculptureEnabled}
                 liquidEnabled={liquidEnabled}
-                particlesEnabled={particlesEnabled}
+                particlesEnabled={
+                  particlesEnabled &&
+                  (motionQuality === "full" || !!forcedQuality)
+                }
               />
             )}
           </div>

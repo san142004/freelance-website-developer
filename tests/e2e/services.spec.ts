@@ -37,7 +37,7 @@ test("service accordion updates accessible state and service anchors resolve", a
   await expect(
     accordion
       .getByRole("region", { name: /E-commerce Website Development/ })
-      .getByRole("link"),
+      .getByRole("link", { name: /Explore this service/ }),
   ).toHaveAttribute("href", "/services#ecommerce-websites");
   await ecommerce.focus();
   await page.keyboard.press("Enter");
@@ -77,6 +77,7 @@ test("services development preview is available", async ({ page }) => {
   const replay = page.getByRole("button", { name: /Replay line motion/ });
   await expect(replay).toBeVisible();
   await replay.click();
+  await page.locator(".dev-fallback-sample").scrollIntoViewIfNeeded();
   await expect(
     page.getByRole("img", {
       name: "Abstract concept preview for Fallback preview",

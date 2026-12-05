@@ -13,15 +13,18 @@ export function FlowingLines() {
       { rootMargin: "80px" },
     );
     observer.observe(element);
+    let frame = 0;
     const replay = () => {
       if (!element.classList.contains("is-visible")) return;
       element.classList.remove("is-visible");
-      requestAnimationFrame(() => element.classList.add("is-visible"));
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => element.classList.add("is-visible"));
     };
     document.addEventListener("replay-service-motion", replay);
     return () => {
       document.removeEventListener("replay-service-motion", replay);
       observer.disconnect();
+      cancelAnimationFrame(frame);
     };
   }, []);
 

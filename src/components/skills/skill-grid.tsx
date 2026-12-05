@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef } from "react";
-import { gsap, ScrollTrigger, useGSAP } from "@/lib/animations/gsap";
+import { gsap, useGSAP } from "@/lib/animations/gsap";
 import { skillCategories } from "@/data/skills";
 import { SkillCard } from "@/components/skills/skill-card";
 import { useReducedMotion } from "@/hooks/use-reduced-motion";
@@ -23,21 +23,13 @@ export function SkillGrid() {
       });
       timeline.from(cards, {
         y: 28,
-        opacity: 0,
+        opacity: 0.58,
         duration: 0.8,
         stagger: 0.07,
         ease: "power3.out",
       });
-
-      return () => {
-        timeline.scrollTrigger?.kill();
-        timeline.kill();
-        ScrollTrigger.getAll().forEach((trigger) => {
-          if (trigger.trigger === ref.current) trigger.kill();
-        });
-      };
     },
-    { dependencies: [reducedMotion] },
+    { scope: ref, dependencies: [reducedMotion], revertOnUpdate: true },
   );
 
   return (

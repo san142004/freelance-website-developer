@@ -145,3 +145,23 @@ These proposals require implementation-phase validation and are not deployment c
 ## 11. Next recommended action
 
 Resolve the development dependency audit findings in a separately scoped maintenance change before final Phase 5 signoff. Wait for explicit Phase 6 authorization.
+
+## Phase 6 project catalog
+
+The project catalog is empty pending the evidence and approvals recorded in the [verification register](project-content-verification.md). Public pages render empty states. The development showcase, filters, draft example and case study routes use isolated sample entries. The implementation reuses GSAP, Lenis, Next Image, existing typography tokens and the existing global cursor. No packages or project screenshot assets were added. SEO includes listing and case study metadata. Sitemap integration and production origin are deferred to Phase 10. Prioritize project evidence and publication approvals before launching the public showcase.
+
+## Phase 7 engagement and commercial policy
+
+The homepage and Pricing page use Custom Pricing for all public packages. Starting values appear as labeled fixtures in the development preview only. The proposal determines scope, timeline, payment terms, revision rounds, support, handover, licensing and any separate hosting, domain or third-party fees. The FAQ qualifies its answers accordingly. Final prices, fees, ownership terms, payment and refund policies, and support commitments await approval.
+
+The process uses a single timeline trigger, existing Lenis integration and a static fallback. FAQ filtering and expansion are local. The comparison reads shared package feature status. No additional runtime packages or WebGL scenes were added. Phase 8 can connect validated package and custom inquiry parameters after authorization.
+
+## Phase 8 inquiry release conditions
+
+The form and email integration are implemented. Production credentials, verified sender/domain, private inbox, legal owner identity, privacy contact, retention practices, approved public contact methods and a production origin still need confirmation. Live delivery and inbox receipt remain unverified. The privacy notice is a draft and has noindex metadata. Confirmations default off. Review the production setup and authorize a controlled end-to-end delivery test before launch. Phase 9 route transitions remain separate.
+
+## Phase 9 motion and rollout
+
+The transition provider uses pathname commits and a three-second recovery bound. It owns no scroll lock and restores focus to the visible destination. Motion quality follows responsive capability and system reduced motion. Existing marquee, orbital and hero effects pause when not visible. The Motion Lab contains development-only controls and project fixtures. No verified project records or contact credentials were added.
+
+Phase 10 can cover comprehensive accessibility, SEO and performance optimization after motion review. Existing project publication and live inquiry verification conditions still apply.

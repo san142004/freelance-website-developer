@@ -1,55 +1,79 @@
 "use client";
-
-import type { ReactNode } from "react";
-import { useRef } from "react";
+import { useEffect, useRef, type ReactNode, type PointerEvent } from "react";
 import { gsap } from "@/lib/animations/gsap";
-import { usePointerCapability } from "@/hooks/use-pointer-capability";
-
-type MagneticButtonProps = {
-  children: ReactNode;
-  strength?: number;
-  className?: string;
-};
+import { motionTokens } from "@/lib/animations/motion-tokens";
+import { useMotionQuality } from "@/hooks/use-motion-quality";
 
 export function MagneticButton({
   children,
   strength = 8,
   className,
-}: MagneticButtonProps) {
-  const ref = useRef<HTMLDivElement>(null);
-  const canUse = usePointerCapability();
-
-  const handlePointerMove = (event: React.PointerEvent<HTMLDivElement>) => {
-    if (!canUse || !ref.current) return;
-    const bounds = ref.current.getBoundingClientRect();
-    const x = event.clientX - (bounds.left + bounds.width / 2);
-    const y = event.clientY - (bounds.top + bounds.height / 2);
-    gsap.to(ref.current, {
-      x: Math.max(-strength, Math.min(strength, x * 0.25)),
-      y: Math.max(-strength, Math.min(strength, y * 0.25)),
-      duration: 0.25,
-      ease: "power2.out",
+}: {
+  children: ReactNode;
+  strength?: number;
+  className?: string;
+}) {
+  const shell = useRef<HTMLDivElement>(null);
+  const surface = useRef<HTMLDivElement>(null);
+  const rect = useRef<DOMRect | null>(null);
+  const move = useRef<{
+    x: (value: number) => void;
+    y: (value: number) => void;
+  } | null>(null);
+  const enabled = useMotionQuality() === "full";
+  useEffect(() => {
+    const layer = surface.current;
+    if (!layer || !enabled) return;
+    const x = gsap.quickTo(layer, "x", {
+      duration: motionTokens.duration.micro,
+      ease: motionTokens.ease.entrance,
     });
-  };
-
-  const handlePointerLeave = () => {
-    if (!ref.current) return;
-    gsap.to(ref.current, {
-      x: 0,
-      y: 0,
-      duration: 0.35,
-      ease: "power3.out",
+    const y = gsap.quickTo(layer, "y", {
+      duration: motionTokens.duration.micro,
+      ease: motionTokens.ease.entrance,
     });
+    move.current = { x, y };
+    return () => {
+      x.tween.kill();
+      y.tween.kill();
+      move.current = null;
+      gsap.set(layer, { clearProps: "transform" });
+    };
+  }, [enabled]);
+  const reset = () => {
+    rect.current = null;
+    move.current?.x(0);
+    move.current?.y(0);
   };
-
+  const pointerMove = (event: PointerEvent<HTMLDivElement>) => {
+    if (event.pointerType !== "mouse" || !move.current || !shell.current)
+      return;
+    const bounds = (rect.current ??= shell.current.getBoundingClientRect());
+    const limit = Math.max(0, Math.min(strength, 12));
+    move.current.x(
+      gsap.utils.clamp(
+        -limit,
+        limit,
+        (event.clientX - bounds.left - bounds.width / 2) * 0.2,
+      ),
+    );
+    move.current.y(
+      gsap.utils.clamp(
+        -limit,
+        limit,
+        (event.clientY - bounds.top - bounds.height / 2) * 0.2,
+      ),
+    );
+  };
   return (
     <div
-      ref={ref}
+      ref={shell}
       className={className}
-      onPointerMove={handlePointerMove}
-      onPointerLeave={handlePointerLeave}
+      onPointerMove={pointerMove}
+      onPointerLeave={reset}
+      onPointerCancel={reset}
     >
-      {children}
+      <div ref={surface}>{children}</div>
     </div>
   );
 }

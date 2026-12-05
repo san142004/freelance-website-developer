@@ -45,6 +45,9 @@ export default function AboutPage() {
               View skills
               <ArrowRight size={16} aria-hidden="true" />
             </Link>
+            <Link className="project-action" href="/contact">
+              Discuss a Project
+            </Link>
           </div>
         </Container>
       </Section>

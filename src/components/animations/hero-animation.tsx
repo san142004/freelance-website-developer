@@ -1,78 +1,59 @@
 "use client";
-
-import type { ReactNode } from "react";
+import { useRef, type ReactNode } from "react";
 import { gsap, useGSAP } from "@/lib/animations/gsap";
 import { motionTokens } from "@/lib/animations/motion-tokens";
-import { useReducedMotion } from "@/hooks/use-reduced-motion";
+import { useMotionQuality } from "@/hooks/use-motion-quality";
 
 export function HeroAnimation({ children }: { children: ReactNode }) {
-  const reducedMotion = useReducedMotion();
-
+  const scope = useRef<HTMLDivElement>(null);
+  const quality = useMotionQuality();
   useGSAP(
-    () => {
-      if (!reducedMotion) {
-        const timeline = gsap.timeline({
+    (_, contextSafe) => {
+      if (quality === "reduced" || quality === "minimal" || !scope.current)
+        return;
+      const play = contextSafe?.(() => {
+        const tl = gsap.timeline({
           defaults: { ease: motionTokens.ease.entrance },
         });
-        timeline
-          .from("[data-hero-eyebrow]", {
-            y: 16,
-            opacity: 0,
-            duration: motionTokens.duration.standard,
-          })
+        tl.from(
+          "[data-hero-eyebrow]",
+          { opacity: 0.5, y: 12, duration: motionTokens.duration.standard },
+          0,
+        )
           .from(
             "[data-hero-headline]",
-            {
-              yPercent: 45,
-              opacity: 0,
-              duration: motionTokens.duration.reveal,
-            },
-            "-=0.2",
+            { opacity: 0.55, y: 24, duration: motionTokens.duration.reveal },
+            0.04,
           )
           .from(
-            "[data-hero-description]",
+            "[data-hero-description], [data-hero-cta]",
             {
-              y: 20,
-              opacity: 0,
-              duration: motionTokens.duration.standard,
-            },
-            "-=0.45",
-          )
-          .from(
-            "[data-hero-cta]",
-            {
-              y: 14,
-              opacity: 0,
+              opacity: 0.6,
+              y: 10,
               duration: motionTokens.duration.standard,
               stagger: motionTokens.stagger.text,
             },
-            "-=0.35",
+            0.16,
           )
           .from(
             "[data-hero-visual]",
             {
-              scale: 0.94,
-              opacity: 0,
-              duration: motionTokens.duration.cinematic,
-              ease: motionTokens.ease.cinematic,
+              opacity: 0.7,
+              scale: 0.97,
+              duration: motionTokens.duration.reveal,
             },
-            "-=1",
-          )
-          .from(
-            "[data-hero-scroll]",
-            {
-              y: 10,
-              opacity: 0,
-              duration: motionTokens.duration.micro,
-            },
-            "-=0.25",
+            0.06,
           );
-
-        return () => timeline.kill();
+      });
+      if (!play) return;
+      if (!document.querySelector("[data-preloader]")) {
+        play();
+        return;
       }
+      document.addEventListener("portfolio-intro-ready", play, { once: true });
+      return () => document.removeEventListener("portfolio-intro-ready", play);
     },
-    { dependencies: [reducedMotion] },
+    { scope, dependencies: [quality], revertOnUpdate: true },
   );
-
-  return <>{children}</>;
+  return <div ref={scope}>{children}</div>;
 }

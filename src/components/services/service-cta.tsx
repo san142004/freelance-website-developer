@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { TransitionLink as Link } from "@/components/animations/transition-link";
 import { ArrowRight } from "lucide-react";
 import { getServiceHref } from "@/data/services";
 import type { FreelanceService } from "@/types/service";
@@ -11,32 +11,33 @@ export function ServiceCta({
   compact?: boolean;
 }) {
   return (
-    <Link
-      href={getServiceHref(service)}
-      className={`service-link${compact ? " service-link-compact" : ""}`}
-      aria-label={`${service.ctaLabel}: ${service.title}`}
-    >
-      <span>{service.ctaLabel}</span>
-      <ArrowRight aria-hidden="true" size={16} />
-    </Link>
+    <div className="flex flex-wrap gap-x-5 gap-y-2">
+      <Link
+        href={getServiceHref(service)}
+        className={`service-link${compact ? " service-link-compact" : ""}`}
+        aria-label={`${service.ctaLabel}: ${service.title}`}
+      >
+        <span>{service.ctaLabel}</span>
+        <ArrowRight aria-hidden="true" size={16} />
+      </Link>
+      <Link
+        className="service-link service-link-compact"
+        href={`/contact?service=${encodeURIComponent(service.slug)}`}
+      >
+        Inquire about {service.shortTitle}
+      </Link>
+    </div>
   );
 }
 
-export function InquiryUnavailable() {
+export function ServiceInquiry() {
   return (
     <div id="service-inquiry" className="service-inquiry-note">
       <p className="eyebrow">Project inquiries</p>
-      <h2 className="h3 mt-3">Let’s make room for your project.</h2>
-      <p className="mt-3 max-w-xl text-body text-secondary">
-        The inquiry form and contact details will be added in the contact phase.
-        For now, explore a service to see its scope and possible deliverables.
-      </p>
-      <span
-        className="mt-5 inline-flex min-h-11 items-center border border-border-subtle px-4 text-sm text-secondary"
-        aria-disabled="true"
-      >
-        Project inquiry form coming later
-      </span>
+      <h2 className="h3 mt-3">Share Your Project Brief</h2>
+      <Link href="/contact" className="project-action mt-4">
+        Open the Inquiry Form <ArrowRight aria-hidden="true" size={16} />
+      </Link>
     </div>
   );
 }

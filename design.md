@@ -254,3 +254,19 @@ The 3D scene is decorative and must not obstruct text or controls.
 - Overuse parallax or 3D
 - Copy the reference website
 - Invent reviews or project data
+
+## Phase 6 selected work
+
+Selected Projects follows the introductory marquee. The remaining homepage sections preserve their existing order. The showcase pairs an editorial serif title with a wide project frame, an oversized index and a restrained gold progress rule. The listing uses an asymmetric two-column layout at tablet widths and a single column on small screens. Case studies use a full-width opening visual, split editorial chapters and a stacked or two-column gallery. Dark contour lines use the existing gold palette. Development screenshot slots identify missing visual evidence.
+
+## Phase 7 engagement sections
+
+The homepage appends Process, Pricing and FAQ after its existing sections. The process uses a vertical gold rail with numbered editorial steps. Pricing uses charcoal packages with a single emphasized business scope and a separate, labeled comparison table. The FAQ sits beside an editorial introduction at desktop widths and below it on smaller screens. Each section uses a distinct low-intensity decorative treatment.
+
+## Phase 8 contact and footer
+
+The contact layout places the editorial headline and approved contact methods beside a charcoal form at desktop widths. Fields stack at small widths and use the existing label, error and focus treatments. The footer uses an oversized serif invitation, a gold separator, grouped navigation, verified contact links when supplied and a back-to-top action. Royal Portfolio is provisional branding.
+
+## Phase 9 visual continuity
+
+The route curtain uses Royal Black, a thin metallic leading edge, and the provisional RP monogram. Restrained gold dividers connect the Work Process and Contact sections. A gold mask introduces case study media. The hero keeps its original ribbon geometry, with a softer highlight and calmer shader movement. The supplied reference was available through the web text view; a browser challenge prevented reliable inspection of its interactive behavior in Chrome.

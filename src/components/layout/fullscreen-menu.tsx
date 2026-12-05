@@ -1,28 +1,25 @@
 "use client";
 
 import { X } from "lucide-react";
-import Link from "next/link";
+import { TransitionLink as Link } from "@/components/animations/transition-link";
 import { useEffect, useRef } from "react";
 import { gsap } from "@/lib/animations/gsap";
 import { motionTokens } from "@/lib/animations/motion-tokens";
 import { useReducedMotion } from "@/hooks/use-reduced-motion";
+import { siteNavigation } from "@/config/navigation";
 import { BrandLogo } from "@/components/layout/brand-logo";
 
 type FullscreenMenuProps = {
   open: boolean;
+  pathname?: string;
   onClose: () => void;
 };
 
-const menuItems = [
-  { number: "01", label: "Home", href: "/" },
-  { number: "02", label: "About", href: "/about" },
-  { number: "03", label: "Services", href: "/services" },
-  { number: "04", label: "Projects", href: null },
-  { number: "05", label: "Pricing", href: null },
-  { number: "06", label: "Contact", href: null },
-] as const;
-
-export function FullscreenMenu({ open, onClose }: FullscreenMenuProps) {
+export function FullscreenMenu({
+  open,
+  onClose,
+  pathname,
+}: FullscreenMenuProps) {
   const panelRef = useRef<HTMLDivElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
   const previousOverflow = useRef("");
@@ -106,6 +103,7 @@ export function FullscreenMenu({ open, onClose }: FullscreenMenuProps) {
       document.removeEventListener("keydown", handleKeyDown);
       document.body.style.overflow = previousOverflow.current;
       gsap.killTweensOf(panel);
+      if (panel) gsap.killTweensOf(panel.querySelectorAll("[data-menu-link]"));
     };
   }, [open, onClose, reducedMotion]);
 
@@ -135,33 +133,31 @@ export function FullscreenMenu({ open, onClose }: FullscreenMenuProps) {
 
         <nav className="my-auto py-10" aria-label="Primary">
           <ol className="grid">
-            {menuItems.map((item) =>
-              item.href ? (
-                <li key={item.number} data-menu-link>
-                  <Link
-                    href={item.href}
-                    className="group flex min-h-16 items-baseline gap-5 border-b border-border-subtle py-3"
-                  >
-                    <span className="text-xs font-semibold text-accent">
-                      {item.number}
-                    </span>
-                    <span className="h2 font-display">{item.label}</span>
-                  </Link>
-                </li>
-              ) : (
-                <li
-                  key={item.number}
-                  data-menu-link
-                  className="flex min-h-16 items-baseline gap-5 border-b border-border-subtle py-3 text-secondary"
+            {siteNavigation.map((item, index) => (
+              <li key={item.href} data-menu-link>
+                <Link
+                  href={item.href}
+                  destinationLabel={item.label}
+                  aria-current={pathname === item.href ? "page" : undefined}
+                  onClick={(event) => {
+                    if (
+                      pathname === item.href &&
+                      !event.ctrlKey &&
+                      !event.metaKey &&
+                      !event.shiftKey &&
+                      !event.altKey
+                    )
+                      onClose();
+                  }}
+                  className="group flex min-h-16 items-baseline gap-5 border-b border-border-subtle py-3"
                 >
-                  <span className="text-xs font-semibold text-accent-dark">
-                    {item.number}
+                  <span className="text-xs font-semibold text-accent">
+                    {String(index + 1).padStart(2, "0")}
                   </span>
                   <span className="h2 font-display">{item.label}</span>
-                  <span className="ml-auto text-xs">Future route</span>
-                </li>
-              ),
-            )}
+                </Link>
+              </li>
+            ))}
           </ol>
         </nav>
       </div>

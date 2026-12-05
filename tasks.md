@@ -269,124 +269,74 @@
 
 ## Phase 6 — Selected Projects and Case Study Pages
 
-**Status: Not started**
+**Status: Implemented for development. Publication is blocked pending verified project content.**
 
-**Objective:** Present verified work and detailed project stories.
+- [x] Add the typed catalog, validation and publication-aware queries.
+- [x] Add Selected Projects after the introduction marquee and enable the homepage and menu links.
+- [x] Add the project index, populated category filters, dynamic case study layout, media, and adjacent navigation.
+- [x] Add pinned fine-pointer desktop scrolling and stacked small-screen, reduced-motion, and no-script alternatives.
+- [x] Add development previews for the showcase, filters, draft, empty collection and missing media.
+- [ ] Verify and publish approved project records, screenshots, case study details, and external URLs.
+- [ ] Review real screenshot cropping, media transfer and case study SEO after approval.
 
-**Scope:** Project index, cards, mockups, dynamic routes, related links.
+**Verification:** 29 unit tests and 26 Chrome browser tests passed. Lint, TypeScript, and the production build passed. Production smoke checks returned HTTP 200 for the four public pages and HTTP 404 for unknown project slugs, unpublished slugs, and all development routes. The project preview had no horizontal overflow at 320, 375, 768, 1024, 1440, and 1920 pixels. Keyboard focus, reduced motion, the no-script stack, filters and cursor reset were exercised. This does not establish full WCAG compliance.
 
-**Implementation tasks:**
-
-- [ ] Build typed project data model
-- [ ] Add verified project records only
-- [ ] Build project index
-- [ ] Build case study route
-- [ ] Add correct status labels
-- [ ] Implement desktop and mobile project layouts
-
-**Dependencies:** Phase 1 complete; personal project data
-
-**Expected deliverables:** Projects page and available case studies
-
-**Acceptance criteria:**
-
-- No invented metrics or screenshots
-- Slugs are descriptive
-- Public links are verified
-- Unfinished work is labeled
-
-**Verification steps:** Route tests, content audit, responsive testing
+Preview captures are in `artifacts/phase6/`. They cover the public empty states and development sample layouts. The [project content verification register](project-content-verification.md) records evidence and approval gaps. Published project media currently adds zero image bytes. The production dependency audit returned zero vulnerabilities. The full audit flagged existing Vitest development dependencies, with one moderate and two critical findings. The default format command flags Windows checkout line endings. The format check with `--end-of-line auto` passes.
 
 ## Phase 7 — Work Process, Pricing and FAQ
 
-**Status: Not started**
+**Status: Implementation verified. Full signoff remains partial due to the default format check and existing development audit findings. Public commercial terms await approval.**
 
-**Objective:** Explain delivery, pricing, and common questions.
+- [x] Add a configurable, six-step process and a scroll-driven SVG rail with a static fallback.
+- [x] Add homepage pricing and the dedicated Pricing page, including comparison, optional add-ons, and proposal terms.
+- [x] Keep provisional numeric pricing in a development-only preview. Public packages use Custom Pricing.
+- [x] Add published FAQ categories and a keyboard-accessible, single-open accordion with reduced-motion support.
+- [x] Prepare validated Phase 8 inquiry parameters. Current CTAs link to pricing scope.
+- [x] Capture and inspect the 11 browser screenshots in `artifacts/phase7/`.
+- [ ] Approve prices, payment and refund policies, revision and support commitments, handover and licensing terms.
 
-**Scope:** Six-step process, configurable packages, FAQ accordion.
+**Verification:** 34 unit tests and 29 Chrome browser tests passed. Lint, TypeScript, and the production build passed. Public routes returned HTTP 200, and unknown project slugs and development routes returned HTTP 404 in production. A clean-browser check covered 18 public document, JavaScript and client-navigation responses and found no provisional amounts. Responsive checks covered 320, 375, 768, 1024, 1440 and 1920 pixels. Keyboard, reduced-motion and no-script alternatives were exercised. Full WCAG conformance and Lighthouse scores were outside this verification.
 
-**Implementation tasks:**
+Production dependency audit found zero vulnerabilities. The full audit reports existing Vitest development findings (two critical and one moderate). Default Prettier checks flag Windows checkout line endings. Automatic line-ending detection is used for formatting verification.
 
-- [ ] Build process timeline
-- [ ] Add three package components
-- [ ] Keep final pricing hidden or unapproved
-- [ ] Define scope, revisions, exclusions, and charges
-- [ ] Build accessible FAQ
+## Phase 8 — Contact, Email, Privacy and Footer
 
-**Dependencies:** Phases 1–5 complete
+**Status: Implementation verified locally. Live delivery, release approval, and baseline format and development-audit signoff remain pending.**
 
-**Expected deliverables:** Process, pricing, and FAQ sections
+- [x] Add a shared inquiry form to the homepage and Contact page.
+- [x] Activate inquiry links, validated service and package preselection, and the footer.
+- [x] Add shared Zod validation, bounded JSON parsing, origin checks, honeypot handling, and distributed rate limits.
+- [x] Integrate Resend behind server-only configuration with safe HTML and text templates, retry idempotency, and optional constrained confirmations.
+- [x] Add optional verified contact links, WhatsApp, accessible navigation, back-to-top, and reduced-motion states.
+- [x] Add a noindex privacy draft and a development-only simulated preview.
+- [x] Capture browser screenshots under `artifacts/phase8/`.
+- [ ] Supply production delivery credentials, a verified sender, a private inbox, an approved site origin, and a distributed rate store.
+- [ ] Confirm legal identity, privacy contact, retention practices, and approved public contact methods. Approve the privacy draft.
+- [ ] Authorize a controlled live email test and verify acceptance and inbox receipt separately.
 
-**Acceptance criteria:**
+**Verification:** 46 unit tests and 33 Chrome browser tests passed. The unit suite included 12 contact tests with mocked Resend and Redis. Lint, TypeScript, production build, and the line-ending-tolerant format check passed. The built server returned HTTP 200 for all seven public pages and HTTP 404 for unknown projects and development previews. API smoke checks returned 503 for missing configuration, 400 for invalid and cross-origin requests, 413 for oversized requests, and 415 for unsupported content. The mocked rate-limit test returned 429 with Retry-After.
 
-- Package terms are explicit
-- FAQ answers reflect actual policies
-- No unapproved pricing is published
-- Accordion is keyboard accessible
+The production Contact check inspected 19 document and client-resource responses and found no private configuration or preview markers. The browser recorded 365,496 resource bytes transferred for that run. The contact preview fit all six target widths. The screenshots were captured and visually inspected. Keyboard focus and status announcements were exercised. Full WCAG conformance and live provider delivery were outside this verification.
 
-**Verification steps:** Content approval review, E2E interaction tests
+The production dependency audit found zero vulnerabilities. The full audit still reports two critical and one moderate finding in the existing Vitest development dependency tree. This phase adds Zod, Resend, and the server-only module boundary. Default formatting checks flag existing Windows checkout line endings; automatic line-ending detection is used for formatting verification.
 
-## Phase 8 — Contact Form, Email Integration and Footer
+## Phase 9 — Advanced Animation and Route Transitions
 
-**Status: Not started**
+**Status: Implementation verified locally. Default formatting and the existing development audit findings remain open.**
 
-**Objective:** Enable secure qualified project inquiries.
+- [x] Audit animation ownership, cleanup, responsiveness, and accessibility behavior.
+- [x] Integrate the bounded curtain into navigation, primary CTAs, and project flows.
+- [x] Coordinate page commit, initial preloader, focus, and native history behavior.
+- [x] Refine editorial typography, image masks, background motion, cursor, magnetic controls, and the existing hero.
+- [x] Pause offscreen continuous effects and retain reduced-motion and mobile alternatives.
+- [x] Add the development-only Motion Lab with controls and diagnostics.
+- [ ] Review actual published project imagery and complete site-wide accessibility, SEO, and performance work in Phase 10.
 
-**Scope:** Contact route, form, API endpoint, Resend, footer.
+**Verification:** 50 unit tests and 37 Chrome tests passed. Lint, TypeScript, the production build and line-ending-tolerant formatting passed. Public pages returned HTTP 200, and unknown and development routes returned HTTP 404 in production. The unconfigured Contact API retained HTTP 503. Production navigation restored focus and produced no browser errors in the smoke run. Responsive checks included 320, 375, 768, 1024, 1440, and 1920 pixels.
 
-**Implementation tasks:**
+The instrumented Chrome run linked the liquid shader successfully, showed one canvas, and confirmed the render loop paused offscreen. A production desktop navigation run recorded 616,160 bytes transferred across its resource entries. The screenshots and curtain trace are in `artifacts/phase9/`. Project visuals in the verification are development samples. No public project screenshots or performance guarantees were added.
 
-- [ ] Build contact form
-- [ ] Implement shared Zod schema
-- [ ] Implement server validation
-- [ ] Add honeypot and rate limiting
-- [ ] Configure Resend placeholders
-- [ ] Build privacy notice and success/error states
-- [ ] Add verified direct contact links
-- [ ] Build footer
-
-**Dependencies:** Phase 1 and verified contact details
-
-**Expected deliverables:** Working inquiry flow and footer
-
-**Acceptance criteria:**
-
-- No secrets in browser code
-- Server rejects invalid input
-- Error responses do not expose sensitive detail
-- Direct contact links are verified
-- Form is keyboard and screen-reader accessible
-
-**Verification steps:** Unit/integration tests, failed and successful submission checks
-
-## Phase 9 — Advanced Animations and Page Transitions
-
-**Status: Not started**
-
-**Objective:** Complete advanced cinematic motion consistently.
-
-**Scope:** Marquee, page transitions, reveals, parallax, micro-interactions.
-
-**Implementation tasks:**
-
-- [ ] Audit each section against animations.md
-- [ ] Add scoped transitions
-- [ ] Remove duplicate scroll systems
-- [ ] Verify cleanup on route changes
-- [ ] Add pause controls and reduced-motion behavior
-
-**Dependencies:** Phases 1–8 complete
-
-**Expected deliverables:** Consistent animation system
-
-**Acceptance criteria:**
-
-- Content remains accessible
-- Motion does not impede control use
-- No resource or listener leaks
-- Lower-performance devices receive fallbacks
-
-**Verification steps:** Lifecycle testing, mobile testing, reduced-motion testing
+The reference was readable through the web text view. Chrome was blocked by a browser challenge. No dependencies were installed. The production audit found zero vulnerabilities. The full audit still reports three pre-existing Vitest development findings. Default Prettier checks flag Windows checkout line endings; verification uses automatic line-ending detection.
 
 ## Phase 10 — Responsive Optimization, Accessibility, SEO and Testing
 

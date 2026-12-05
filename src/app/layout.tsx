@@ -1,6 +1,11 @@
 import type { Metadata } from "next";
 import { Cormorant_Garamond, Manrope } from "next/font/google";
 import "./globals.css";
+import "./projects/projects.css";
+import "./pricing/engagement.css";
+import "./contact/contact.css";
+import "./motion.css";
+import { Footer } from "@/components/layout/footer";
 import { AppProviders } from "@/components/providers/app-providers";
 import { Header } from "@/components/layout/header";
 import { Preloader } from "@/components/animations/preloader";
@@ -30,7 +35,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${cormorant.variable} ${manrope.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">
+      <body id="site-top" tabIndex={-1} className="min-h-full flex flex-col">
         <a className="skip-link" href="#main-content">
           Skip to main content
         </a>
@@ -40,6 +45,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <CustomCursor />
           <Header />
           {children}
+          <Footer />
         </AppProviders>
       </body>
     </html>

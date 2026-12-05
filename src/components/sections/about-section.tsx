@@ -3,7 +3,7 @@
 import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 import { useRef } from "react";
-import { gsap, ScrollTrigger, useGSAP } from "@/lib/animations/gsap";
+import { gsap, useGSAP } from "@/lib/animations/gsap";
 import { useReducedMotion } from "@/hooks/use-reduced-motion";
 import { Container } from "@/components/layout/Container";
 import { Section } from "@/components/layout/Section";
@@ -28,25 +28,32 @@ export function AboutSection({ preview = false }: { preview?: boolean }) {
         },
       });
       timeline
-        .from("[data-about-eyebrow]", { y: 12, opacity: 0, duration: 0.4 })
-        .from("[data-about-heading]", { y: 24, opacity: 0, duration: 0.8 })
-        .from("[data-about-intro]", { y: 20, opacity: 0, duration: 0.6 })
+        .from("[data-about-eyebrow]", {
+          y: 12,
+          opacity: 0.58,
+          immediateRender: false,
+          duration: 0.4,
+        })
+        .from("[data-about-heading]", {
+          y: 24,
+          opacity: 0.58,
+          immediateRender: false,
+          duration: 0.8,
+        })
+        .from("[data-about-intro]", {
+          y: 20,
+          opacity: 0.58,
+          immediateRender: false,
+          duration: 0.6,
+        })
         .from("[data-developer-value]", {
           y: 16,
-          opacity: 0,
+          opacity: 0.58,
           duration: 0.5,
           stagger: 0.06,
         });
-
-      return () => {
-        timeline.scrollTrigger?.kill();
-        timeline.kill();
-        ScrollTrigger.getAll().forEach((trigger) => {
-          if (trigger.trigger === ref.current) trigger.kill();
-        });
-      };
     },
-    { dependencies: [reducedMotion] },
+    { scope: ref, dependencies: [reducedMotion], revertOnUpdate: true },
   );
 
   return (

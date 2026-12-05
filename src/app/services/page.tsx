@@ -6,7 +6,7 @@ import { Section } from "@/components/layout/Section";
 import { SectionHeading } from "@/components/layout/SectionHeading";
 import { ServiceAccordion } from "@/components/services/service-accordion";
 import { ServiceCard } from "@/components/services/service-card";
-import { InquiryUnavailable } from "@/components/services/service-cta";
+import { ServiceInquiry } from "@/components/services/service-cta";
 import { FlowingLines } from "@/components/animations/flowing-lines";
 
 export const metadata: Metadata = {
@@ -68,7 +68,7 @@ export default function ServicesPage() {
               <ServiceCard key={service.id} service={service} />
             ))}
           </div>
-          <InquiryUnavailable />
+          <ServiceInquiry />
         </Container>
       </Section>
     </main>

@@ -271,3 +271,29 @@ Profile and skill content are typed in `src/data/profile.ts` and `src/data/skill
 ## 18. Phase 5 service boundaries
 
 Service records are defined in `src/data/services.ts` and checked against `FreelanceService` in `src/types/service.ts`. The homepage and `/services` use the same published records. Service pages and cards render on the server; the accordion, optimized image fallback, and pointer preview are isolated client components. Local concept SVGs are configured by each record's `previewImage` and `imageAlt` fields. Service actions currently link to `/services#SERVICE_SLUG`; Phase 8 may change these to `/contact?service=SERVICE_SLUG` only after that route exists. No email, WhatsApp, form submission, or inquiry success is simulated.
+
+## Phase 6 project routes
+
+The typed project catalog is shared by the homepage, index and case studies. Publication-aware queries provide ordered records, populated categories, and adjacent entries. The route uses asynchronous Next.js params and enumerates approved records for static generation. With an empty collection, Cache Components requires a reserved build probe that returns 404. The scoped project Proxy routes unknown and draft slugs to the 404 page before streaming. The case study retains its `notFound()` guard. Development fixtures are imported by development preview routes after their environment guard.
+
+The listing and case studies provide Open Graph metadata. Case studies use the approved cover or sharing image. Phase 10 can enumerate the sitemap from `getPublishedProjects()` once the production origin is approved.
+
+## Phase 7 engagement content
+
+Typed process, pricing and FAQ modules centralize content. Package cards and comparison rows read the same feature status data. FAQ clients receive published entries selected by their server parent. The Pricing page supplies its own metadata. Add the public Pricing route when Phase 10 introduces a sitemap.
+
+The development preview dynamically loads provisional price fixtures after a production guard. The Phase 8 contract is `/contact?package=starter|business|premium` or `/contact?type=custom`. The pricing utility validates those destinations. Current package links lead to public pricing details and package sections.
+
+## Phase 8 inquiry pipeline
+
+Contact search parameters are read inside a Suspense boundary. Published service and package lists govern both preselection and the shared Zod input schema. Client components receive public options and a readiness flag. Server-only modules retain sender, recipient, provider credentials and rate-store credentials.
+
+The route checks JSON content type and browser origin, caps the streaming UTF-8 body at 24 KiB, validates field bounds and identifiers, rejects the honeypot and stale attempts, and applies short-lived counters before calling Resend. The Upstash REST counter uses one atomic Redis script per bucket. On Vercel, the platform-overwritten client IP header is used only when the runtime identifies itself as Vercel and the header contains a valid IP; other deployments use the shared fallback bucket. The default per-identity cap is five accepted-for-processing attempts per fifteen minutes with a global cap. The fallback bucket caps the whole site at five per fifteen minutes. The data store receives only keyed hashes or global counter names.
+
+Resend receives an escaped HTML and plain-text notification. Configured inbox and sender are fixed, and the validated visitor address is Reply-To. Identical retry payloads from the same open form reuse an SDK idempotency key. The submission timestamp is the validated browser attempt time. A provider timeout can leave acceptance uncertain, so the form preserves the payload and offers a deliberate retry. No automatic browser retry runs. Optional confirmation uses a separate idempotency key and per-recipient and global rate limits. A failed confirmation does not change inquiry acceptance. No database stores full inquiries.
+
+## Phase 9 route motion
+
+The persistent server root renders a client TransitionProvider around navigation and route content. Opted-in Next links retain prefetch and use the documented onNavigate event. The provider covers the current page, calls the App Router, and observes pathname commit. The curtain releases on commit or after a bounded timeout. It does not own a body lock. History events cancel the curtain, and focus moves to visible destination content with preventScroll. Native modifier actions, same-path query and hash changes, forms, downloads and external links keep their existing navigation.
+
+Motion tiers derive from media queries. One Lenis instance publishes a bounded scroll sample into the existing GSAP ticker flow for eligible devices. The Three.js scene reads that sample from its own existing frame callback and pauses frames offscreen and when the document is hidden.

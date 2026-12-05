@@ -1,13 +1,17 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { Pause, Play } from "lucide-react";
 import { skillCategories } from "@/data/skills";
-import { useReducedMotion } from "@/hooks/use-reduced-motion";
+import { useAnimationVisibility } from "@/hooks/use-animation-visibility";
+import { useMotionQuality } from "@/hooks/use-motion-quality";
 
 export function TechnologyMarquee() {
   const [paused, setPaused] = useState(false);
-  const reducedMotion = useReducedMotion();
+  const ref = useRef<HTMLDivElement>(null);
+  const visible = useAnimationVisibility(ref);
+  const quality = useMotionQuality();
+  const reducedMotion = quality === "minimal" || quality === "reduced";
   const verified = skillCategories.flatMap((category) =>
     category.technologies.filter(
       (technology) => technology.status === "verified",
@@ -17,9 +21,12 @@ export function TechnologyMarquee() {
 
   const repeated = [...verified, ...verified];
   return (
-    <div className="technology-marquee relative overflow-hidden border-y border-border-subtle bg-secondary">
+    <div
+      ref={ref}
+      className="technology-marquee relative overflow-hidden border-y border-border-subtle bg-secondary"
+    >
       <div
-        className={`technology-marquee-track ${paused || reducedMotion ? "is-paused" : ""}`}
+        className={`technology-marquee-track ${paused || reducedMotion || !visible ? "is-paused" : ""}`}
         aria-hidden="true"
       >
         {repeated.map((technology, index) => (

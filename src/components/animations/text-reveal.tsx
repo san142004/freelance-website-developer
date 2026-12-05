@@ -1,10 +1,9 @@
 "use client";
-
 import type { ElementType, ReactNode } from "react";
 import { useRef } from "react";
-import { gsap, ScrollTrigger, SplitText, useGSAP } from "@/lib/animations/gsap";
+import { gsap, SplitText, useGSAP } from "@/lib/animations/gsap";
 import { motionTokens } from "@/lib/animations/motion-tokens";
-import { useReducedMotion } from "@/hooks/use-reduced-motion";
+import { useMotionQuality } from "@/hooks/use-motion-quality";
 
 type TextRevealProps = {
   children: ReactNode;
@@ -30,77 +29,70 @@ export function TextReveal({
   className,
 }: TextRevealProps) {
   const ref = useRef<HTMLElement>(null);
-  const reducedMotion = useReducedMotion();
-
+  const quality = useMotionQuality();
   useGSAP(
     () => {
-      if (!ref.current || reducedMotion) return;
-
-      let split: InstanceType<typeof SplitText> | null = null;
+      const target = ref.current;
+      if (!target || quality === "minimal" || quality === "reduced") return;
+      let split: SplitText | undefined;
       try {
-        split = SplitText.create(ref.current, {
+        split = SplitText.create(target, {
           type,
+          autoSplit: type === "lines",
           mask: type === "lines" ? "lines" : undefined,
           linesClass: "text-reveal-line",
           wordsClass: "text-reveal-word",
           charsClass: "text-reveal-char",
-        });
-        const targets =
-          type === "lines"
-            ? split.lines
-            : type === "chars"
-              ? split.chars
-              : split.words;
-
-        gsap.set(targets, {
-          yPercent: type === "lines" ? 115 : 30,
-          opacity: 0,
-        });
-        gsap.to(targets, {
-          yPercent: 0,
-          opacity: 1,
-          duration,
-          stagger,
-          delay,
-          ease: motionTokens.ease.reveal,
-          scrollTrigger:
-            reveal === "scroll"
-              ? {
-                  trigger: ref.current,
-                  start: "top 82%",
-                  once,
-                  toggleActions: once
-                    ? "play none none none"
-                    : "play none none reverse",
-                }
-              : undefined,
+          onSplit(splitText) {
+            const parts =
+              type === "lines"
+                ? splitText.lines
+                : type === "chars"
+                  ? splitText.chars
+                  : splitText.words;
+            return gsap.from(parts, {
+              yPercent: type === "lines" ? 92 : 26,
+              opacity: type === "lines" ? 0.7 : 0.45,
+              duration,
+              stagger,
+              delay,
+              ease: motionTokens.ease.entrance,
+              immediateRender: reveal === "entrance",
+              scrollTrigger:
+                reveal === "scroll"
+                  ? {
+                      trigger: target,
+                      start: "top 87%",
+                      once,
+                      toggleActions: once
+                        ? "play none none none"
+                        : "play none none reverse",
+                    }
+                  : undefined,
+            });
+          },
         });
       } catch {
-        gsap.set(ref.current, { opacity: 1 });
-      }
-
-      return () => {
         split?.revert();
-        ScrollTrigger.getAll().forEach((trigger) => {
-          if (trigger.trigger === ref.current) trigger.kill();
-        });
-      };
+      }
+      return () => split?.revert();
     },
     {
+      scope: ref,
       dependencies: [
-        reducedMotion,
+        quality,
         type,
         reveal,
         once,
         duration,
         stagger,
         delay,
+        children,
       ],
+      revertOnUpdate: true,
     },
   );
-
   const Component = Tag as ElementType;
-
   return (
     <Component ref={ref} className={className}>
       {children}

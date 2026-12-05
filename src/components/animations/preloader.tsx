@@ -5,7 +5,7 @@ import { gsap, useGSAP } from "@/lib/animations/gsap";
 import { motionTokens } from "@/lib/animations/motion-tokens";
 import { useReducedMotion } from "@/hooks/use-reduced-motion";
 
-export function Preloader() {
+export function Preloader({ onComplete }: { onComplete?: () => void }) {
   const rootRef = useRef<HTMLDivElement>(null);
   const finishedRef = useRef(false);
   const [visible, setVisible] = useState(true);
@@ -24,10 +24,19 @@ export function Preloader() {
         gsap.set(root, { pointerEvents: "none" });
         setVisible(false);
         document.body.style.overflow = previousOverflow;
-        sessionStorage.setItem("royal-preloader-seen", "true");
+        try {
+          sessionStorage.setItem("royal-preloader-seen", "true");
+        } catch {}
+        document.dispatchEvent(new Event("portfolio-intro-ready"));
+        onComplete?.();
       };
 
-      if (reducedMotion) {
+      if (
+        reducedMotion ||
+        window.matchMedia(
+          "(prefers-reduced-motion: reduce), (max-width: 767px)",
+        ).matches
+      ) {
         finish();
         return;
       }
@@ -101,7 +110,10 @@ export function Preloader() {
         document.body.style.overflow = previousOverflow;
       };
     },
-    { dependencies: [visible, reducedMotion] },
+    {
+      dependencies: [visible, reducedMotion, onComplete],
+      revertOnUpdate: true,
+    },
   );
 
   if (!visible) return null;

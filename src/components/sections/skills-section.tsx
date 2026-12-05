@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef } from "react";
-import { gsap, ScrollTrigger, useGSAP } from "@/lib/animations/gsap";
+import { gsap, useGSAP } from "@/lib/animations/gsap";
 import { useReducedMotion } from "@/hooks/use-reduced-motion";
 import { Container } from "@/components/layout/Container";
 import { Section } from "@/components/layout/Section";
@@ -25,19 +25,26 @@ export function SkillsSection() {
         },
       });
       timeline
-        .from("[data-skills-eyebrow]", { y: 12, opacity: 0, duration: 0.4 })
-        .from("[data-skills-heading]", { y: 24, opacity: 0, duration: 0.8 })
-        .from("[data-skills-copy]", { y: 16, opacity: 0, duration: 0.5 });
-
-      return () => {
-        timeline.scrollTrigger?.kill();
-        timeline.kill();
-        ScrollTrigger.getAll().forEach((trigger) => {
-          if (trigger.trigger === ref.current) trigger.kill();
+        .from("[data-skills-eyebrow]", {
+          y: 12,
+          opacity: 0.58,
+          immediateRender: false,
+          duration: 0.4,
+        })
+        .from("[data-skills-heading]", {
+          y: 24,
+          opacity: 0.58,
+          immediateRender: false,
+          duration: 0.8,
+        })
+        .from("[data-skills-copy]", {
+          y: 16,
+          opacity: 0.58,
+          immediateRender: false,
+          duration: 0.5,
         });
-      };
     },
-    { dependencies: [reducedMotion] },
+    { scope: ref, dependencies: [reducedMotion], revertOnUpdate: true },
   );
 
   return (

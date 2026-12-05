@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { TransitionLink as Link } from "@/components/animations/transition-link";
 
 type BrandLogoProps = {
   compact?: boolean;
