@@ -3,6 +3,7 @@
 import { useRef, useState } from "react";
 import { gsap, useGSAP } from "@/lib/animations/gsap";
 import { motionTokens } from "@/lib/animations/motion-tokens";
+import { portfolioData } from "@/data/portfolio";
 import { useReducedMotion } from "@/hooks/use-reduced-motion";
 
 export function Preloader({ onComplete }: { onComplete?: () => void }) {
@@ -31,7 +32,13 @@ export function Preloader({ onComplete }: { onComplete?: () => void }) {
         onComplete?.();
       };
 
+      let alreadySeen = false;
+      try {
+        alreadySeen = sessionStorage.getItem("royal-preloader-seen") === "true";
+      } catch {}
+
       if (
+        alreadySeen ||
         reducedMotion ||
         window.matchMedia(
           "(prefers-reduced-motion: reduce), (max-width: 767px)",
@@ -131,7 +138,7 @@ export function Preloader({ onComplete }: { onComplete?: () => void }) {
           data-preloader-monogram
           className="grid size-20 place-items-center rounded-full border border-border-accent text-2xl font-semibold text-accent-light"
         >
-          RP
+          {portfolioData.profile.initials}
         </div>
         <div
           data-preloader-line
@@ -141,7 +148,7 @@ export function Preloader({ onComplete }: { onComplete?: () => void }) {
           data-preloader-label
           className="mt-4 text-xs font-semibold tracking-[0.18em] text-accent-light uppercase"
         >
-          Royal Portfolio
+          {portfolioData.profile.brand}
         </p>
       </div>
     </div>

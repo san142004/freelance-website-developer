@@ -270,3 +270,7 @@ The contact layout places the editorial headline and approved contact methods be
 ## Phase 9 visual continuity
 
 The route curtain uses Royal Black, a thin metallic leading edge, and the provisional RP monogram. Restrained gold dividers connect the Work Process and Contact sections. A gold mask introduces case study media. The hero keeps its original ribbon geometry, with a softer highlight and calmer shader movement. The supplied reference was available through the web text view; a browser challenge prevented reliable inspection of its interactive behavior in Chrome.
+
+## Phase 10 accessibility and contrast refinements
+
+Global base resets (`a { color: inherit; }`, etc.) are scoped inside `@layer base` in `src/app/globals.css` so Tailwind v4 utility classes (`text-background`, `text-accent-light`) retain expected specificity on `<Link>` CTAs, preserving `8.95:1` contrast (`#080808` on `#C9A96E`) on primary gold actions. Form inputs (`Input`, `Select`, `Textarea`) use `border-border-accent` (`#806638`, `3.49:1` on `#111111`) for WCAG 2.2 non-text boundary contrast, and `html` defines `scroll-padding-top: 96px` so anchor links clear the fixed header. Service accordion triggers and cards preserve logical `h2` -> `h3` -> `h4` heading nesting.

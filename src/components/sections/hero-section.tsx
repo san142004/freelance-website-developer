@@ -15,6 +15,7 @@ import { MagneticButton } from "@/components/animations/magnetic-button";
 import { MouseSpotlight } from "@/components/animations/mouse-spotlight";
 import { ScrollIndicator } from "@/components/animations/scroll-indicator";
 import { SceneFallback } from "@/components/three/scene-fallback";
+import { portfolioData } from "@/data/portfolio";
 
 const HeroCanvas = dynamic(
   () =>
@@ -80,21 +81,22 @@ export function HeroSection({
                 aria-hidden="true"
                 className="size-2 rotate-45 border border-accent"
               />
-              Independent Creative Web Developer
+              {portfolioData.profile.name} — {portfolioData.profile.role}
             </p>
             <h1
               id="hero-heading"
               data-hero-headline
               className="hero-heading mt-6"
             >
-              Crafting <span>Digital</span> <em>Excellence.</em>
+              {portfolioData.profile.heroHeadline.prefix}{" "}
+              <span>{portfolioData.profile.heroHeadline.emphasis}</span>{" "}
+              <em>{portfolioData.profile.heroHeadline.suffix}</em>
             </h1>
             <p
               data-hero-description
               className="mt-7 max-w-xl text-body-large text-secondary"
             >
-              I build exceptional digital experiences for ambitious businesses
-              and modern brands.
+              {portfolioData.profile.introduction}
             </p>
             <div className="mt-9 flex flex-wrap items-center gap-4">
               <MagneticButton strength={10}>

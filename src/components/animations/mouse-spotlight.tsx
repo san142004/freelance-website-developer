@@ -13,23 +13,41 @@ export function MouseSpotlight({ enabled = true }: { enabled?: boolean }) {
 
     const spotlight = ref.current;
     gsap.set(spotlight, { opacity: 0 });
+    const xTo = gsap.quickTo(spotlight, "x", {
+      duration: 0.35,
+      ease: "power2.out",
+    });
+    const yTo = gsap.quickTo(spotlight, "y", {
+      duration: 0.35,
+      ease: "power2.out",
+    });
+    let visible = false;
 
     const move = (event: PointerEvent) => {
-      gsap.to(spotlight, {
-        x: event.clientX,
-        y: event.clientY,
-        opacity: 0.16,
-        duration: 0.35,
-        overwrite: true,
-      });
+      if (event.pointerType === "touch") return;
+      if (!visible) {
+        visible = true;
+        gsap.to(spotlight, {
+          opacity: 0.16,
+          duration: 0.25,
+          overwrite: "auto",
+        });
+      }
+      xTo(event.clientX);
+      yTo(event.clientY);
     };
-    const hide = () => gsap.to(spotlight, { opacity: 0, duration: 0.2 });
+    const hide = () => {
+      visible = false;
+      gsap.to(spotlight, { opacity: 0, duration: 0.2, overwrite: "auto" });
+    };
 
     window.addEventListener("pointermove", move, { passive: true });
     document.documentElement.addEventListener("pointerleave", hide);
     return () => {
       window.removeEventListener("pointermove", move);
       document.documentElement.removeEventListener("pointerleave", hide);
+      xTo.tween.kill();
+      yTo.tween.kill();
       gsap.killTweensOf(spotlight);
     };
   }, [enabled, canUse]);

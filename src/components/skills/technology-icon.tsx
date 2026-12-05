@@ -2,6 +2,7 @@ import {
   Braces,
   Database,
   GitBranch,
+  Layers,
   Palette,
   Server,
   Sparkles,
@@ -10,11 +11,13 @@ import {
 } from "lucide-react";
 
 const categoryIcons: Record<string, LucideIcon> = {
-  frontend: Palette,
-  backend: Server,
-  database: Database,
+  frontend: Layers,
+  styling: Palette,
+  core: Braces,
   motion: Sparkles,
   tools: Terminal,
+  backend: Server,
+  database: Database,
 };
 
 export function TechnologyIcon({

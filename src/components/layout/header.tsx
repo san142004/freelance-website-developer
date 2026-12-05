@@ -7,6 +7,7 @@ import { usePathname } from "next/navigation";
 import { BrandLogo } from "@/components/layout/brand-logo";
 import { FullscreenMenu } from "@/components/layout/fullscreen-menu";
 import { MagneticButton } from "@/components/animations/magnetic-button";
+import { homepageSectionNavigation } from "@/config/navigation";
 
 export function Header() {
   const pathname = usePathname();
@@ -36,8 +37,22 @@ export function Header() {
             : "border-transparent bg-transparent"
         }`}
       >
-        <div className="mx-auto flex h-20 w-[calc(100%-32px)] max-w-[1440px] items-center justify-between sm:w-[calc(100%-64px)] lg:w-[calc(100%-96px)]">
+        <div className="mx-auto flex h-20 w-[calc(100%-32px)] max-w-[1440px] items-center justify-between gap-4 sm:w-[calc(100%-64px)] lg:w-[calc(100%-96px)]">
           <BrandLogo compact />
+          <nav
+            aria-label="Primary section navigation"
+            className="hidden items-center gap-6 lg:flex"
+          >
+            {homepageSectionNavigation.slice(0, 6).map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                className="text-xs font-medium tracking-[0.14em] text-secondary uppercase transition-colors hover:text-accent-light"
+              >
+                {item.label}
+              </Link>
+            ))}
+          </nav>
           <div className="flex items-center gap-2 sm:gap-4">
             <MagneticButton strength={8}>
               <Link

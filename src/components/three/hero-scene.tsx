@@ -3,7 +3,7 @@
 import { useRef } from "react";
 import { useAnimationVisibility } from "@/hooks/use-animation-visibility";
 import { Canvas } from "@react-three/fiber";
-import * as THREE from "three";
+import { ACESFilmicToneMapping, SRGBColorSpace } from "three";
 import type { RenderQuality } from "@/hooks/use-render-quality";
 import { GoldSculpture } from "@/components/three/gold-sculpture";
 import { GoldParticles } from "@/components/three/gold-particles";
@@ -44,9 +44,9 @@ export function HeroScene({
         }}
         camera={{ position: [0, 0, 5.2], fov: 38 }}
         onCreated={({ gl }) => {
-          gl.toneMapping = THREE.ACESFilmicToneMapping;
+          gl.toneMapping = ACESFilmicToneMapping;
           gl.toneMappingExposure = 1;
-          gl.outputColorSpace = THREE.SRGBColorSpace;
+          gl.outputColorSpace = SRGBColorSpace;
           gl.domElement.addEventListener(
             "webglcontextlost",
             (event) => {

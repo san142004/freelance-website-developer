@@ -1,4 +1,4 @@
 import type { Project } from "@/types/project";
+import { portfolioData } from "./portfolio";
 
-// Add approved records after completing the project content verification register.
-export const projects: readonly Project[] = [];
+export const projects: readonly Project[] = portfolioData.projects;

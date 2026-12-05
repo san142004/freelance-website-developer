@@ -1,11 +1,12 @@
 import { TransitionLink as Link } from "@/components/animations/transition-link";
-import { siteNavigation } from "@/config/navigation";
+import { homepageSectionNavigation, siteNavigation } from "@/config/navigation";
 import { KineticTypography as RollingText } from "@/components/animations/kinetic-typography";
 
 const navigation = [
   ...siteNavigation,
-  { href: "/#process", label: "Work Process" },
-  { href: "/#faq", label: "FAQ" },
+  ...homepageSectionNavigation.filter((item) =>
+    ["/#experience", "/#skills", "/#education"].includes(item.href),
+  ),
 ];
 export function FooterNavigation() {
   return (

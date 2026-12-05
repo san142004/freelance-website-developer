@@ -35,7 +35,9 @@ export const Select = forwardRef<HTMLSelectElement, SelectProps>(
           }
           className={cn(
             "min-h-12 w-full rounded-sm border bg-surface px-4 py-3 text-base text-primary",
-            error ? "border-error" : "border-border-subtle",
+            error
+              ? "border-error"
+              : "border-border-accent hover:border-border-interactive",
             "disabled:cursor-not-allowed disabled:opacity-60",
             className,
           )}

@@ -1,4 +1,6 @@
 export const projectCategories = [
+  "Luxury Hospitality Website",
+  "E-commerce Web Application",
   "Business Websites",
   "E-commerce",
   "Web Applications",

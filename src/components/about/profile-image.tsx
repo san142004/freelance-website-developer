@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { portfolioData } from "@/data/portfolio";
 import { profile } from "@/data/profile";
 import { ImageReveal } from "@/components/animations/image-reveal";
 
@@ -30,10 +31,10 @@ export function ProfileImage({ replayKey = 0 }: { replayKey?: number }) {
             <div
               className="grid h-full place-items-center"
               role="img"
-              aria-label="Developer profile photograph placeholder"
+              aria-label={profile.profileImageAlt}
             >
               <div className="grid size-32 place-items-center rounded-full border border-border-accent text-5xl font-semibold text-accent-light">
-                RP
+                {portfolioData.profile.initials}
               </div>
             </div>
           )}

@@ -5,6 +5,7 @@ import "./projects/projects.css";
 import "./pricing/engagement.css";
 import "./contact/contact.css";
 import "./motion.css";
+import { getSeoConfig } from "@/config/seo";
 import { Footer } from "@/components/layout/footer";
 import { AppProviders } from "@/components/providers/app-providers";
 import { Header } from "@/components/layout/header";
@@ -24,9 +25,24 @@ const manrope = Manrope({
   weight: ["400", "500", "600", "700"],
 });
 
+const seo = getSeoConfig();
+
 export const metadata: Metadata = {
-  title: "Royal Portfolio",
-  description: "Creative freelance web developer portfolio foundation.",
+  ...(seo.origin ? { metadataBase: new URL(seo.origin) } : {}),
+  title: seo.defaultTitle,
+  description: seo.defaultDescription,
+  openGraph: {
+    title: seo.defaultTitle,
+    description: seo.defaultDescription,
+    type: "website",
+    locale: seo.locale,
+    siteName: seo.siteName,
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: seo.defaultTitle,
+    description: seo.defaultDescription,
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

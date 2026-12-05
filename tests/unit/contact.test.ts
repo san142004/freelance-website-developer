@@ -89,11 +89,13 @@ function configureDelivery() {
   );
 }
 
-it("omits unavailable contact methods and validates WhatsApp links", () => {
+it("exposes verified public contact methods without inventing LinkedIn and validates WhatsApp links", () => {
   expect(getPublicContact({})).toMatchObject({
-    email: undefined,
+    email: "sanchitpawar53@gmail.com",
+    phone: "+91 9923960081",
+    phoneHref: "tel:+919923960081",
     whatsapp: undefined,
-    socials: [],
+    socials: [{ label: "GitHub", href: "https://github.com/san142004" }],
   });
   expect(whatsappUrl("1234")).toBeUndefined();
   expect(whatsappUrl("+1 (202) 555-0100", "Hi & hello")).toBe(
@@ -139,12 +141,12 @@ it("validates required inputs, privacy, bounded content and known identifiers", 
 it("accepts only eligible query selections and normalizes supported aliases", () => {
   expect(
     getInquirySelection({
-      service: "ecommerce",
+      service: "react",
       package: "starter",
       type: "custom",
     }),
   ).toEqual({
-    service: "ecommerce-websites",
+    service: "react-nextjs-applications",
     package: "starter",
     type: "custom",
   });

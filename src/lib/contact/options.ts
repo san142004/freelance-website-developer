@@ -36,7 +36,11 @@ export const timelineOptions = [
 ];
 const aliases: Readonly<Record<string, string>> = {
   "business-website": "business-websites",
-  ecommerce: "ecommerce-websites",
+  frontend: "frontend-development",
+  react: "react-nextjs-applications",
+  fullstack: "fullstack-web-applications",
+  redesign: "responsive-redesign",
+  "3d": "interactive-3d-experiences",
 };
 export const optionLabel = (list: readonly InquiryOption[], value: string) =>
   list.find((option) => option.value === value)?.label;

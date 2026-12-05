@@ -32,7 +32,9 @@ export const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
           }
           className={cn(
             "min-h-32 w-full resize-y rounded-sm border bg-surface px-4 py-3 text-base text-primary placeholder:text-secondary",
-            error ? "border-error" : "border-border-subtle",
+            error
+              ? "border-error"
+              : "border-border-accent hover:border-border-interactive",
             "disabled:cursor-not-allowed disabled:opacity-60",
             className,
           )}

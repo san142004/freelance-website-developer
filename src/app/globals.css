@@ -65,48 +65,55 @@
   --font-display: var(--font-display);
 }
 
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-}
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
 
-html {
-  background: var(--color-background);
-  color-scheme: dark;
-}
+  html {
+    background: var(--color-background);
+    color-scheme: dark;
+    scroll-padding-top: 96px;
+  }
 
-body {
-  margin: 0;
-  background: var(--color-background);
-  color: var(--color-text-primary);
-  font-family: var(--font-sans), "Manrope", Arial, sans-serif;
-  font-size: 1rem;
-  line-height: 1.6;
-  text-rendering: optimizeLegibility;
-}
+  body {
+    margin: 0;
+    background: var(--color-background);
+    color: var(--color-text-primary);
+    font-family: var(--font-sans), "Manrope", Arial, sans-serif;
+    font-size: 1rem;
+    line-height: 1.6;
+    text-rendering: optimizeLegibility;
+  }
 
-::selection {
-  background: var(--color-accent);
-  color: var(--color-background);
-}
+  body#site-top:focus {
+    outline: none;
+  }
 
-a {
-  color: inherit;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 4px;
-}
+  ::selection {
+    background: var(--color-accent);
+    color: var(--color-background);
+  }
 
-button,
-input,
-textarea,
-select {
-  font: inherit;
-}
+  a {
+    color: inherit;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 4px;
+  }
 
-:focus-visible {
-  outline: 3px solid var(--color-focus-ring);
-  outline-offset: 3px;
+  button,
+  input,
+  textarea,
+  select {
+    font: inherit;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-focus-ring);
+    outline-offset: 3px;
+  }
 }
 
 .skip-link {

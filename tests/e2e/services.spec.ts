@@ -24,29 +24,29 @@ test("service accordion updates accessible state and service anchors resolve", a
   await page.goto("/services");
   await expect(page.locator("[data-preloader]")).toHaveCount(0);
   const accordion = page.locator(".services-overview-section");
-  const business = accordion.getByRole("button", {
-    name: /Business Website Development/,
+  const frontend = accordion.getByRole("button", {
+    name: /Frontend Website Development/,
   });
-  const ecommerce = accordion.getByRole("button", {
-    name: /E-commerce Website Development/,
+  const reactApps = accordion.getByRole("button", {
+    name: /React.js and Next.js Applications/,
   });
-  await ecommerce.click();
-  await expect(ecommerce).toHaveAttribute("aria-expanded", "true");
-  await expect(business).toHaveAttribute("aria-expanded", "false");
-  await expect(page.locator("#ecommerce-websites")).toBeAttached();
+  await reactApps.click();
+  await expect(reactApps).toHaveAttribute("aria-expanded", "true");
+  await expect(frontend).toHaveAttribute("aria-expanded", "false");
+  await expect(page.locator("#react-nextjs-applications")).toBeAttached();
   await expect(
     accordion
-      .getByRole("region", { name: /E-commerce Website Development/ })
+      .getByRole("region", { name: /React.js and Next.js Applications/ })
       .getByRole("link", { name: /Explore this service/ }),
-  ).toHaveAttribute("href", "/services#ecommerce-websites");
-  await ecommerce.focus();
+  ).toHaveAttribute("href", "/services#react-nextjs-applications");
+  await reactApps.focus();
   await page.keyboard.press("Enter");
-  await expect(ecommerce).toHaveAttribute("aria-expanded", "false");
+  await expect(reactApps).toHaveAttribute("aria-expanded", "false");
   expect(errors).toEqual([]);
   await page.keyboard.press("Space");
-  await expect(ecommerce).toHaveAttribute("aria-expanded", "true");
+  await expect(reactApps).toHaveAttribute("aria-expanded", "true");
   await page.keyboard.press("Enter");
-  await expect(ecommerce).toHaveAttribute("aria-expanded", "false");
+  await expect(reactApps).toHaveAttribute("aria-expanded", "false");
 });
 
 test("mobile service presentation has inline previews and no horizontal overflow", async ({
@@ -55,7 +55,7 @@ test("mobile service presentation has inline previews and no horizontal overflow
   await page.setViewportSize({ width: 320, height: 800 });
   await page.goto("/services");
   const trigger = page
-    .getByRole("button", { name: /Business Website Development/ })
+    .getByRole("button", { name: /Frontend Website Development/ })
     .first();
   await trigger.click();
   await expect(
@@ -95,7 +95,7 @@ test("captures Phase 5 visual checkpoints", async ({ page }) => {
   });
   const firstRow = page
     .locator("#services")
-    .getByRole("button", { name: /Business Website Development/ });
+    .getByRole("button", { name: /Frontend Website Development/ });
   await firstRow.hover();
   await expect(page.locator("#services .service-hover-preview")).toBeVisible();
   await page.locator("#services").screenshot({
@@ -132,7 +132,7 @@ test("captures Phase 5 visual checkpoints", async ({ page }) => {
   await expect(page.locator("[data-preloader]")).toHaveCount(0);
   const mobileServiceRow = page
     .locator("#services")
-    .getByRole("button", { name: /Business Website Development/ });
+    .getByRole("button", { name: /Frontend Website Development/ });
   const mobileBox = await mobileServiceRow.boundingBox();
   if (!mobileBox) throw new Error("The mobile service row was not laid out.");
   await page.mouse.move(mobileBox.x + 40, mobileBox.y + mobileBox.height / 2);

@@ -45,12 +45,11 @@ export function validateProjects(projects: readonly Project[]) {
         !project.description.trim() ||
         !project.role?.trim() ||
         !project.contribution?.trim() ||
-        !project.cover ||
         !project.technologies?.length ||
         !project.publicationNotes?.trim())
     ) {
       report(
-        "Published projects require a title, description, role, contribution, cover, technologies and publication notes",
+        "Published projects require a title, description, role, contribution, technologies and publication notes",
       );
     }
     for (const link of Object.values(project.links ?? {})) {

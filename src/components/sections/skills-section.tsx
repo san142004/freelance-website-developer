@@ -66,8 +66,8 @@ export function SkillsSection() {
             data-skills-copy
             className="mt-5 max-w-xl text-body text-secondary"
           >
-            Modern tools, creative thinking and purposeful development.
-            Candidate skills are clearly labeled until personally verified.
+            Frontend engineering, responsive styling, API integration, and 3D
+            exploration — with GSAP clearly marked as currently learning.
           </p>
           <div className="mt-12">
             <SkillGrid />

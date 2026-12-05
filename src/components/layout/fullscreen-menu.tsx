@@ -6,7 +6,7 @@ import { useEffect, useRef } from "react";
 import { gsap } from "@/lib/animations/gsap";
 import { motionTokens } from "@/lib/animations/motion-tokens";
 import { useReducedMotion } from "@/hooks/use-reduced-motion";
-import { siteNavigation } from "@/config/navigation";
+import { homepageSectionNavigation, siteNavigation } from "@/config/navigation";
 import { BrandLogo } from "@/components/layout/brand-logo";
 
 type FullscreenMenuProps = {
@@ -159,6 +159,21 @@ export function FullscreenMenu({
               </li>
             ))}
           </ol>
+          <div className="mt-8 border-t border-border-subtle pt-6">
+            <p className="eyebrow mb-4">On This Page</p>
+            <div className="flex flex-wrap gap-3">
+              {homepageSectionNavigation.map((section) => (
+                <Link
+                  key={section.href}
+                  href={section.href}
+                  onClick={() => onClose()}
+                  className="rounded-sm border border-border-subtle px-3.5 py-2 text-xs font-medium tracking-[0.12em] text-secondary uppercase transition-colors hover:border-border-accent hover:text-accent-light"
+                >
+                  {section.label}
+                </Link>
+              ))}
+            </div>
+          </div>
         </nav>
       </div>
     </div>

@@ -296,3 +296,11 @@ The homepage uses the existing text reveal and contour background. Form and foot
 | Pointer and navigation                       | Desktop pointer movement, focus, menu toggle and hover                                                                             | Reused quick tweens, scoped handlers and explicit teardown                                                         | No custom cursor or magnetic movement on touch, coarse pointer or reduced motion                                          |
 
 The audit found one GSAP registration and one Lenis ticker. Phase 9 removes global trigger scans in reveal and section cleanup, delays hero entrances until the intro finishes, and prevents repeated magnetic layout reads by caching the stationary hit area for each hover.
+
+## Phase 10 motion and WebGL refinements
+
+- `Preloader` checks `sessionStorage.getItem("royal-preloader-seen")` before initializing timelines so repeat route reloads within the same session do not replay the preloader overlay.
+- `ScrollIndicator` scrolls to `#intro-marquee` (with `#about` fallback), aligning behavior with its accessible label.
+- `CardTilt` and `ServiceAccordion.movePreview` cache `getBoundingClientRect()` on `pointerenter` and use `gsap.quickTo` (with explicit tween cleanup) to prevent repeated layout measurements on pointer move.
+- `MouseSpotlight` uses `gsap.quickTo` instead of allocating a new tween per pointer move.
+- Three.js hero modules (`hero-scene.tsx`, `gold-sculpture.tsx`, `gold-particles.tsx`, `liquid-gold.tsx`) use named `three` imports, reuse `Vector3` scratch vectors in geometry construction, memoize shader uniforms, and explicitly dispose `GoldParticles` and `GoldSculpture` `BufferGeometry` instances. `@react-three/drei` was removed as unused.

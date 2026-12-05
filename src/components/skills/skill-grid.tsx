@@ -35,19 +35,10 @@ export function SkillGrid() {
   return (
     <div
       ref={ref}
-      className="grid auto-rows-auto gap-4 md:grid-cols-2 xl:grid-cols-6"
+      className="grid auto-rows-auto gap-4 md:grid-cols-2 xl:grid-cols-3"
     >
-      {skillCategories.map((category, index) => (
-        <div
-          key={category.id}
-          className={
-            index < 2
-              ? "xl:col-span-3"
-              : index === 2
-                ? "xl:col-span-2"
-                : "xl:col-span-2"
-          }
-        >
+      {skillCategories.map((category) => (
+        <div key={category.id}>
           <SkillCard category={category} />
         </div>
       ))}

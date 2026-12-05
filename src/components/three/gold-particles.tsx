@@ -1,8 +1,8 @@
 "use client";
 
-import { useMemo, useRef } from "react";
+import { useEffect, useMemo, useRef } from "react";
 import { useFrame } from "@react-three/fiber";
-import * as THREE from "three";
+import type { BufferGeometry, Points } from "three";
 import type { RenderQuality } from "@/hooks/use-render-quality";
 
 type GoldParticlesProps = {
@@ -11,7 +11,8 @@ type GoldParticlesProps = {
 };
 
 export function GoldParticles({ quality, reducedMotion }: GoldParticlesProps) {
-  const pointsRef = useRef<THREE.Points>(null);
+  const pointsRef = useRef<Points>(null);
+  const geometryRef = useRef<BufferGeometry>(null);
   const positions = useMemo(() => {
     const count = quality === "high" ? 220 : quality === "medium" ? 90 : 36;
     const value = new Float32Array(count * 3);
@@ -26,6 +27,11 @@ export function GoldParticles({ quality, reducedMotion }: GoldParticlesProps) {
     return value;
   }, [quality]);
 
+  useEffect(() => {
+    const geometry = geometryRef.current;
+    return () => geometry?.dispose();
+  }, [positions]);
+
   useFrame((state, delta) => {
     if (!pointsRef.current || reducedMotion) return;
     pointsRef.current.rotation.y += delta * 0.012;
@@ -33,7 +39,7 @@ export function GoldParticles({ quality, reducedMotion }: GoldParticlesProps) {
 
   return (
     <points ref={pointsRef}>
-      <bufferGeometry>
+      <bufferGeometry ref={geometryRef}>
         <bufferAttribute attach="attributes-position" args={[positions, 3]} />
       </bufferGeometry>
       <pointsMaterial

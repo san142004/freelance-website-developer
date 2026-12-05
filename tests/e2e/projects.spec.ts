@@ -19,7 +19,7 @@ test("homepage showcases projects and exposes the public projects index", async 
   await expect(
     page.getByRole("heading", { name: "Selected Work" }),
   ).toBeVisible();
-  await expect(page).toHaveTitle("Selected Work | Royal Portfolio");
+  await expect(page).toHaveTitle("Selected Work | Sanchit Pawar");
   expect(errors).toEqual([]);
 });
 

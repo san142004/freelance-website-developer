@@ -340,36 +340,29 @@ The reference was readable through the web text view. Chrome was blocked by a br
 
 ## Phase 10 — Responsive Optimization, Accessibility, SEO and Testing
 
-**Status: Not started**
+**Status: Technically complete locally. Publication and deployment blockers remain pending owner content approval and production environment configuration.**
 
-**Objective:** Validate the full experience against quality requirements.
-
-**Scope:** Responsive, accessibility, metadata, sitemap, robots, schema, testing.
+**Objective:** Validate the full experience against quality requirements, optimize performance, finalize SEO architecture, harden security headers, and verify accessibility and testing.
 
 **Implementation tasks:**
 
-- [ ] Test 320–1920px layouts
-- [ ] Run automated accessibility checks
-- [ ] Complete keyboard and screen-reader review
-- [ ] Add canonical and Open Graph metadata
-- [ ] Generate sitemap and robots configuration
-- [ ] Add appropriate structured data
-- [ ] Run Lighthouse and Web Vitals checks
-- [ ] Run unit, integration, and E2E suites
+- [x] Inspect complete workspace, dependencies, routes, assets, and baseline metrics
+- [x] Remove unused `@react-three/drei` dependency and unused starter SVG assets
+- [x] Add `.prettierrc` (`endOfLine: "auto"`) so `npm run format:check` passes cleanly
+- [x] Optimize Three.js imports/allocations/disposal, GSAP `quickTo`/cached bounds, and Preloader session replay skip
+- [x] Fix Tailwind `@layer base` cascade override restoring 8.95:1 CTA contrast (`#080808` on `#C9A96E`)
+- [x] Improve form boundary contrast (`border-border-accent`), `ServiceAccordion`/`ServiceCard` heading hierarchy, and `ScrollIndicator` target
+- [x] Implement `src/config/seo.ts`, unique page metadata, `sitemap.ts`, `robots.ts`, JSON-LD structured data, Open Graph/Twitter images, `icon.tsx`, `apple-icon.tsx`, and `manifest.ts`
+- [x] Add `error.tsx`, `global-error.tsx`, dynamic route `loading.tsx`, and HTTP security headers (`next.config.ts`)
+- [x] Test `320`–`1920px` layouts in Chrome with zero horizontal overflow
+- [x] Run unit/integration suite (`58` passed) and Chrome E2E suite (`42` passed)
+- [x] Inspect `13` rendered Phase 10 screenshots under `artifacts/phase10/`
+- [x] Publish `reports/performance.md`, `reports/accessibility.md`, `reports/security.md`, `reports/seo.md`, `reports/testing.md`, and `RELEASE_CHECKLIST.md`
+- [ ] Upgrade `vitest` to v5 in a dedicated maintenance PR to clear 3 pre-existing dev-only findings
+- [ ] Run Lighthouse CLI / cross-engine Firefox & WebKit / manual screen-reader checks (tools unavailable in current environment)
+- [ ] Resolve content/legal/deployment release blockers (verified identity, project case studies, pricing/terms approval, `NEXT_PUBLIC_SITE_URL`, Resend & Upstash production credentials)
 
-**Dependencies:** Phases 1–9 complete
-
-**Expected deliverables:** Production-quality verification report
-
-**Acceptance criteria:**
-
-- No unintended overflow
-- Automated accessibility target is approached and blocked issues are resolved
-- SEO routes are unique and canonical
-- Core Web Vitals remain within target in repeatable test conditions
-- Tests and limitations are truthfully reported
-
-**Verification steps:** Automated and manual test matrix
+**Verification:** `npm run lint`, `npm run typecheck`, `npm run format:check`, `npm run test` (7 files, 58 tests), `npm run build` (31/31 routes), `npm audit --omit=dev` (0 prod vulnerabilities), and `npm run test:e2e -- --workers=1` (Chrome, 42 tests) passed. Production `next start` checks confirmed HTTP 200 and security headers on all 7 public routes + SEO/icon endpoints, HTTP 404 on `/projects/unknown-slug` and all 10 `/dev/*` routes, and 0 console/page errors. See `reports/` and `RELEASE_CHECKLIST.md`.
 
 ## Phase 11 — Production Deployment
 

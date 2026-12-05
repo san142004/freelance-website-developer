@@ -18,6 +18,8 @@ import { profile } from "@/data/profile";
 import { skillCategories } from "@/data/skills";
 import { AboutSection } from "@/components/sections/about-section";
 import { SkillsSection } from "@/components/sections/skills-section";
+import { ScrollIndicator } from "@/components/animations/scroll-indicator";
+import { Preloader } from "@/components/animations/preloader";
 
 describe("Phase 1 UI primitives", () => {
   it("renders button variants and accessible names", () => {
@@ -121,7 +123,7 @@ describe("Phase 1 UI primitives", () => {
     expect(
       screen.getByRole("heading", {
         level: 1,
-        name: "Crafting Digital Excellence.",
+        name: "Crafting Digital Experiences That Make an Impact.",
       }),
     ).toBeInTheDocument();
     expect(
@@ -139,19 +141,21 @@ describe("Phase 1 UI primitives", () => {
     ).toBeInTheDocument();
   });
 
-  it("keeps personal profile fields honest and resume unavailable", () => {
-    expect(profile.developerName).toBeNull();
+  it("exposes finalized profile fields while keeping unprovided assets null", () => {
+    expect(profile.developerName).toBe("Sanchit Pawar");
+    expect(profile.githubUrl).toBe("https://github.com/san142004");
+    expect(profile.linkedinUrl).toBeNull();
     expect(profile.profileImagePath).toBeNull();
     expect(profile.resumePath).toBeNull();
   });
 
-  it("marks unconfirmed technologies as candidates", () => {
-    const candidates = skillCategories.flatMap((category) =>
+  it("marks GSAP honestly as currently learning", () => {
+    const learning = skillCategories.flatMap((category) =>
       category.technologies.filter(
-        (technology) => technology.status === "candidate",
+        (technology) => technology.status === "learning",
       ),
     );
-    expect(candidates.length).toBeGreaterThan(0);
+    expect(learning.map((tech) => tech.name)).toContain("GSAP");
   });
 
   it("renders About and Skills sections", () => {
@@ -167,5 +171,27 @@ describe("Phase 1 UI primitives", () => {
     expect(
       screen.getByRole("heading", { name: "Powered by Technology." }),
     ).toBeInTheDocument();
+  });
+
+  it("scrolls to intro-marquee when ScrollIndicator is activated", () => {
+    const marquee = document.createElement("div");
+    marquee.id = "intro-marquee";
+    marquee.scrollIntoView = vi.fn();
+    document.body.appendChild(marquee);
+    render(<ScrollIndicator />);
+    fireEvent.click(
+      screen.getByRole("button", { name: "Scroll to introduction marquee" }),
+    );
+    expect(marquee.scrollIntoView).toHaveBeenCalledTimes(1);
+    marquee.remove();
+  });
+
+  it("skips preloader replay when already seen in session", () => {
+    sessionStorage.setItem("royal-preloader-seen", "true");
+    const onComplete = vi.fn();
+    const { container } = render(<Preloader onComplete={onComplete} />);
+    expect(onComplete).toHaveBeenCalledTimes(1);
+    expect(container.querySelector("[data-preloader]")).not.toBeInTheDocument();
+    sessionStorage.removeItem("royal-preloader-seen");
   });
 });

@@ -1,20 +1,18 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { createPageMetadata } from "@/config/seo";
 import { Container } from "@/components/layout/Container";
-import { getPublicContact, siteOrigin } from "@/config/contact";
+import { getPublicContact } from "@/config/contact";
 
-const title = "Privacy Policy | Royal Portfolio";
+const title = "Privacy Policy | Sanchit Pawar";
 const description =
   "Draft privacy notice describing the portfolio’s project inquiry and rate-limiting practices.";
-export const metadata: Metadata = {
+export const metadata: Metadata = createPageMetadata({
   title,
   description,
-  openGraph: { title, description },
-  robots: { index: false, follow: true },
-  alternates: siteOrigin()
-    ? { canonical: `${siteOrigin()}/privacy-policy` }
-    : undefined,
-};
+  pathname: "/privacy-policy",
+  noIndex: true,
+});
 
 export default function PrivacyPolicy() {
   const config = getPublicContact();

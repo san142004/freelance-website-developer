@@ -6,9 +6,10 @@ export function ScrollIndicator() {
   const reducedMotion = useReducedMotion();
 
   const handleClick = () => {
-    document
-      .getElementById("about")
-      ?.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth" });
+    const target =
+      document.getElementById("intro-marquee") ??
+      document.getElementById("about");
+    target?.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth" });
   };
 
   return (

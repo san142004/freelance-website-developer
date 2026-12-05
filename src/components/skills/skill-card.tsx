@@ -19,11 +19,20 @@ export function SkillCard({ category }: { category: SkillCategory }) {
         </p>
         <ul className="mt-6 flex flex-wrap gap-x-4 gap-y-3">
           {category.technologies.map((technology) => (
-            <li key={technology.id} className="flex items-center">
+            <li key={technology.id} className="flex flex-wrap items-center">
               <TechnologyIcon category={category.id} name={technology.name} />
-              {technology.status === "candidate" ? (
+              {technology.status === "learning" ? (
+                <span className="ml-2 rounded-sm border border-border-accent px-2 py-0.5 text-[11px] font-medium text-accent-light">
+                  Currently learning
+                </span>
+              ) : technology.status === "candidate" ? (
                 <span className="ml-2 text-caption text-secondary">
                   Candidate
+                </span>
+              ) : null}
+              {technology.note && technology.status !== "learning" ? (
+                <span className="ml-2 text-caption text-secondary">
+                  ({technology.note})
                 </span>
               ) : null}
             </li>

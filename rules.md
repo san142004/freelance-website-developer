@@ -153,3 +153,10 @@ A phase is complete only when:
 - Documentation and task status are updated.
 - Changed files and remaining work are reported.
 - The agent stops without starting an unrequested phase.
+
+## 16. Phase 10 production baselines
+
+- Keep global element resets (`a { color: inherit; }`, etc.) inside `@layer base` in `src/app/globals.css` so Tailwind v4 utility classes are never overridden on `<Link>` buttons.
+- Keep `src/config/seo.ts` and `src/app/sitemap.ts` free of fallback development domains; require an approved HTTPS `NEXT_PUBLIC_SITE_URL` before publishing canonical URLs or sitemap entries.
+- Maintain HTTP security headers in `next.config.ts` (`CSP`, `X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy`, and HTTPS `HSTS`).
+- Maintain dynamic route `loading.tsx` scoping rather than adding a root `loading.tsx` that conflicts with synchronous `notFound()` under `cacheComponents: true`.

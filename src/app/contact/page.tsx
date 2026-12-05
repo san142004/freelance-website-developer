@@ -1,24 +1,24 @@
 import Link from "next/link";
 import { Suspense } from "react";
 import type { Metadata } from "next";
+import { createPageMetadata } from "@/config/seo";
+import { buildBreadcrumbSchema } from "@/lib/seo/structured-data";
+import { StructuredData } from "@/components/seo/structured-data";
 import { ContactBackground } from "@/components/animations/contact-background";
 import { ContactInfo } from "@/components/contact/contact-info";
 import { InquiryForm } from "@/components/contact/inquiry-form";
 import { Container } from "@/components/layout/Container";
-import { getPublicContact, siteOrigin } from "@/config/contact";
+import { getPublicContact } from "@/config/contact";
 import { getInquirySelection } from "@/lib/contact/options";
 
-const title = "Contact | Royal Portfolio";
+const title = "Contact | Sanchit Pawar";
 const description =
   "Share your website requirements, budget and timeline for a scoped project inquiry.";
-export const metadata: Metadata = {
+export const metadata: Metadata = createPageMetadata({
   title,
   description,
-  openGraph: { title, description },
-  alternates: siteOrigin()
-    ? { canonical: `${siteOrigin()}/contact` }
-    : undefined,
-};
+  pathname: "/contact",
+});
 type Params = Promise<Record<string, string | string[] | undefined>>;
 
 async function SelectedInquiry({ searchParams }: { searchParams: Params }) {
@@ -39,6 +39,12 @@ export default function ContactPage({
 }) {
   return (
     <main className="project-page contact-section" id="main-content">
+      <StructuredData
+        data={buildBreadcrumbSchema([
+          { name: "Home", pathname: "/" },
+          { name: "Contact", pathname: "/contact" },
+        ])}
+      />
       <ContactBackground />
       <Container className="contact-layout">
         <header>

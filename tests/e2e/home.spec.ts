@@ -3,7 +3,9 @@ import { expect, test } from "@playwright/test";
 test("homepage renders and has no horizontal overflow", async ({ page }) => {
   await page.goto("/");
   await expect(
-    page.getByRole("heading", { name: "Crafting Digital Excellence." }),
+    page.getByRole("heading", {
+      name: "Crafting Digital Experiences That Make an Impact.",
+    }),
   ).toBeVisible();
   await expect(
     page.getByRole("link", { name: "Skip to main content" }),
@@ -98,7 +100,9 @@ test("reduced motion removes smooth scrolling effects", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
   await expect(
-    page.getByRole("heading", { name: "Crafting Digital Excellence." }),
+    page.getByRole("heading", {
+      name: "Crafting Digital Experiences That Make an Impact.",
+    }),
   ).toBeVisible();
   await expect(page.locator("[data-preloader]")).toHaveCount(0);
 });
@@ -106,7 +110,9 @@ test("reduced motion removes smooth scrolling effects", async ({ page }) => {
 test("Phase 3 homepage hero and marquee are visible", async ({ page }) => {
   await page.goto("/");
   await expect(
-    page.getByRole("heading", { name: "Crafting Digital Excellence." }),
+    page.getByRole("heading", {
+      name: "Crafting Digital Experiences That Make an Impact.",
+    }),
   ).toBeVisible();
   await expect(
     page.getByRole("main").getByRole("link", { name: "Start a Project" }),
@@ -120,11 +126,15 @@ test("hero preview is available in development", async ({ page }) => {
   await page.goto("/dev/hero");
   await expect(page.getByText("Hero diagnostics")).toBeVisible();
   await expect(
-    page.getByRole("heading", { name: "Crafting Digital Excellence." }),
+    page.getByRole("heading", {
+      name: "Crafting Digital Experiences That Make an Impact.",
+    }),
   ).toBeVisible();
 });
 
-test("homepage includes About and Skills sections", async ({ page }) => {
+test("homepage includes Sanchit Pawar Experience, Education, Projects, and Skills", async ({
+  page,
+}) => {
   await page.goto("/");
   await expect(
     page.getByRole("heading", { name: /Beyond the Code/i }),
@@ -132,6 +142,26 @@ test("homepage includes About and Skills sections", async ({ page }) => {
   await expect(
     page.getByRole("heading", { name: "Powered by Technology." }),
   ).toBeAttached();
+  await expect(page.locator("#experience")).toBeAttached();
+  await expect(
+    page.getByText("Frontend Developer Intern — BrightWave Software"),
+  ).toBeAttached();
+  await expect(page.locator("#education")).toBeAttached();
+  await expect(
+    page.getByText("B.Sc. in Information Technology"),
+  ).toBeAttached();
+  await expect(page.getByText("Currently learning").first()).toBeAttached();
+  await expect(
+    page.getByRole("heading", {
+      name: "Royal Regency Suites — Dubai Marina",
+    }),
+  ).toBeAttached();
+  await expect(
+    page.getByRole("heading", {
+      name: "FoodieDelight — Food Ordering Platform",
+    }),
+  ).toBeAttached();
+  await expect(page.getByRole("link", { name: /LinkedIn/i })).toHaveCount(0);
 });
 
 test("dedicated About page and navigation work", async ({ page }) => {

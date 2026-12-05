@@ -31,6 +31,8 @@ export function ProjectCard({
               image={project.cover}
               mobile={project.mobile?.[0]}
               variant={project.mockup}
+              title={project.title}
+              category={project.category}
             />
           </Link>
         </ProjectImageReveal>

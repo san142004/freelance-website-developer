@@ -15,12 +15,15 @@ import type { FreelanceService } from "@/types/service";
 export function ServiceAccordion({
   services,
   compact = false,
+  eagerFirst = false,
 }: {
   services: FreelanceService[];
   compact?: boolean;
+  eagerFirst?: boolean;
 }) {
   const rootRef = useRef<HTMLDivElement>(null);
   const previewRef = useRef<HTMLDivElement>(null);
+  const boundsRef = useRef<DOMRect | null>(null);
   const xTo = useRef<((value: number) => void) | null>(null);
   const yTo = useRef<((value: number) => void) | null>(null);
   const [expandedId, setExpandedId] = useState<string | null>(
@@ -56,7 +59,8 @@ export function ServiceAccordion({
 
   const movePreview = (event: PointerEvent<HTMLElement>) => {
     if (!supportsPointer || reducedMotion || !rootRef.current) return;
-    const bounds = rootRef.current.getBoundingClientRect();
+    const bounds = (boundsRef.current ??=
+      rootRef.current.getBoundingClientRect());
     const x = Math.min(
       Math.max(bounds.width * 0.68, event.clientX - bounds.left + 24),
       Math.max(8, bounds.width - 300),
@@ -96,7 +100,7 @@ export function ServiceAccordion({
         </div>
       ) : null}
       <ol className="service-accordion-list">
-        {services.map((service) => {
+        {services.map((service, index) => {
           const expanded = expandedId === service.id;
           const panelId = `service-panel-${service.id}`;
           const triggerId = `service-trigger-${service.id}`;
@@ -106,44 +110,53 @@ export function ServiceAccordion({
               key={service.id}
               onPointerEnter={(event) => {
                 if (event.pointerType === "mouse") {
+                  boundsRef.current =
+                    rootRef.current?.getBoundingClientRect() ?? null;
                   setPreviewId(service.id);
                   setPreviewVisible(true);
                   movePreview(event);
                 }
               }}
               onPointerLeave={(event) => {
-                if (event.pointerType === "mouse") setPreviewVisible(false);
+                if (event.pointerType === "mouse") {
+                  boundsRef.current = null;
+                  setPreviewVisible(false);
+                }
               }}
               onPointerMove={movePreview}
               onFocus={() => setPreviewId(service.id)}
             >
-              <button
-                id={triggerId}
-                className="service-accordion-trigger"
-                type="button"
-                aria-expanded={expanded}
-                aria-controls={panelId}
-                onClick={() => toggle(service)}
-                onFocus={() => setPreviewVisible(false)}
-              >
-                <span className="service-number">{service.number}</span>
-                <span className="service-row-icon">
-                  <ServiceIcon name={service.icon} />
-                </span>
-                <span className="service-trigger-copy">
-                  <span className="service-trigger-title">{service.title}</span>
-                  {compact ? (
-                    <span className="service-trigger-summary">
-                      {service.shortDescription}
+              <h3 className="m-0 text-base font-normal">
+                <button
+                  id={triggerId}
+                  className="service-accordion-trigger"
+                  type="button"
+                  aria-expanded={expanded}
+                  aria-controls={panelId}
+                  onClick={() => toggle(service)}
+                  onFocus={() => setPreviewVisible(false)}
+                >
+                  <span className="service-number">{service.number}</span>
+                  <span className="service-row-icon">
+                    <ServiceIcon name={service.icon} />
+                  </span>
+                  <span className="service-trigger-copy">
+                    <span className="service-trigger-title">
+                      {service.title}
                     </span>
-                  ) : null}
-                </span>
-                <ChevronDown
-                  className="service-chevron"
-                  aria-hidden="true"
-                  size={20}
-                />
-              </button>
+                    {compact ? (
+                      <span className="service-trigger-summary">
+                        {service.shortDescription}
+                      </span>
+                    ) : null}
+                  </span>
+                  <ChevronDown
+                    className="service-chevron"
+                    aria-hidden="true"
+                    size={20}
+                  />
+                </button>
+              </h3>
               <div
                 id={panelId}
                 role="region"
@@ -156,13 +169,13 @@ export function ServiceAccordion({
                   <p className="service-detail-copy">{service.description}</p>
                   {!compact ? (
                     <div className="service-audience">
-                      <h3 className="eyebrow">A good fit for</h3>
+                      <h4 className="eyebrow">A good fit for</h4>
                       <p>{service.suitableFor.join(" · ")}</p>
                     </div>
                   ) : null}
-                  <h3 className="eyebrow service-detail-label">
+                  <h4 className="eyebrow service-detail-label">
                     Potential deliverables
-                  </h3>
+                  </h4>
                   <ServiceDeliverables
                     items={
                       compact
@@ -185,7 +198,10 @@ export function ServiceAccordion({
                     <ServiceCta service={service} compact />
                   </div>
                   <div className="service-inline-preview">
-                    <ServicePreview service={service} />
+                    <ServicePreview
+                      service={service}
+                      priority={eagerFirst && index === 0}
+                    />
                   </div>
                 </div>
               </div>

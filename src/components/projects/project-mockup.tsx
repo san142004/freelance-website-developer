@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { portfolioData } from "@/data/portfolio";
 import type { Project, ProjectImage } from "@/types/project";
 
 export function ProjectMockup({
@@ -6,21 +7,40 @@ export function ProjectMockup({
   mobile,
   variant = "browser",
   priority = false,
+  title,
+  category,
 }: {
   image?: ProjectImage;
   mobile?: ProjectImage;
   variant?: Project["mockup"];
   priority?: boolean;
+  title?: string;
+  category?: string;
 }) {
   const screenshot = variant === "mobile" ? (mobile ?? image) : image;
   if (!screenshot)
     return (
       <div className={`project-placeholder project-placeholder--${variant}`}>
-        <span>
-          Development preview
-          <br />
-          Screenshot unavailable
-        </span>
+        {title ? (
+          <div className="grid max-w-md justify-items-center gap-3 px-6 text-center">
+            <span className="grid size-12 place-items-center rounded-full border border-border-accent text-xs font-semibold tracking-widest text-accent-light">
+              {portfolioData.profile.initials}
+            </span>
+            <span className="eyebrow justify-center">
+              {category ?? "Featured Project"}
+            </span>
+            <p className="h4 text-primary">{title}</p>
+            <span className="text-caption text-secondary">
+              Interactive case study &amp; architecture overview
+            </span>
+          </div>
+        ) : (
+          <span>
+            Development preview
+            <br />
+            Screenshot unavailable
+          </span>
+        )}
       </div>
     );
 

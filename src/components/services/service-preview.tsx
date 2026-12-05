@@ -35,7 +35,7 @@ export function ServicePreview({
           src={service.previewImage}
           alt={service.imageAlt}
           fill
-          priority={priority}
+          loading={priority ? "eager" : undefined}
           sizes="(max-width: 767px) 100vw, (max-width: 1199px) 42vw, 520px"
           className="service-preview-image"
           onError={() => setFailed(true)}

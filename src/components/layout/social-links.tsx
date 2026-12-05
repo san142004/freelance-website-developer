@@ -1,4 +1,4 @@
-import { CodeXml, Briefcase, Mail, MessageCircle } from "lucide-react";
+import { CodeXml, Briefcase, Mail, MessageCircle, Phone } from "lucide-react";
 import { RollingText } from "@/components/animations/rolling-text";
 import type { PublicContact } from "@/config/contact";
 
@@ -9,6 +9,16 @@ export function SocialLinks({ config }: { config: PublicContact }) {
       icon: link.label === "GitHub" ? CodeXml : Briefcase,
       external: true,
     })),
+    ...(config.phone && config.phoneHref
+      ? [
+          {
+            label: config.phone,
+            href: config.phoneHref,
+            icon: Phone,
+            external: false,
+          },
+        ]
+      : []),
     ...(config.whatsapp
       ? [
           {
@@ -22,7 +32,7 @@ export function SocialLinks({ config }: { config: PublicContact }) {
     ...(config.email
       ? [
           {
-            label: "Email",
+            label: config.email,
             href: `mailto:${config.email}`,
             icon: Mail,
             external: false,

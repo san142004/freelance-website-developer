@@ -37,7 +37,7 @@ These proposals require implementation-phase validation and are not deployment c
 
 ## 4. Current phase
 
-**Phase 5 — Premium Freelance Services and Interactive Service Showcase**
+**Phase 10 — Complete Performance Optimization, SEO, Security, Accessibility and Production Readiness (Technically Complete Locally)**
 
 ## 5. Completed work
 
@@ -165,3 +165,13 @@ The form and email integration are implemented. Production credentials, verified
 The transition provider uses pathname commits and a three-second recovery bound. It owns no scroll lock and restores focus to the visible destination. Motion quality follows responsive capability and system reduced motion. Existing marquee, orbital and hero effects pause when not visible. The Motion Lab contains development-only controls and project fixtures. No verified project records or contact credentials were added.
 
 Phase 10 can cover comprehensive accessibility, SEO and performance optimization after motion review. Existing project publication and live inquiry verification conditions still apply.
+
+## Phase 10 optimization, SEO, security, and verification
+
+- **Architecture & cleanup:** Removed unused `@react-three/drei` (36 packages) and unused starter SVGs (`public/file.svg`, `globe.svg`, `next.svg`, `vercel.svg`, `window.svg`). Added `.prettierrc` (`endOfLine: "auto"`) so `npm run format:check` passes cleanly on Windows. Scoped `loading.tsx` to `src/app/projects/[slug]/loading.tsx` and `src/app/contact/loading.tsx` (root `loading.tsx` conflicted with synchronous `notFound()` in `/dev/projects/[slug]` under `cacheComponents: true`), and added `src/app/error.tsx` and `src/app/global-error.tsx`.
+- **Performance & WebGL/GSAP:** Switched Three.js components to named imports, reused `Vector3` scratch objects in `GoldSculpture`, added `BufferGeometry` disposal in `GoldParticles`, memoized `LiquidGold` uniforms, updated `CardTilt` and `ServiceAccordion` to cache `getBoundingClientRect()` on pointer enter, converted `MouseSpotlight` to `gsap.quickTo`, fixed `Preloader` to read `sessionStorage.getItem("royal-preloader-seen")`, and fixed `ScrollIndicator` to scroll to `#intro-marquee`.
+- **Accessibility & contrast:** Moved base reset rules (`a { color: inherit; }`, etc.) inside `@layer base` in `src/app/globals.css` so Tailwind v4 utility colors (`text-background`, `text-accent-light`) apply on `<Link>` CTAs, raising hero primary CTA contrast from `1.98:1` to `8.95:1` (`rgb(8, 8, 8)` on `rgb(201, 169, 110)`). Updated `Input`, `Select`, and `Textarea` borders to `border-border-accent` (`3.49:1` on `#111111`), and fixed `ServiceAccordion`/`ServiceCard` heading levels.
+- **SEO & icons:** Added `src/config/seo.ts`, `src/lib/seo/structured-data.ts`, `src/components/seo/structured-data.tsx`, `src/app/sitemap.ts`, `src/app/robots.ts`, `src/app/opengraph-image.tsx`, `src/app/twitter-image.tsx`, `src/app/icon.tsx`, `src/app/apple-icon.tsx`, and `src/app/manifest.ts`. Canonical URLs and sitemap entries are omitted safely while `NEXT_PUBLIC_SITE_URL` is unconfigured.
+- **Security:** Added `Content-Security-Policy`, `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy`, `Permissions-Policy`, and conditional HTTPS `Strict-Transport-Security` in `next.config.ts`. Production dependency audit has 0 vulnerabilities; 3 pre-existing dev-only Vitest 3 findings remain.
+- **Measured results & limitations:** On local `next start` (`1440x900` / `375x812` Chrome), FCP/LCP measured `160–640 ms` (desktop) and `124–276 ms` (mobile), CLS `0`, TBT `0–59 ms` on subpages (`93 ms` mobile `/`, `512 ms` desktop `/` with WebGL init), and `0` console/page errors. Unit suite: 58 passed; Chrome E2E: 42 passed; `lint`, `typecheck`, `format:check`, and `build` passed. Lighthouse CLI, Firefox/WebKit engines, manual screen-reader checks, and live email/Redis delivery were unavailable/untested in this environment.
+- **Next recommended phase:** Obtain owner approvals for personal identity, verified project case studies, pricing/terms, privacy policy, production domain (`NEXT_PUBLIC_SITE_URL`), and Resend/Upstash credentials, then proceed to authorized **Phase 11 — Production Deployment**.

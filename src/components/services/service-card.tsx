@@ -15,16 +15,16 @@ export function ServiceCard({ service }: { service: FreelanceService }) {
             <ServiceIcon name={service.icon} />
           </span>
         </div>
-        <h2 className="h3 service-card-title">{service.title}</h2>
+        <h3 className="h3 service-card-title">{service.title}</h3>
         <p className="service-card-description">{service.shortDescription}</p>
         <div className="service-card-image">
           <ServicePreview service={service} />
         </div>
         <div className="service-audience">
-          <h3 className="eyebrow">A good fit for</h3>
+          <h4 className="eyebrow">A good fit for</h4>
           <p>{service.suitableFor.join(" · ")}</p>
         </div>
-        <h3 className="eyebrow service-detail-label">Potential deliverables</h3>
+        <h4 className="eyebrow service-detail-label">Potential deliverables</h4>
         <ServiceDeliverables items={service.deliverables} />
         <div
           className="service-tech-list"

@@ -1,4 +1,5 @@
 import type { Ref } from "react";
+import { portfolioData } from "@/data/portfolio";
 import type { TransitionPhase } from "@/lib/animations/transition-manager";
 
 export function TransitionCurtain({
@@ -17,7 +18,9 @@ export function TransitionCurtain({
       data-route-transition={phase}
       aria-hidden="true"
     >
-      <span className="route-curtain-monogram">RP</span>
+      <span className="route-curtain-monogram">
+        {portfolioData.profile.initials}
+      </span>
       <span className="eyebrow">{label}</span>
     </div>
   );

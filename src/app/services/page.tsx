@@ -1,5 +1,11 @@
 import type { Metadata } from "next";
 import { ArrowDown } from "lucide-react";
+import { createPageMetadata } from "@/config/seo";
+import {
+  buildBreadcrumbSchema,
+  buildServicesSchema,
+} from "@/lib/seo/structured-data";
+import { StructuredData } from "@/components/seo/structured-data";
 import { publishedServices } from "@/data/services";
 import { Container } from "@/components/layout/Container";
 import { Section } from "@/components/layout/Section";
@@ -9,15 +15,25 @@ import { ServiceCard } from "@/components/services/service-card";
 import { ServiceInquiry } from "@/components/services/service-cta";
 import { FlowingLines } from "@/components/animations/flowing-lines";
 
-export const metadata: Metadata = {
-  title: "Services | Royal Portfolio",
+export const metadata: Metadata = createPageMetadata({
+  title: "Services | Sanchit Pawar",
   description:
-    "Explore freelance website and web application services, possible deliverables, technologies, and project scope.",
-};
+    "Explore frontend website development, React.js and Next.js applications, full-stack web solutions, landing pages, redesigns, and 3D UI services.",
+  pathname: "/services",
+});
 
 export default function ServicesPage() {
   return (
     <main id="main-content" className="pt-20">
+      <StructuredData
+        data={[
+          buildServicesSchema(),
+          buildBreadcrumbSchema([
+            { name: "Home", pathname: "/" },
+            { name: "Services", pathname: "/services" },
+          ]),
+        ]}
+      />
       <Section className="services-page-hero relative overflow-hidden">
         <FlowingLines />
         <Container className="relative z-10">
@@ -51,7 +67,7 @@ export default function ServicesPage() {
             description="Each engagement is shaped around the agreed scope. Select a service to review potential deliverables and relevant technologies."
           />
           <div className="mt-12">
-            <ServiceAccordion services={publishedServices} compact />
+            <ServiceAccordion services={publishedServices} compact eagerFirst />
           </div>
         </Container>
       </Section>

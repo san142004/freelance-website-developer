@@ -1,4 +1,7 @@
 import type { Metadata } from "next";
+import { createPageMetadata } from "@/config/seo";
+import { buildBreadcrumbSchema } from "@/lib/seo/structured-data";
+import { StructuredData } from "@/components/seo/structured-data";
 import { Container } from "@/components/layout/Container";
 import { GeometricBackground } from "@/components/animations/geometric-background";
 import { PricingCard } from "@/components/pricing/pricing-card";
@@ -8,18 +11,24 @@ import { FaqAccordion } from "@/components/faq/faq-accordion";
 import { publicPricingPackages, pricingAddOns } from "@/data/pricing";
 import { publishedFaq } from "@/data/faq";
 
-const title = "Website Pricing | Royal Portfolio";
+const title = "Website Pricing | Sanchit Pawar";
 const description =
   "Compare website package scopes, optional features and project costs agreed through a written proposal.";
-export const metadata: Metadata = {
+export const metadata: Metadata = createPageMetadata({
   title,
   description,
-  openGraph: { title, description },
-};
+  pathname: "/pricing",
+});
 
 export default function PricingPage() {
   return (
     <main id="main-content" className="project-page engagement-section">
+      <StructuredData
+        data={buildBreadcrumbSchema([
+          { name: "Home", pathname: "/" },
+          { name: "Pricing", pathname: "/pricing" },
+        ])}
+      />
       <GeometricBackground variant="pricing" />
       <Container>
         <header className="engagement-intro">

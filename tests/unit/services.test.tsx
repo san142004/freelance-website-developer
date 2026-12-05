@@ -26,7 +26,7 @@ describe("Phase 5 service data", () => {
 
   it("routes service actions to the matching public service anchor", () => {
     expect(getServiceHref(publishedServices[0])).toBe(
-      "/services#business-websites",
+      "/services#frontend-development",
     );
   });
 });
@@ -35,27 +35,29 @@ describe("Service accordion", () => {
   it("renders accessible controls and allows only one open service", () => {
     render(<ServiceAccordion services={publishedServices} />);
     const first = screen.getByRole("button", {
-      name: /Business Website Development/,
+      name: /Frontend Website Development/,
     });
     const second = screen.getByRole("button", {
-      name: /E-commerce Website Development/,
+      name: /React.js and Next.js Applications/,
     });
     expect(first).toHaveAttribute("aria-expanded", "true");
     expect(first).toHaveAttribute(
       "aria-controls",
-      "service-panel-business-websites",
+      "service-panel-frontend-development",
     );
     expect(
-      screen.getByRole("region", { name: /Business Website Development/ }),
+      screen.getByRole("region", { name: /Frontend Website Development/ }),
     ).toBeInTheDocument();
 
     fireEvent.click(second);
     expect(second).toHaveAttribute("aria-expanded", "true");
     expect(first).toHaveAttribute("aria-expanded", "false");
     expect(
-      screen.getByRole("region", { name: /E-commerce Website Development/ }),
+      screen.getByRole("region", { name: /React.js and Next.js Applications/ }),
     ).toHaveAttribute("aria-hidden", "false");
-    expect(screen.getByText(/Payment gateways, inventory/)).toBeInTheDocument();
+    expect(
+      screen.getByText(/dashboards, workflows, course platforms/),
+    ).toBeInTheDocument();
 
     fireEvent.click(second);
     expect(second).toHaveAttribute("aria-expanded", "false");
@@ -64,17 +66,17 @@ describe("Service accordion", () => {
   it("renders deliverables, technology tags, and valid service actions", () => {
     render(<ServiceAccordion services={publishedServices} compact />);
     const panel = screen.getByRole("region", {
-      name: /Business Website Development/,
+      name: /Frontend Website Development/,
     });
     expect(
-      within(panel).getByText("Custom website design"),
+      within(panel).getByText("Semantic, responsive HTML5 and CSS3 layouts"),
     ).toBeInTheDocument();
-    expect(within(panel).getByText("Next.js")).toBeInTheDocument();
+    expect(within(panel).getByText("Tailwind CSS")).toBeInTheDocument();
     expect(
       within(panel).getByRole("link", {
-        name: /Explore this service: Business Website Development/,
+        name: /Explore this service: Frontend Website Development/,
       }),
-    ).toHaveAttribute("href", "/services#business-websites");
+    ).toHaveAttribute("href", "/services#frontend-development");
   });
 
   it("shows a branded placeholder when a service image fails to load", () => {
@@ -85,7 +87,7 @@ describe("Service accordion", () => {
     fireEvent.error(screen.getByRole("img", { name: service.imageAlt }));
     expect(
       screen.getByRole("img", {
-        name: "Abstract concept preview for Business websites",
+        name: "Abstract concept preview for Frontend websites",
       }),
     ).toBeInTheDocument();
   });
