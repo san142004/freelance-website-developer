@@ -7,149 +7,137 @@ import { portfolioData } from "@/data/portfolio";
 import { useReducedMotion } from "@/hooks/use-reduced-motion";
 
 export function Preloader({ onComplete }: { onComplete?: () => void }) {
-  const rootRef = useRef<HTMLDivElement>(null);
-  const finishedRef = useRef(false);
+  const ref = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(true);
+  const finished = useRef(false);
   const reducedMotion = useReducedMotion();
 
   useGSAP(
     () => {
-      if (!visible || !rootRef.current) return;
-      const root = rootRef.current;
-      const previousOverflow = document.body.style.overflow;
-      document.body.style.overflow = "hidden";
-
+      const root = ref.current;
+      if (!root || finished.current) return;
       const finish = () => {
-        if (finishedRef.current) return;
-        finishedRef.current = true;
-        gsap.set(root, { pointerEvents: "none" });
-        setVisible(false);
-        document.body.style.overflow = previousOverflow;
+        if (finished.current) return;
+        finished.current = true;
+        root.dataset.introComplete = "true";
         try {
           sessionStorage.setItem("royal-preloader-seen", "true");
         } catch {}
+        setVisible(false);
         document.dispatchEvent(new Event("portfolio-intro-ready"));
         onComplete?.();
       };
-
-      let alreadySeen = false;
+      let skip = false;
       try {
-        alreadySeen = sessionStorage.getItem("royal-preloader-seen") === "true";
+        skip =
+          !!onComplete &&
+          sessionStorage.getItem("royal-preloader-seen") === "true";
       } catch {}
-
       if (
-        alreadySeen ||
+        skip ||
         reducedMotion ||
-        window.matchMedia(
-          "(prefers-reduced-motion: reduce), (max-width: 767px)",
-        ).matches
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
+        getComputedStyle(root).visibility === "hidden"
       ) {
         finish();
         return;
       }
 
-      const monogram = root.querySelector("[data-preloader-monogram]");
-      const line = root.querySelector("[data-preloader-line]");
-      const label = root.querySelector("[data-preloader-label]");
-      const timeline = gsap.timeline({
-        onComplete: () => {
-          gsap.set(root, { y: "-100%" });
-          finish();
-        },
-      });
-
-      timeline
-        .fromTo(
-          monogram,
-          { opacity: 0, scale: 0.92 },
-          {
-            opacity: 1,
-            scale: 1,
-            duration: motionTokens.duration.reveal,
-            ease: motionTokens.ease.entrance,
-          },
-        )
-        .fromTo(
-          line,
-          { scaleX: 0 },
-          {
-            scaleX: 1,
-            duration: motionTokens.duration.standard,
-            ease: motionTokens.ease.reveal,
-          },
-          "-=0.45",
-        )
-        .fromTo(
-          label,
-          { y: 12, opacity: 0 },
-          {
-            y: 0,
-            opacity: 1,
-            duration: motionTokens.duration.standard,
-            ease: motionTokens.ease.entrance,
-          },
-          "-=0.25",
-        )
-        .to(
-          [monogram, line, label],
-          {
-            y: -20,
-            opacity: 0,
-            duration: motionTokens.duration.fast,
-            ease: motionTokens.ease.interface,
-          },
-          "+=0.45",
-        )
-        .to(root, {
-          yPercent: -100,
-          duration: motionTokens.duration.menu,
-          ease: motionTokens.ease.cinematic,
-        });
-
-      const failSafe = window.setTimeout(() => {
-        timeline.kill();
+      const compact = window.matchMedia("(max-width: 767px)").matches;
+      const timing = compact ? 0.53 : 1;
+      const overflow = document.body.style.overflow;
+      document.body.style.overflow = "hidden";
+      let timeline: gsap.core.Timeline | undefined;
+      function release() {
+        document.body.style.overflow = overflow;
         finish();
-      }, 5000);
-
+      }
+      const deadline = window.setTimeout(() => {
+        timeline?.kill();
+        release();
+      }, 3000);
+      window.addEventListener("pagehide", release, { once: true });
+      try {
+        timeline = gsap.timeline({
+          onComplete: release,
+          defaults: { ease: motionTokens.ease.entrance },
+        });
+        timeline
+          .from(
+            "[data-preloader-monogram]",
+            {
+              opacity: 0,
+              scale: 0.9,
+              clipPath: "inset(100% -5% -10%)",
+              duration: 0.62 * timing,
+            },
+            0,
+          )
+          .from(
+            "[data-preloader-label], [data-preloader-role]",
+            {
+              opacity: 0,
+              y: 9,
+              stagger: 0.06 * timing,
+              duration: 0.46 * timing,
+            },
+            0.23 * timing,
+          )
+          .from(
+            "[data-preloader-line]",
+            { scaleX: 0, duration: 0.72 * timing },
+            0.4 * timing,
+          )
+          .to(
+            "[data-preloader-content]",
+            { opacity: 0, y: -13, duration: 0.24 * timing },
+            1.12 * timing,
+          )
+          .to(
+            root,
+            { yPercent: -100, duration: 0.62 * timing, ease: "power3.inOut" },
+            1.29 * timing,
+          );
+      } catch {
+        timeline?.kill();
+        release();
+      }
       return () => {
-        window.clearTimeout(failSafe);
-        timeline.kill();
-        document.body.style.overflow = previousOverflow;
+        window.clearTimeout(deadline);
+        window.removeEventListener("pagehide", release);
+        timeline?.kill();
+        if (!finished.current) document.body.style.overflow = overflow;
       };
     },
     {
+      scope: ref,
       dependencies: [visible, reducedMotion, onComplete],
       revertOnUpdate: true,
     },
   );
 
   if (!visible) return null;
-
   return (
     <div
-      ref={rootRef}
-      className="fixed inset-0 z-[100] grid place-items-center bg-background"
-      role="presentation"
+      ref={ref}
+      className="cinematic-intro fixed inset-0 z-[100] grid place-items-center bg-background"
       aria-hidden="true"
       data-preloader
     >
-      <div className="grid place-items-center text-center">
-        <div
-          data-preloader-monogram
-          className="grid size-20 place-items-center rounded-full border border-border-accent text-2xl font-semibold text-accent-light"
-        >
+      <div
+        data-preloader-content
+        className="grid place-items-center text-center"
+      >
+        <div data-preloader-monogram className="intro-monogram">
           {portfolioData.profile.initials}
         </div>
-        <div
-          data-preloader-line
-          className="mt-5 h-px w-24 origin-left bg-accent"
-        />
-        <p
-          data-preloader-label
-          className="mt-4 text-xs font-semibold tracking-[0.18em] text-accent-light uppercase"
-        >
-          {portfolioData.profile.brand}
+        <p data-preloader-label className="intro-name">
+          {portfolioData.profile.name}
         </p>
+        <p data-preloader-role className="eyebrow mt-2">
+          Creative Web Developer
+        </p>
+        <div data-preloader-line className="intro-line" />
       </div>
     </div>
   );

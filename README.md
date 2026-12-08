@@ -171,3 +171,11 @@ Open `/dev/motion-lab` in development to preview the route curtain, simulated de
 - Security headers (`Content-Security-Policy`, `X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy`, and conditional HTTPS `Strict-Transport-Security`) are configured in `next.config.ts`.
 - Error boundaries (`src/app/error.tsx`, `src/app/global-error.tsx`) and segment loading states (`src/app/projects/[slug]/loading.tsx`, `src/app/contact/loading.tsx`) provide accessible recovery and streaming fallbacks.
 - Verification reports live in `reports/` (`performance.md`, `accessibility.md`, `security.md`, `seo.md`, `testing.md`), and deployment/content prerequisites are tracked in `RELEASE_CHECKLIST.md`.
+
+## Full-width motion refinement
+
+Run `npm run dev` and open http://localhost:3000 to view the full-width liquid gold hero. The coverage in `tests/e2e/refinement.spec.ts` checks hero geometry, the mobile menu, reduced motion and canvas lifecycle. Existing contact tests use development preview and mocked requests.
+
+The local production build generated 32 pages, and all nine published page routes returned HTTP 200. The production smoke test opened Contact from the hero and recorded no browser console errors. Lint, type checking, formatting, and all 58 unit tests passed. All 47 Playwright tests passed on the serial run. The viewport sweep covered all nine public pages at 11 widths from 320px to 1920px. Visual review screenshots are in the local temporary directory under `portfolio-refinement`.
+
+The previous React Three Fiber scene emitted a deprecated `THREE.Clock` warning. The current hero renderer advances shader time directly from animation frame timestamps. The local build warns about its fallback metadata origin when `NEXT_PUBLIC_SITE_URL` is unset. Email delivery depends on local configuration. Browser verification used Chromium and exercised contact preview and mocked responses without sending email.

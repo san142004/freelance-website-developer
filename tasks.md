@@ -1,5 +1,17 @@
 # Phase Roadmap and Task Checklist
 
+## Phase 11 — Cinematic Opening and Scroll Storytelling
+
+**Status: Implemented with verification pending**
+
+- [x] Inspect existing preloader, GSAP, Lenis, SplitText, hero, and section components
+- [x] Fix preloader preview/session lifecycle and 3-second fail-safe
+- [x] Coordinate hero entrance with preloader completion
+- [x] Add global once-only card reveal for unmanaged premium cards
+- [x] Apply line-mask reveals to reusable semantic section headings
+- [x] Preserve reduced-motion and native scrolling fallbacks
+- [ ] Complete final browser screenshot and recording review
+
 ## Phase 0 — Planning and Documentation
 
 **Status: Complete**
@@ -396,3 +408,7 @@ The reference was readable through the web text view. Chrome was blocked by a br
 - 404, loading, and error states work
 
 **Verification steps:** Production smoke tests and email delivery test
+
+## Full-width motion refinement
+
+The full-section hero, section backgrounds, responsive layout and focused Playwright coverage are implemented. Verification and any open items are recorded in the refinement notes in README.md.

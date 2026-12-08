@@ -1,9 +1,5 @@
-import { ContourBackground } from "./contour-background";
+import { SectionBackground } from "./section-background";
 
 export function ContactBackground() {
-  return (
-    <div className="contact-background" aria-hidden="true">
-      <ContourBackground />
-    </div>
-  );
+  return <SectionBackground variant="contact" />;
 }

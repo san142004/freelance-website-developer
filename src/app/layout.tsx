@@ -5,6 +5,7 @@ import "./projects/projects.css";
 import "./pricing/engagement.css";
 import "./contact/contact.css";
 import "./motion.css";
+import "./cards.css";
 import { getSeoConfig } from "@/config/seo";
 import { Footer } from "@/components/layout/footer";
 import { AppProviders } from "@/components/providers/app-providers";

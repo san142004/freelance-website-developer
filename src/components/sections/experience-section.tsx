@@ -1,5 +1,6 @@
 "use client";
 
+import { SectionBackground } from "@/components/animations/section-background";
 import { useRef } from "react";
 import { Briefcase } from "lucide-react";
 import { gsap, useGSAP } from "@/lib/animations/gsap";
@@ -43,8 +44,9 @@ export function ExperienceSection({
       id="experience"
       ref={ref}
       surface={surface}
-      className="relative overflow-hidden"
+      className="relative isolate"
     >
+      <SectionBackground variant="experience" />
       <Container>
         <SectionHeading
           eyebrow="Experience"
@@ -62,10 +64,12 @@ export function ExperienceSection({
             <li
               key={item.id}
               data-experience-card
-              className="border border-border-accent bg-surface p-6 sm:p-8 lg:p-10"
+              data-card="experience"
+              data-card-motion-managed="true"
+              className="premium-card p-5 sm:p-8 lg:p-10"
             >
               <div className="flex flex-wrap items-start justify-between gap-4 border-b border-border-subtle pb-6">
-                <div className="flex items-start gap-4">
+                <div className="flex min-w-0 items-start gap-4">
                   <span
                     className="grid size-11 shrink-0 place-items-center border border-border-accent text-accent-light"
                     aria-hidden="true"

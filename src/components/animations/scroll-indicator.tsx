@@ -9,7 +9,14 @@ export function ScrollIndicator() {
     const target =
       document.getElementById("intro-marquee") ??
       document.getElementById("about");
-    target?.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth" });
+    if (!target) return;
+    target.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth" });
+    const top =
+      target.getBoundingClientRect().top +
+      window.scrollY -
+      (reducedMotion ? 0 : 8);
+    document.documentElement.scrollTop = top;
+    document.body.scrollTop = top;
   };
 
   return (

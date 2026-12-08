@@ -1,5 +1,6 @@
 "use client";
 
+import { SectionBackground } from "@/components/animations/section-background";
 import { useRef } from "react";
 import { Award, GraduationCap } from "lucide-react";
 import { gsap, useGSAP } from "@/lib/animations/gsap";
@@ -44,8 +45,9 @@ export function EducationSection({
       id="education"
       ref={ref}
       surface={surface}
-      className="relative overflow-hidden"
+      className="relative isolate"
     >
+      <SectionBackground variant="education" />
       <Container>
         <SectionHeading
           eyebrow="Academic & Training"
@@ -64,7 +66,9 @@ export function EducationSection({
               <article
                 key={item.id}
                 data-education-card
-                className="flex flex-col justify-between border border-border-accent bg-surface p-6 sm:p-8"
+                data-card="education"
+                data-card-motion-managed="true"
+                className="premium-card flex flex-col justify-between p-5 sm:p-8"
               >
                 <div>
                   <div className="flex items-center justify-between gap-4">

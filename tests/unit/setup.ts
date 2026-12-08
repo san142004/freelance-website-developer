@@ -1,9 +1,15 @@
 import "@testing-library/jest-dom/vitest";
 import { cleanup } from "@testing-library/react";
-import { afterEach } from "vitest";
+import { afterAll, afterEach } from "vitest";
 
 afterEach(() => {
   cleanup();
+});
+
+afterAll(async () => {
+  const { gsap, ScrollTrigger } = await import("@/lib/animations/gsap");
+  ScrollTrigger.disable();
+  gsap.ticker.sleep();
 });
 
 Object.defineProperty(window, "matchMedia", {

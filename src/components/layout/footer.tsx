@@ -1,3 +1,4 @@
+import { SectionBackground } from "@/components/animations/section-background";
 import { TransitionLink as Link } from "@/components/animations/transition-link";
 import { cacheLife } from "next/cache";
 import { ArrowUpRight } from "lucide-react";
@@ -20,6 +21,7 @@ export async function Footer() {
   const year = await copyrightYear();
   return (
     <footer className="site-footer">
+      <SectionBackground variant="footer" />
       <Container>
         <div className="footer-intro">
           <p className="eyebrow">{config.brand}</p>

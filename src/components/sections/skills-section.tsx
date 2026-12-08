@@ -1,12 +1,12 @@
 "use client";
 
+import { SectionBackground } from "@/components/animations/section-background";
 import { useRef } from "react";
 import { gsap, useGSAP } from "@/lib/animations/gsap";
 import { useReducedMotion } from "@/hooks/use-reduced-motion";
 import { Container } from "@/components/layout/Container";
 import { Section } from "@/components/layout/Section";
 import { SectionHeading } from "@/components/layout/SectionHeading";
-import { OrbitalBackground } from "@/components/animations/orbital-background";
 import { SkillGrid } from "@/components/skills/skill-grid";
 import { TechnologyMarquee } from "@/components/skills/technology-marquee";
 
@@ -49,8 +49,8 @@ export function SkillsSection() {
 
   return (
     <>
-      <Section id="skills" ref={ref} className="relative overflow-hidden">
-        <OrbitalBackground />
+      <Section id="skills" ref={ref} className="relative isolate">
+        <SectionBackground variant="skills" />
         <Container className="relative z-10">
           <div data-skills-eyebrow>
             <p className="eyebrow">02 — Technology stack</p>

@@ -11,9 +11,6 @@ export function SceneFallback({ quality }: SceneFallbackProps) {
       data-quality={quality}
       role="presentation"
       aria-hidden="true"
-    >
-      <div className="scene-fallback-ribbon" />
-      <div className="scene-fallback-orb" />
-    </div>
+    ></div>
   );
 }

@@ -13,10 +13,7 @@ export function ProjectTechnologies({
       <ul className="project-copy">
         {technologies.map((technology) => (
           <li key={technology.name}>
-            <TechnologyIcon
-              name={technology.name}
-              category={technology.category}
-            />
+            <TechnologyIcon name={technology.name} />
             <p>{technology.description ?? technology.category}</p>
           </li>
         ))}

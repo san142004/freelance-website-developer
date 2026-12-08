@@ -1,5 +1,6 @@
 "use client";
 
+import { OrbitalBackground } from "@/components/animations/orbital-background";
 import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 import { useRef } from "react";
@@ -45,12 +46,6 @@ export function AboutSection({ preview = false }: { preview?: boolean }) {
           opacity: 0.58,
           immediateRender: false,
           duration: 0.6,
-        })
-        .from("[data-developer-value]", {
-          y: 16,
-          opacity: 0.58,
-          duration: 0.5,
-          stagger: 0.06,
         });
     },
     { scope: ref, dependencies: [reducedMotion], revertOnUpdate: true },
@@ -63,6 +58,7 @@ export function AboutSection({ preview = false }: { preview?: boolean }) {
       surface="secondary"
       className="relative overflow-hidden"
     >
+      <OrbitalBackground />
       <Container>
         <div data-about-eyebrow>
           <p className="eyebrow">01 — About me</p>

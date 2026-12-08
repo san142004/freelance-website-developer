@@ -1,8 +1,13 @@
+"use client";
+
+import { useRef } from "react";
 import { TransitionLink as Link } from "@/components/animations/transition-link";
 import { ArrowUpRight } from "lucide-react";
 import type { Project } from "@/types/project";
+import { useCardReveal } from "@/hooks/use-card-reveal";
 import { ProjectHover } from "@/components/animations/project-hover";
 import { ProjectImageReveal } from "@/components/animations/project-image-reveal";
+import { TechnologyIcon } from "@/components/skills/technology-icon";
 import { ProjectMockup } from "./project-mockup";
 
 export function ProjectCard({
@@ -16,9 +21,19 @@ export function ProjectCard({
   horizontal?: boolean;
   base?: string;
 }) {
+  const cardRef = useRef<HTMLElement>(null);
+  useCardReveal(cardRef);
+  const hasMedia = Boolean(
+    project.cover || (project.mockup === "mobile" && project.mobile?.[0]),
+  );
   const href = `${base}/${project.slug}`;
   return (
-    <article className="project-card">
+    <article
+      ref={cardRef}
+      className="project-card premium-card"
+      data-card="project"
+      data-placeholder={!hasMedia || undefined}
+    >
       <ProjectHover>
         <ProjectImageReveal horizontal={horizontal}>
           <Link
@@ -53,7 +68,9 @@ export function ProjectCard({
             {!!project.tags?.length && (
               <ul className="project-tags">
                 {project.tags.map((tag) => (
-                  <li key={tag}>{tag}</li>
+                  <li key={tag}>
+                    <TechnologyIcon name={tag} />
+                  </li>
                 ))}
               </ul>
             )}

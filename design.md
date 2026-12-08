@@ -185,7 +185,7 @@ The 3D scene is decorative and must not obstruct text or controls.
 
 - **Preloader:** centered monogram, restrained gold reveal, no artificial delay.
 - **Hero:** two-column desktop composition, copy-first hierarchy, decorative scene on a separate visual plane.
-- **Marquee:** continuous text strip with pause/reduced-motion alternatives.
+- **Marquee:** automatic continuous text strip; pauses offscreen and becomes static for reduced motion.
 - **About:** portrait, concise introduction, background, philosophy, availability, and real resume action.
 - **Services:** premium six-card grid or controlled editorial list.
 - **Projects:** large cinematic cards, horizontal desktop treatment where suitable, natural vertical mobile layout.
@@ -207,7 +207,7 @@ The 3D scene is decorative and must not obstruct text or controls.
 - Screen-reader-safe 3D and decorative media
 - Keyboard-operable navigation and dialogs
 - Reduced-motion alternatives
-- Pause controls for applicable continuous motion
+- System reduced-motion support for continuous motion
 
 ## 17. Phase 3 hero composition
 
@@ -274,3 +274,13 @@ The route curtain uses Royal Black, a thin metallic leading edge, and the provis
 ## Phase 10 accessibility and contrast refinements
 
 Global base resets (`a { color: inherit; }`, etc.) are scoped inside `@layer base` in `src/app/globals.css` so Tailwind v4 utility classes (`text-background`, `text-accent-light`) retain expected specificity on `<Link>` CTAs, preserving `8.95:1` contrast (`#080808` on `#C9A96E`) on primary gold actions. Form inputs (`Input`, `Select`, `Textarea`) use `border-border-accent` (`#806638`, `3.49:1` on `#111111`) for WCAG 2.2 non-text boundary contrast, and `html` defines `scroll-padding-top: 96px` so anchor links clear the fixed header. Service accordion triggers and cards preserve logical `h2` -> `h3` -> `h4` heading nesting.
+
+## Full-width motion refinement
+
+The homepage hero is a continuous Royal Black canvas with a Champagne Gold wave field concentrated at the right and lower edge. The approved headline uses three editorial lines on larger screens and wraps naturally on narrow screens. A height-aware font scale keeps calls to action in reach on compact laptops. The fixed header and hero share a responsive height token that includes the safe-area inset.
+
+## Editorial cards and technology bento
+
+Selected work uses a fluid two-line heading, content-sized project media, and a compact monogram for missing screenshots. On wide screens, fallback media and project details sit side by side. The skills grid uses three asymmetric pairs on desktop, two columns on tablet, and a single column on small screens. Each category has one heading and a distinct pattern. Technology badges use semantic Lucide symbols and a text fallback.
+
+The Selected Projects anchor keeps both lines below the header at 1366 by 480 and 1366 by 596. The published case studies currently render labeled placeholders where screenshot assets are absent. Chromium review captures are in the local temporary directory under portfolio-v2.

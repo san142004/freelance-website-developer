@@ -1,8 +1,14 @@
+"use client";
+
+import { useRef } from "react";
 import { Mail, MapPin, Phone } from "lucide-react";
 import type { PublicContact } from "@/config/contact";
+import { useCardReveal } from "@/hooks/use-card-reveal";
 import { WhatsAppAction } from "./whatsapp-action";
 
 export function ContactInfo({ config }: { config: PublicContact }) {
+  const cardRef = useRef<HTMLDivElement>(null);
+  useCardReveal(cardRef);
   if (
     !config.email &&
     !config.phone &&
@@ -12,7 +18,11 @@ export function ContactInfo({ config }: { config: PublicContact }) {
   )
     return null;
   return (
-    <div className="contact-info">
+    <div
+      ref={cardRef}
+      className="contact-info premium-card"
+      data-card="contact"
+    >
       {config.email && (
         <a className="project-action" href={`mailto:${config.email}`}>
           <Mail aria-hidden="true" size={18} />

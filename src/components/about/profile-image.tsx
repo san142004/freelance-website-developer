@@ -33,7 +33,7 @@ export function ProfileImage({ replayKey = 0 }: { replayKey?: number }) {
               role="img"
               aria-label={profile.profileImageAlt}
             >
-              <div className="grid size-32 place-items-center rounded-full border border-border-accent text-5xl font-semibold text-accent-light">
+              <div className="grid size-32 place-items-center whitespace-nowrap rounded-full border border-border-accent text-5xl font-semibold text-accent-light">
                 {portfolioData.profile.initials}
               </div>
             </div>
@@ -41,7 +41,7 @@ export function ProfileImage({ replayKey = 0 }: { replayKey?: number }) {
         </div>
         <div
           data-image-mask
-          className="absolute inset-0 z-10 origin-top bg-accent"
+          className="pointer-events-none absolute inset-0 z-10 origin-top bg-accent opacity-0"
           aria-hidden="true"
         />
       </div>

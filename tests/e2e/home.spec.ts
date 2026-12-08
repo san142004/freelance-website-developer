@@ -18,6 +18,34 @@ test("homepage renders and has no horizontal overflow", async ({ page }) => {
   expect(overflow).toBe(false);
 });
 
+test("public marquees animate automatically without standalone motion controls", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  for (const width of [375, 1440]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto("/");
+    await expect(
+      page.getByRole("button", { name: /^(pause|play)\b/i }),
+    ).toHaveCount(0);
+
+    const marquees = [
+      { section: "#intro-marquee", track: ".intro-marquee-track" },
+      {
+        section: ".technology-marquee",
+        track: ".technology-marquee-track",
+      },
+    ];
+    for (const { section, track } of marquees) {
+      await page.locator(section).scrollIntoViewIfNeeded();
+      await expect(page.locator(track)).toHaveCSS(
+        "animation-play-state",
+        "running",
+      );
+    }
+  }
+});
+
 test("design system preview renders", async ({ page }) => {
   await page.goto("/dev/design-system");
   await expect(
@@ -146,7 +174,9 @@ test("homepage includes Sanchit Pawar Experience, Education, Projects, and Skill
   await expect(
     page.getByRole("heading", { name: "Frontend Developer Intern" }),
   ).toBeAttached();
-  await expect(page.getByText("BrightWave Software")).toBeAttached();
+  await expect(
+    page.getByText("BrightWave Software", { exact: true }),
+  ).toBeAttached();
   await expect(page.locator("#education")).toBeAttached();
   await expect(
     page.getByText("B.Sc. in Information Technology"),

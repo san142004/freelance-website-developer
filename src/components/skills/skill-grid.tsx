@@ -22,7 +22,8 @@ export function SkillGrid() {
         },
       });
       timeline.from(cards, {
-        y: 28,
+        y: 16,
+        immediateRender: false,
         opacity: 0.58,
         duration: 0.8,
         stagger: 0.07,
@@ -33,14 +34,9 @@ export function SkillGrid() {
   );
 
   return (
-    <div
-      ref={ref}
-      className="grid auto-rows-auto gap-4 md:grid-cols-2 xl:grid-cols-3"
-    >
+    <div ref={ref} className="skills-bento">
       {skillCategories.map((category) => (
-        <div key={category.id}>
-          <SkillCard category={category} />
-        </div>
+        <SkillCard key={category.id} category={category} />
       ))}
     </div>
   );

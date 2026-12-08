@@ -1,40 +1,59 @@
 import type { SkillCategory } from "@/data/skills";
+import {
+  Braces,
+  Layers,
+  Network,
+  Orbit,
+  Palette,
+  Server,
+  Terminal,
+  type LucideIcon,
+} from "lucide-react";
 import { CardTilt } from "@/components/animations/card-tilt";
-import { TechnologyIcon } from "@/components/skills/technology-icon";
+import { TechnologyIcon } from "./technology-icon";
+
+const icons: Record<string, LucideIcon> = {
+  frontend: Braces,
+  styling: Palette,
+  core: Network,
+  motion: Orbit,
+  tools: Terminal,
+  backend: Server,
+};
 
 export function SkillCard({ category }: { category: SkillCategory }) {
+  const Icon = icons[category.id] ?? Layers;
   return (
-    <CardTilt className="h-full">
+    <CardTilt
+      className="skill-tile"
+      variant={category.id}
+      tilt={category.id === "frontend" || category.id === "motion"}
+    >
       <article
         data-skill-card
-        className="h-full min-h-[280px] border border-border-subtle bg-surface p-6 transition-colors hover:border-border-accent"
+        className="premium-card skill-card"
+        data-card="technology"
+        data-card-motion-managed="true"
       >
-        <div className="flex items-center justify-between">
-          <TechnologyIcon category={category.id} name={category.title} />
-          <span className="text-caption text-accent">{category.number}</span>
+        <div className="skill-card-mark" aria-hidden="true">
+          <Icon size={20} strokeWidth={1.35} />
+          <span>{category.number}</span>
         </div>
-        <h3 className="mt-8 h4">{category.title}</h3>
-        <p className="mt-3 text-body-small text-secondary">
-          {category.description}
-        </p>
-        <ul className="mt-6 flex flex-wrap gap-x-4 gap-y-3">
+        <h3>{category.title}</h3>
+        <p className="text-body-small text-secondary">{category.description}</p>
+        <ul className="technology-list">
           {category.technologies.map((technology) => (
-            <li key={technology.id} className="flex flex-wrap items-center">
-              <TechnologyIcon category={category.id} name={technology.name} />
-              {technology.status === "learning" ? (
-                <span className="ml-2 rounded-sm border border-border-accent px-2 py-0.5 text-[11px] font-medium text-accent-light">
-                  Currently learning
-                </span>
-              ) : technology.status === "candidate" ? (
-                <span className="ml-2 text-caption text-secondary">
-                  Candidate
-                </span>
-              ) : null}
-              {technology.note && technology.status !== "learning" ? (
-                <span className="ml-2 text-caption text-secondary">
-                  ({technology.note})
-                </span>
-              ) : null}
+            <li key={technology.id} className="technology-badge">
+              <TechnologyIcon name={technology.name} />
+              {technology.status === "learning" && (
+                <span className="technology-status">Currently learning</span>
+              )}
+              {technology.status === "candidate" && (
+                <span className="technology-status">Candidate</span>
+              )}
+              {technology.note && technology.status !== "learning" && (
+                <span className="technology-note">{technology.note}</span>
+              )}
             </li>
           ))}
         </ul>

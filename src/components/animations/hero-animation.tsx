@@ -9,20 +9,34 @@ export function HeroAnimation({ children }: { children: ReactNode }) {
   const quality = useMotionQuality();
   useGSAP(
     (_, contextSafe) => {
-      if (quality === "reduced" || quality === "minimal" || !scope.current)
-        return;
+      if (quality === "reduced" || !scope.current) return;
       const play = contextSafe?.(() => {
+        const compact = quality !== "full";
+        const header = document.querySelector(".site-header");
+        const heading = scope.current?.querySelector("[data-hero-headline]");
+        if (!heading) return;
         const tl = gsap.timeline({
           defaults: { ease: motionTokens.ease.entrance },
         });
+        if (header)
+          tl.from(
+            header,
+            { y: compact ? 0 : -9, opacity: 0.72, duration: 0.38 },
+            0,
+          );
         tl.from(
           "[data-hero-eyebrow]",
           { opacity: 0.5, y: 12, duration: motionTokens.duration.standard },
           0,
         )
           .from(
-            "[data-hero-headline]",
-            { opacity: 0.55, y: 24, duration: motionTokens.duration.reveal },
+            compact ? heading : heading?.children,
+            {
+              opacity: 0.55,
+              y: compact ? 6 : 13,
+              duration: compact ? 0.35 : 0.58,
+              stagger: 0.07,
+            },
             0.04,
           )
           .from(
@@ -33,20 +47,18 @@ export function HeroAnimation({ children }: { children: ReactNode }) {
               duration: motionTokens.duration.standard,
               stagger: motionTokens.stagger.text,
             },
-            0.16,
+            0.23,
           )
           .from(
-            "[data-hero-visual]",
-            {
-              opacity: 0.7,
-              scale: 0.97,
-              duration: motionTokens.duration.reveal,
-            },
-            0.06,
+            "[data-hero-scroll]",
+            { opacity: 0.55, y: 5, duration: 0.3 },
+            0.43,
           );
       });
       if (!play) return;
-      if (!document.querySelector("[data-preloader]")) {
+      if (
+        !document.querySelector("[data-preloader]:not([data-intro-complete])")
+      ) {
         play();
         return;
       }

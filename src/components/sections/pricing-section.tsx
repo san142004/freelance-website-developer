@@ -1,7 +1,7 @@
+import { SectionBackground } from "@/components/animations/section-background";
 import { Container } from "@/components/layout/Container";
 import { Section } from "@/components/layout/Section";
 import { TextReveal } from "@/components/animations/text-reveal";
-import { GeometricBackground } from "@/components/animations/geometric-background";
 import { PricingCard } from "@/components/pricing/pricing-card";
 import { CustomQuote } from "@/components/pricing/custom-quote";
 import { publicPricingPackages } from "@/data/pricing";
@@ -9,7 +9,7 @@ import { publicPricingPackages } from "@/data/pricing";
 export function PricingSection() {
   return (
     <Section id="pricing" className="engagement-section" aria-label="Pricing">
-      <GeometricBackground variant="pricing" />
+      <SectionBackground variant="pricing" />
       <Container>
         <header className="engagement-intro">
           <p className="eyebrow">Investment</p>

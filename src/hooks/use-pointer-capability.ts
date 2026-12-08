@@ -7,16 +7,18 @@ export function usePointerCapability() {
 
   useEffect(() => {
     const finePointer = window.matchMedia("(pointer: fine)");
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
     const updateCapability = () => {
-      setCanUseAdvancedPointer(
-        finePointer.matches &&
-          !window.matchMedia("(prefers-reduced-motion: reduce)").matches,
-      );
+      setCanUseAdvancedPointer(finePointer.matches && !reducedMotion.matches);
     };
 
     updateCapability();
     finePointer.addEventListener("change", updateCapability);
-    return () => finePointer.removeEventListener("change", updateCapability);
+    reducedMotion.addEventListener("change", updateCapability);
+    return () => {
+      finePointer.removeEventListener("change", updateCapability);
+      reducedMotion.removeEventListener("change", updateCapability);
+    };
   }, []);
 
   return canUseAdvancedPointer;

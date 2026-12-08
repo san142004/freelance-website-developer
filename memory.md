@@ -175,3 +175,7 @@ Phase 10 can cover comprehensive accessibility, SEO and performance optimization
 - **Security:** Added `Content-Security-Policy`, `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy`, `Permissions-Policy`, and conditional HTTPS `Strict-Transport-Security` in `next.config.ts`. Production dependency audit has 0 vulnerabilities; 3 pre-existing dev-only Vitest 3 findings remain.
 - **Measured results & limitations:** On local `next start` (`1440x900` / `375x812` Chrome), FCP/LCP measured `160–640 ms` (desktop) and `124–276 ms` (mobile), CLS `0`, TBT `0–59 ms` on subpages (`93 ms` mobile `/`, `512 ms` desktop `/` with WebGL init), and `0` console/page errors. Unit suite: 58 passed; Chrome E2E: 42 passed; `lint`, `typecheck`, `format:check`, and `build` passed. Lighthouse CLI, Firefox/WebKit engines, manual screen-reader checks, and live email/Redis delivery were unavailable/untested in this environment.
 - **Next recommended phase:** Obtain owner approvals for personal identity, verified project case studies, pricing/terms, privacy policy, production domain (`NEXT_PUBLIC_SITE_URL`), and Resend/Upstash credentials, then proceed to authorized **Phase 11 — Production Deployment**.
+
+## Full-width motion refinement
+
+The standalone gold sculpture and its scene resources were removed. Current motion uses a shader-backed hero with a static field fallback and an SVG/CSS section background component. The portfolio content, publication controls and existing contact pipeline remain the source of truth.

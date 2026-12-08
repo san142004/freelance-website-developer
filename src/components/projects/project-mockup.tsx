@@ -22,16 +22,14 @@ export function ProjectMockup({
     return (
       <div className={`project-placeholder project-placeholder--${variant}`}>
         {title ? (
-          <div className="grid max-w-md justify-items-center gap-3 px-6 text-center">
-            <span className="grid size-12 place-items-center rounded-full border border-border-accent text-xs font-semibold tracking-widest text-accent-light">
+          <div className="project-placeholder-copy">
+            <span className="project-monogram">
               {portfolioData.profile.initials}
             </span>
-            <span className="eyebrow justify-center">
-              {category ?? "Featured Project"}
-            </span>
+            <span className="eyebrow">{category ?? "Featured Project"}</span>
             <p className="h4 text-primary">{title}</p>
             <span className="text-caption text-secondary">
-              Interactive case study &amp; architecture overview
+              Screenshot unavailable
             </span>
           </div>
         ) : (

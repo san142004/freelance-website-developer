@@ -42,8 +42,8 @@ export const portfolioData = {
     role: "Frontend Developer | React.js Developer",
     heroHeadline: {
       prefix: "Crafting Digital",
-      emphasis: "Experiences",
-      suffix: "That Make an Impact.",
+      emphasis: "Experiences That",
+      suffix: "Make an Impact.",
       full: "Crafting Digital Experiences That Make an Impact.",
     },
     location: "Thane, Maharashtra, India",
@@ -143,7 +143,7 @@ export const portfolioData = {
     {
       id: "frontend",
       number: "01",
-      title: "Frontend",
+      title: "Frontend Engineering",
       description: "Modern component-based web interfaces and semantic markup.",
       technologies: [
         { id: "react", name: "React.js", status: "verified" },
@@ -157,7 +157,7 @@ export const portfolioData = {
     {
       id: "styling",
       number: "02",
-      title: "Styling",
+      title: "Creative Styling",
       description:
         "Responsive layout systems, utility-first CSS, and visual consistency.",
       technologies: [
@@ -170,7 +170,7 @@ export const portfolioData = {
     {
       id: "core",
       number: "03",
-      title: "Core",
+      title: "Core Development",
       description:
         "Scalable frontend architecture, data integration, and responsive behavior.",
       technologies: [
@@ -199,7 +199,7 @@ export const portfolioData = {
     {
       id: "motion",
       number: "04",
-      title: "3D and Animation",
+      title: "3D and Motion",
       description:
         "Interactive WebGL scenes with Three.js and ongoing GSAP motion study.",
       technologies: [
@@ -215,7 +215,7 @@ export const portfolioData = {
     {
       id: "tools",
       number: "05",
-      title: "Tools",
+      title: "Developer Tools",
       description:
         "Version control, API testing, debugging, containers, and package workflows.",
       technologies: [
@@ -232,7 +232,7 @@ export const portfolioData = {
     {
       id: "backend",
       number: "06",
-      title: "Backend",
+      title: "Backend Foundations",
       description:
         "Core Python foundations and basic backend development support.",
       technologies: [

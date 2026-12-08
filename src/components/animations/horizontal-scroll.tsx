@@ -36,7 +36,8 @@ export function HorizontalScroll({
             scrollTrigger: {
               trigger: stage,
               start: "top 96px",
-              end: () => `+=${distance()}`,
+              end: () =>
+                `+=${Math.min(distance(), window.innerHeight * 0.85 * (count - 1))}`,
               pin: true,
               scrub: true,
               invalidateOnRefresh: true,

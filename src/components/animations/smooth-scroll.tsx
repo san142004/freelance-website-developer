@@ -53,11 +53,14 @@ export function SmoothScroll() {
       lenis.raf(time * 1000);
     };
     gsap.ticker.add(updateLenis);
+    const refreshLayout = () => ScrollTrigger.refresh();
+    document.fonts.addEventListener("loadingdone", refreshLayout);
 
     return () => {
       document.removeEventListener("click", handleTop);
       lenis.off("scroll", onScroll);
       gsap.ticker.remove(updateLenis);
+      document.fonts.removeEventListener("loadingdone", refreshLayout);
       lenis.destroy();
       disconnect();
       ScrollTrigger.update();

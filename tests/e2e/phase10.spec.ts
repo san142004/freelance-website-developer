@@ -11,7 +11,7 @@ const publicRoutes = [
 ] as const;
 
 const viewports = [
-  320, 360, 375, 390, 414, 768, 1024, 1280, 1440, 1920,
+  320, 360, 375, 390, 414, 768, 1024, 1280, 1366, 1440, 1920,
 ] as const;
 
 test("all public routes expose unique metadata, structured data, security headers, and zero errors", async ({
@@ -148,7 +148,11 @@ test("responsive viewports 320px through 1920px have zero horizontal overflow on
   page,
 }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
-  for (const route of ["/", "/about", "/services", "/pricing", "/contact"]) {
+  for (const route of [
+    ...publicRoutes,
+    "/projects/royal-regency-suites",
+    "/projects/foodiedelight",
+  ]) {
     await page.setViewportSize({ width: 1280, height: 900 });
     await page.goto(route);
     await page.evaluate(() => document.fonts.ready);
@@ -225,7 +229,11 @@ test("WebGL fallback and scroll indicator work without errors", async ({
   });
   await page.goto("/");
   await expect(page.locator("[data-preloader]")).toHaveCount(0);
-  await expect(page.locator(".hero-visual .scene-fallback")).toBeAttached();
+  await expect(
+    page.locator(
+      '.hero-visual [data-hero-rendering="fallback"] .scene-fallback',
+    ),
+  ).toBeAttached();
   await page
     .getByRole("button", { name: "Scroll to introduction marquee" })
     .click();

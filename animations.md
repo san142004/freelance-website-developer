@@ -83,8 +83,8 @@ The custom cursor is desktop-only and decorative. It must never replace visible 
 ### Marquee
 
 - Continuous horizontal movement
-- Pause on hover/focus where suitable
-- Reduced-motion static alternative
+- Automatic movement while visible, paused when offscreen or the tab is hidden
+- Static alternative when `prefers-reduced-motion` is enabled
 
 ### About
 
@@ -193,7 +193,7 @@ Shaders must include fallbacks and avoid expensive per-pixel operations on mobil
 Detect `prefers-reduced-motion`. Under reduced motion:
 
 - Disable smooth scrolling interpolation.
-- Disable continuous marquee movement or provide pause control.
+- Disable continuous marquee movement.
 - Replace entrance sequences with immediate or short opacity changes.
 - Disable cursor, magnetic effects, tilt, and scene pointer response.
 - Keep only essential state changes.
@@ -218,6 +218,17 @@ Targets, not verified results:
 - Mobile and desktop smooth-scroll behavior
 - WebGL supported and unsupported cases
 - Hidden-tab lifecycle
+
+## 16. Final cinematic opening implementation
+
+- The root layout renders one coordinated preloader overlay per document.
+- The overlay reveals the SP monogram, name, role, and metallic progress line in one GSAP timeline.
+- The curtain lifts after content exits, then the hero entrance starts from `portfolio-intro-ready`.
+- The normal layout replay remains document-based; preview mounts use session state only to skip a replay.
+- The 3-second fail-safe and reduced-motion CSS prevent permanent overlays.
+- Component-scoped `useCardReveal` adds once-only card reveals without mutating unrelated or hydrating route DOM.
+- `SectionHeading` uses a scroll-triggered line-mask reveal while preserving semantic h1/h2/h3 elements.
+- Lenis remains the single smooth-wheel instance and is coordinated through the GSAP ticker.
 - Route transition cleanup
 - No persistent invisible essential content
 - No console or WebGL resource leak
@@ -253,7 +264,7 @@ Targets, not verified results:
 - Reduced-motion users receive the final About image and content without entrance animation.
 - Developer values and skill cards use ScrollTrigger reveal timelines with scoped cleanup.
 - Card tilt uses pointer positions and GSAP transforms, with no state updates per pointer event.
-- Technology marquee includes a pause control and static reduced-motion fallback.
+- Both marquees run automatically while visible and pause offscreen or for reduced motion.
 - Orbital background uses lightweight CSS/SVG-style rings and no additional WebGL canvas.
 
 ## 19. Phase 5 Services implementation
@@ -291,7 +302,7 @@ The homepage uses the existing text reveal and contour background. Form and foot
 | Project media and gallery                    | Viewport entry. 0.8s masks with a subtle scale settle.                                                                             | Horizontal and vertical transform masks using owned GSAP timelines.                                                | Visible media without mask initialization                                                                                 |
 | Selected Projects track                      | Desktop viewport entry. Travel equals measured track overflow.                                                                     | One pinned scrub timeline with resize, font and media refresh and keyboard focus handling.                         | Normal stacked flow outside full tier or short desktop viewports                                                          |
 | Hero canvas                                  | Visible frame loop with adaptive device pixel ratio                                                                                | Existing React Three Fiber renderer, bounded shader scroll influence and existing material disposal                | Small screens use the static scene and hidden tabs stop rendering without rebuilding the scene                            |
-| Marquees and orbital rings                   | Visible CSS loops, 16–34s depending on owner                                                                                       | IntersectionObserver and visibility events pause existing loops. Marquee pause buttons remain available.           | Marquees pause on minimal and reduced tiers. Orbital rings are static outside full tier.                                  |
+| Marquees and orbital rings                   | Visible CSS loops, 16–34s depending on owner                                                                                       | IntersectionObserver and page visibility pause loops offscreen or in hidden tabs. No standalone section controls.  | Marquees use a static reduced-motion alternative. Orbital rings are static outside full tier.                             |
 | Services, timeline, pricing, FAQ and contact | Existing viewport curves, scrubbed timeline, hover accents and functional state changes                                            | Existing CSS and scoped GSAP owners. Services replay cancels its pending animation frame.                          | Reduced-motion overrides remain in place                                                                                  |
 | Pointer and navigation                       | Desktop pointer movement, focus, menu toggle and hover                                                                             | Reused quick tweens, scoped handlers and explicit teardown                                                         | No custom cursor or magnetic movement on touch, coarse pointer or reduced motion                                          |
 
@@ -304,3 +315,13 @@ The audit found one GSAP registration and one Lenis ticker. Phase 9 removes glob
 - `CardTilt` and `ServiceAccordion.movePreview` cache `getBoundingClientRect()` on `pointerenter` and use `gsap.quickTo` (with explicit tween cleanup) to prevent repeated layout measurements on pointer move.
 - `MouseSpotlight` uses `gsap.quickTo` instead of allocating a new tween per pointer move.
 - Three.js hero modules (`hero-scene.tsx`, `gold-sculpture.tsx`, `gold-particles.tsx`, `liquid-gold.tsx`) use named `three` imports, reuse `Vector3` scratch vectors in geometry construction, memoize shader uniforms, and explicitly dispose `GoldParticles` and `GoldSculpture` `BufferGeometry` instances. `@react-three/drei` was removed as unused.
+
+## Full-width motion refinement
+
+The liquid field uses a single Three.js orthographic quad. The shader combines distorted sinusoidal folds, metallic highlights, sparse dust, pointer response and scroll attenuation. About uses orbital rings, Experience a gold trace, Projects contour parallax, Skills a reactive network, Services silk paths, Education architectural linework, Process flowing paths, Pricing a metallic sweep, FAQ restrained contours, Contact dust and responsive lighting, and the footer a horizontal gold reflection. Visibility and page-state checks pause the shader and gate section effects. Reduced motion uses a static gold field.
+
+## Editorial card interactions
+
+Cards share a CSS metallic edge that sweeps on hover or keyboard focus. On fine pointers, GSAP interpolates the skills spotlight with custom properties and tilts the Frontend Engineering and 3D and Motion cards. Pointer effects clear when reduced motion is enabled. Projects reuse ScrollTrigger for a short entrance. SplitText line reveals leave glyph overhang visible and retain responsive resplitting.
+
+The hero defers WebGL initialization until the preloader releases the page. Its static field covers that interval so the shader and intro animation avoid competing for startup time.

@@ -3,6 +3,7 @@ import { useRef, type ReactNode } from "react";
 import { gsap, ScrollTrigger, useGSAP } from "@/lib/animations/gsap";
 import { AnimatedPath } from "@/components/animations/animated-path";
 import { ProcessProgress } from "./process-progress";
+import { useCardReveal } from "@/hooks/use-card-reveal";
 
 export function ProcessTimeline({
   children,
@@ -14,6 +15,7 @@ export function ProcessTimeline({
   staticMotion?: boolean;
 }) {
   const root = useRef<HTMLDivElement>(null);
+  useCardReveal(root);
   useGSAP(
     () => {
       const timeline = root.current;

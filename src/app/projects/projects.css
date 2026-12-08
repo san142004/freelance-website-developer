@@ -39,8 +39,8 @@
   font-family: var(--font-display), Georgia, serif;
   font-size: clamp(3.25rem, 8.7vw, 9rem);
   font-weight: 500;
-  line-height: 0.92;
-  letter-spacing: -0.055em;
+  line-height: 1.01;
+  letter-spacing: -0.034em;
   margin-block: 0.85rem 0;
 }
 .project-display em {
@@ -195,10 +195,7 @@
 .project-placeholder--laptop {
   border-bottom: 0.6rem solid var(--color-border-accent);
 }
-.project-placeholder span {
-  background: var(--color-background);
-  padding: 1rem;
-}
+
 .project-card-info {
   display: grid;
   gap: 1rem;
@@ -215,7 +212,7 @@
 }
 .project-card-title {
   font:
-    500 clamp(2rem, 4vw, 4rem)/1 var(--font-display),
+    500 clamp(1.65rem, 3vw, 3.25rem)/1.08 var(--font-display),
     Georgia,
     serif;
   margin-block: 0.35rem 0.65rem;
@@ -363,9 +360,7 @@
   .project-track .project-card-info .project-action {
     grid-column: auto;
   }
-  .project-track .project-card-media {
-    max-height: min(51vh, 42rem);
-  }
+
   .project-track .project-card-media img {
     max-height: min(51vh, 42rem);
     object-fit: contain;
@@ -406,10 +401,6 @@
   to {
     background-position: 0 18px;
   }
-}
-.project-stage[data-pinned] .project-placeholder--mobile {
-  min-height: 0;
-  max-height: min(50vh, 42rem);
 }
 
 @media (scripting: none) {

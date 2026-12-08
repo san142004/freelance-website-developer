@@ -26,7 +26,7 @@ export function ProcessStep({ step }: { step: Step }) {
       <div className="process-step-number" aria-hidden="true">
         {String(step.number).padStart(2, "0")}
       </div>
-      <div className="process-step-copy">
+      <div className="process-step-copy premium-card" data-card="process">
         <h3>{step.title}</h3>
         <p className="process-summary">{step.summary}</p>
         <p>{step.description}</p>

@@ -4,6 +4,7 @@ import { useRef, useState, type PointerEvent } from "react";
 import { ChevronDown } from "lucide-react";
 import { gsap, useGSAP } from "@/lib/animations/gsap";
 import { useReducedMotion } from "@/hooks/use-reduced-motion";
+import { useCardReveal } from "@/hooks/use-card-reveal";
 import { usePointerCapability } from "@/hooks/use-pointer-capability";
 import { HoverImagePreview } from "@/components/animations/hover-image-preview";
 import { ServiceCta } from "@/components/services/service-cta";
@@ -35,6 +36,7 @@ export function ServiceAccordion({
   const [previewVisible, setPreviewVisible] = useState(false);
   const reducedMotion = useReducedMotion();
   const supportsPointer = usePointerCapability();
+  useCardReveal(rootRef);
 
   useGSAP(
     () => {
@@ -106,7 +108,8 @@ export function ServiceAccordion({
           const triggerId = `service-trigger-${service.id}`;
           return (
             <li
-              className={`service-accordion-item${expanded ? " is-expanded" : ""}`}
+              data-card="service"
+              className={`premium-card service-accordion-item${expanded ? " is-expanded" : ""}`}
               key={service.id}
               onPointerEnter={(event) => {
                 if (event.pointerType === "mouse") {

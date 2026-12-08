@@ -1,6 +1,10 @@
+"use client";
+
+import { useRef } from "react";
 import { TransitionLink as Link } from "@/components/animations/transition-link";
 import { ArrowUpRight } from "lucide-react";
 import { MetallicBorder } from "@/components/animations/metallic-border";
+import { useCardReveal } from "@/hooks/use-card-reveal";
 import { PricingFeatures } from "./pricing-features";
 import { displayPrice, getInquiryDestination } from "@/lib/pricing";
 import type { PricingPackage } from "@/types/pricing";
@@ -12,11 +16,18 @@ export function PricingCard({
   item: PricingPackage;
   compact?: boolean;
 }) {
+  const cardRef = useRef<HTMLElement>(null);
+  useCardReveal(cardRef);
   const price = displayPrice(item);
   const inquiry = getInquiryDestination(item.slug);
   return (
     <MetallicBorder featured={item.featured}>
-      <article className="pricing-card" id={compact ? undefined : item.slug}>
+      <article
+        ref={cardRef}
+        className="pricing-card premium-card"
+        data-card="pricing"
+        id={compact ? undefined : item.slug}
+      >
         <div className="pricing-card-top">
           <span aria-hidden="true">{String(item.order).padStart(2, "0")}</span>
           {item.featured && <p className="eyebrow">Featured Package</p>}

@@ -37,7 +37,7 @@ export function Header() {
             : "border-transparent bg-transparent"
         }`}
       >
-        <div className="mx-auto flex h-20 w-[calc(100%-32px)] max-w-[1440px] items-center justify-between gap-4 sm:w-[calc(100%-64px)] lg:w-[calc(100%-96px)]">
+        <div className="mx-auto flex h-[var(--header-content-height)] w-[calc(100%-32px)] max-w-[1440px] items-center justify-between gap-4 sm:w-[calc(100%-64px)] lg:w-[calc(100%-96px)]">
           <BrandLogo compact />
           <nav
             aria-label="Primary section navigation"

@@ -39,7 +39,6 @@ export function TextReveal({
         split = SplitText.create(target, {
           type,
           autoSplit: type === "lines",
-          mask: type === "lines" ? "lines" : undefined,
           linesClass: "text-reveal-line",
           wordsClass: "text-reveal-word",
           charsClass: "text-reveal-char",
@@ -51,7 +50,7 @@ export function TextReveal({
                   ? splitText.chars
                   : splitText.words;
             return gsap.from(parts, {
-              yPercent: type === "lines" ? 92 : 26,
+              yPercent: type === "lines" ? 14 : 26,
               opacity: type === "lines" ? 0.7 : 0.45,
               duration,
               stagger,

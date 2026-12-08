@@ -1,5 +1,5 @@
+import { SectionBackground } from "@/components/animations/section-background";
 import Link from "next/link";
-import { ContourBackground } from "@/components/animations/contour-background";
 import { TextReveal } from "@/components/animations/text-reveal";
 import { FaqFilter } from "@/components/faq/faq-filter";
 import { Container } from "@/components/layout/Container";
@@ -13,7 +13,7 @@ export function FaqSection() {
       className="engagement-section"
       aria-label="Frequently asked questions"
     >
-      <ContourBackground />
+      <SectionBackground variant="faq" />
       <Container className="faq-layout">
         <header>
           <p className="eyebrow">Frequently Asked Questions</p>

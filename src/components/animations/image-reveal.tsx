@@ -39,10 +39,12 @@ export function ImageReveal({
         mask,
         {
           [axis]: 1,
+          opacity: 0.32,
           transformOrigin: direction === "horizontal" ? "right" : "top",
         },
         {
           [axis]: 0,
+          opacity: 0,
           duration: motionTokens.duration.reveal,
           ease: motionTokens.ease.reveal,
           immediateRender: false,

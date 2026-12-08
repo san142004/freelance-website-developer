@@ -1,10 +1,10 @@
+import { SectionBackground } from "@/components/animations/section-background";
 import { TransitionLink as Link } from "@/components/animations/transition-link";
 import { ArrowUpRight } from "lucide-react";
 import type { Project } from "@/types/project";
 import { getFeaturedProjects } from "@/lib/projects/queries";
 import { Container } from "@/components/layout/Container";
 import { HorizontalScroll } from "@/components/animations/horizontal-scroll";
-import { ContourBackground } from "@/components/animations/contour-background";
 import { ProjectCard } from "@/components/projects/project-card";
 
 export function SelectedProjects({
@@ -23,16 +23,19 @@ export function SelectedProjects({
     <section
       id={staticPreview ? "static-projects" : "projects"}
       aria-labelledby={headingId}
-      className="project-section"
+      className="project-section selected-projects"
     >
-      <ContourBackground />
+      <SectionBackground variant="projects" staticMotion={staticPreview} />
       <Container className="relative">
         <div className="project-intro">
           <div>
             <p className="eyebrow">
               {staticPreview ? "Static motion alternative" : "Selected works"}
             </p>
-            <h2 id={headingId} className="project-display">
+            <h2
+              id={headingId}
+              className="project-display selected-projects-heading"
+            >
               Ideas Into <em>Experiences</em>
             </h2>
           </div>

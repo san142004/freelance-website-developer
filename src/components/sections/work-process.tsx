@@ -1,6 +1,6 @@
+import { SectionBackground } from "@/components/animations/section-background";
 import { Container } from "@/components/layout/Container";
 import { Section } from "@/components/layout/Section";
-import { GeometricBackground } from "@/components/animations/geometric-background";
 import { TextReveal } from "@/components/animations/text-reveal";
 import { ProcessStep } from "@/components/process/process-step";
 import { ProcessTimeline } from "@/components/process/process-timeline";
@@ -18,7 +18,7 @@ export function WorkProcess({
       className="engagement-section"
       aria-label={staticMotion ? "Static process preview" : "Work Process"}
     >
-      <GeometricBackground variant="process" />
+      <SectionBackground variant="process" staticMotion={staticMotion} />
       <Container>
         <header className="engagement-intro">
           <p className="eyebrow">

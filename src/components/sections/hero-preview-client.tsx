@@ -6,14 +6,13 @@ import type { RenderQuality } from "@/hooks/use-render-quality";
 
 export function HeroPreviewClient() {
   const [quality, setQuality] = useState<RenderQuality>("high");
-  const [sculpture, setSculpture] = useState(true);
   const [liquid, setLiquid] = useState(true);
   const [particles, setParticles] = useState(true);
   const [spotlight, setSpotlight] = useState(true);
 
   return (
     <main id="main-content" className="pt-20">
-      <div className="fixed left-4 top-24 z-50 max-w-[calc(100%-32px)] rounded-sm border border-border-subtle bg-background p-4">
+      <div className="relative mx-auto w-fit max-w-[calc(100%-32px)] rounded-sm border border-border-subtle bg-background p-4">
         <p className="eyebrow">Hero diagnostics</p>
         <div className="mt-3 grid gap-2 text-caption">
           <label className="flex items-center justify-between gap-4">
@@ -30,14 +29,6 @@ export function HeroPreviewClient() {
               <option value="low">Low</option>
               <option value="static">Static</option>
             </select>
-          </label>
-          <label className="flex items-center justify-between gap-4">
-            Sculpture
-            <input
-              type="checkbox"
-              checked={sculpture}
-              onChange={(event) => setSculpture(event.target.checked)}
-            />
           </label>
           <label className="flex items-center justify-between gap-4">
             Liquid gold
@@ -67,7 +58,6 @@ export function HeroPreviewClient() {
       </div>
       <HeroSection
         forcedQuality={quality}
-        sculptureEnabled={sculpture}
         liquidEnabled={liquid}
         particlesEnabled={particles}
         spotlightEnabled={spotlight}
