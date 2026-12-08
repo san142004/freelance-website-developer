@@ -5,12 +5,14 @@ import { usePathname } from "next/navigation";
 import { gsap } from "@/lib/animations/gsap";
 import { useMotionQuality } from "@/hooks/use-motion-quality";
 import { useReducedMotion } from "@/hooks/use-reduced-motion";
+import { motionConfig } from "@/lib/animations/motion-config";
 
 export function CustomCursor() {
   const dotRef = useRef<HTMLDivElement>(null);
   const ringRef = useRef<HTMLDivElement>(null);
   const pathname = usePathname();
-  const enabled = useMotionQuality() === "full";
+  const quality = useMotionQuality();
+  const enabled = motionConfig[quality].customCursor;
   const reduced = useReducedMotion();
 
   useEffect(() => {

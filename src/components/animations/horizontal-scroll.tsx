@@ -3,6 +3,7 @@
 import { useRef, type ReactNode } from "react";
 import { useMotionQuality } from "@/hooks/use-motion-quality";
 import { gsap, useGSAP } from "@/lib/animations/gsap";
+import { scrollToPosition } from "@/lib/animations/scroll-coordinator";
 
 export function HorizontalScroll({
   children,
@@ -97,10 +98,10 @@ export function HorizontalScroll({
             const fraction = distance()
               ? Math.min(1, panel.offsetLeft / distance())
               : 0;
-            window.scrollTo({
-              top: trigger.start + (trigger.end - trigger.start) * fraction,
-              behavior: "instant",
-            });
+            scrollToPosition(
+              trigger.start + (trigger.end - trigger.start) * fraction,
+              true,
+            );
             trigger.update();
           };
           track.addEventListener("focusin", focusPanel);

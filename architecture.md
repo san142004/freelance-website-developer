@@ -307,3 +307,14 @@ Motion tiers derive from media queries. One Lenis instance publishes a bounded s
 ## Full-width motion refinement
 
 The hero dynamically loads a small Three.js renderer with one material, one mesh and one frame loop. Geometry, material, renderer, observers and input handlers are disposed on unmount. A CSS field covers loading, reduced motion, pause and WebGL failure. The shared SectionBackground component draws below-the-fold decoration with CSS and SVG and scopes its GSAP work to the owning section.
+
+## Phase A1 motion foundation
+
+- `AppProviders` owns a single `MotionProvider`; it supplies the effective global preference, page visibility, and shared scroll-lock state.
+- Motion preferences are `standard`, `reduced`, and `off`. The operating-system `prefers-reduced-motion` setting always overrides the saved preference. The existing fullscreen menu is the only public control surface.
+- `SmoothScroll` creates at most one Lenis instance for supported motion tiers and drives it from one GSAP ticker. Minimal/reduced tiers and Lenis initialization failures use native scrolling.
+- `scroll-coordinator.ts` is the shared source for normalized scroll position, total distance, progress, smoothed/clamped velocity, direction, and the active scrolling engine. Consumers can subscribe without putting app-wide React state on every scroll frame.
+- `scroll-lock.ts` keeps body scrolling disabled until every active owner (including the preloader and menu) releases its lock.
+- `ScrollReveal` and `StaggerReveal` use component-scoped `useGSAP` contexts. Their content remains present and readable when motion is disabled or the device uses the minimal tier.
+- The Motion Lab remains development-only and reports the active preference, scroll engine, lock count, scroll sample, GSAP version, and active trigger count.
+- When `NEXT_PUBLIC_SITE_URL` is unset, root metadata uses an explicit localhost base to avoid Next.js metadata warnings. Production still requires the approved HTTPS origin.

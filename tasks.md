@@ -1,5 +1,35 @@
 # Phase Roadmap and Task Checklist
 
+## Advanced Animation Research Program — Phase A0–A11
+
+**Current status: Phase A1 implementation complete; final verification in progress.** Phase A0 remains partial because direct browser review of most Awwwards-linked live sites was blocked; the limitation and evidence are recorded in `docs/animation-research/`.
+
+### Phase A0 — Awwwards and GSAP Advanced Animation Research
+
+- [x] Review the existing animation architecture, components, hooks, routes, motion styles, and current reports.
+- [x] Research Awwwards directory entries and official GSAP, Lenis, reduced-motion, and WCAG guidance.
+- [x] Create the ten A0 research/planning documents in `docs/animation-research/`.
+- [x] Update this roadmap, `memory.md`, and `animations.md`.
+- [ ] Complete direct live-site behavior review for the selected Awwwards examples; browser access failed for most links.
+- [x] Keep production code, CSS, dependencies, architecture, and deployment unchanged.
+
+**A0 handoff:** See `docs/animation-research/10-phase-a0-research-summary.md`. A1 was explicitly authorized after A0; later phases remain unstarted.
+
+## Phase A1 — Motion Foundation
+
+**Status: Implementation complete; final full-suite verification in progress.**
+
+- [x] Add one application-level motion provider with persisted Standard, Reduced, and Off preferences; system reduced motion remains authoritative.
+- [x] Coordinate one Lenis instance with one GSAP ticker, ScrollTrigger updates, native-scroll fallback, layout refresh, and fixed-header-aware scrolling.
+- [x] Publish normalized scroll progress, distance, smoothed/clamped velocity, direction, and scroll-engine status without app-wide per-frame React state.
+- [x] Coordinate menu and preloader scroll locks with ownership tokens.
+- [x] Pause visibility-gated and CSS motion when sections are offscreen or the document is hidden; keep unsupported observer environments static.
+- [x] Add scoped `ScrollReveal` and `StaggerReveal` primitives and extend the development-only Motion Lab diagnostics/examples.
+- [x] Fix the verified Next.js metadata warning by explicitly setting the metadata base for local builds.
+- [x] Add focused unit and browser coverage for preferences, system precedence, scroll samples, locks, visibility cleanup, and mobile menu focus.
+- [ ] Complete the full Chrome E2E run and final production build, then record results in `reports/animation-research/11-animation-foundation.md`.
+- [ ] Update the A1 handoff with final checks and stop before A2; do not deploy.
+
 ## Phase 11 — Cinematic Opening and Scroll Storytelling
 
 **Status: Implemented with verification pending**

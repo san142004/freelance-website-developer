@@ -1,4 +1,11 @@
-import { fireEvent, render, screen } from "@testing-library/react";
+import {
+  act,
+  fireEvent,
+  render,
+  renderHook,
+  screen,
+} from "@testing-library/react";
+import type { RefObject } from "react";
 import { describe, expect, it, vi } from "vitest";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
@@ -10,6 +17,7 @@ import { Select } from "@/components/ui/Select";
 import { Textarea } from "@/components/ui/Textarea";
 import { cn } from "@/lib/utils";
 import { motionTokens } from "@/lib/animations/motion-tokens";
+import { gsap } from "@/lib/animations/gsap";
 import { FullscreenMenu } from "@/components/layout/fullscreen-menu";
 import { MagneticButton } from "@/components/animations/magnetic-button";
 import { HeroSection } from "@/components/sections/hero-section";
@@ -20,6 +28,21 @@ import { AboutSection } from "@/components/sections/about-section";
 import { SkillsSection } from "@/components/sections/skills-section";
 import { ScrollIndicator } from "@/components/animations/scroll-indicator";
 import { Preloader } from "@/components/animations/preloader";
+import {
+  ScrollReveal,
+  StaggerReveal,
+} from "@/components/animations/scroll-reveal";
+import { useAnimationVisibility } from "@/hooks/use-animation-visibility";
+import { useScrollProgress } from "@/hooks/use-scroll-progress";
+import { MotionQualityContext } from "@/hooks/use-motion-quality";
+import {
+  publishScroll,
+  resetScrollSample,
+} from "@/lib/animations/scroll-coordinator";
+import {
+  MOTION_PREFERENCE_STORAGE_KEY,
+  setMotionPreference,
+} from "@/lib/animations/motion-preference";
 
 describe("Phase 1 UI primitives", () => {
   it("renders button variants and accessible names", () => {
@@ -98,15 +121,24 @@ describe("Phase 1 UI primitives", () => {
 
   it("renders menu dialog and Escape closes it", () => {
     const onClose = vi.fn();
-    render(<FullscreenMenu open onClose={onClose} />);
+    const { unmount } = render(<FullscreenMenu open onClose={onClose} />);
     expect(
       screen.getByRole("dialog", { name: "Site menu" }),
     ).toBeInTheDocument();
     expect(
       screen.getByRole("button", { name: "Close menu" }),
     ).toBeInTheDocument();
+    expect(screen.getAllByRole("radio")).toHaveLength(3);
+    fireEvent.click(screen.getByRole("radio", { name: "Off" }));
+    expect(screen.getByRole("radio", { name: "Off" })).toBeChecked();
+    expect(window.localStorage.getItem(MOTION_PREFERENCE_STORAGE_KEY)).toBe(
+      "off",
+    );
     fireEvent.keyDown(document, { key: "Escape" });
     expect(onClose).toHaveBeenCalled();
+    unmount();
+    setMotionPreference("standard");
+    window.localStorage.removeItem(MOTION_PREFERENCE_STORAGE_KEY);
   });
 
   it("keeps magnetic movement disabled for unsupported pointer capability", () => {
@@ -174,16 +206,21 @@ describe("Phase 1 UI primitives", () => {
   });
 
   it("scrolls to intro-marquee when ScrollIndicator is activated", () => {
+    setMotionPreference("standard");
     const marquee = document.createElement("div");
     marquee.id = "intro-marquee";
-    marquee.scrollIntoView = vi.fn();
     document.body.appendChild(marquee);
+    const scrollTo = vi.spyOn(window, "scrollTo").mockImplementation(() => {});
     render(<ScrollIndicator />);
     fireEvent.click(
       screen.getByRole("button", { name: "Scroll to introduction marquee" }),
     );
-    expect(marquee.scrollIntoView).toHaveBeenCalledTimes(1);
+    expect(scrollTo).toHaveBeenCalledWith({
+      top: 8,
+      behavior: "smooth",
+    });
     marquee.remove();
+    scrollTo.mockRestore();
   });
 
   it("skips preloader replay when already seen in session", () => {
@@ -193,5 +230,107 @@ describe("Phase 1 UI primitives", () => {
     expect(onComplete).toHaveBeenCalledTimes(1);
     expect(container.querySelector("[data-preloader]")).not.toBeInTheDocument();
     sessionStorage.removeItem("royal-preloader-seen");
+  });
+
+  it("keeps reusable reveal content semantic and available in static markup", () => {
+    const { container } = render(
+      <>
+        <ScrollReveal>
+          <section>
+            <h2>Readable reveal heading</h2>
+          </section>
+        </ScrollReveal>
+        <StaggerReveal>
+          <ul>
+            <li>First item</li>
+            <li>Second item</li>
+          </ul>
+        </StaggerReveal>
+      </>,
+    );
+    expect(
+      screen.getByRole("heading", { name: "Readable reveal heading" }),
+    ).toBeVisible();
+    expect(
+      container.querySelector("[data-scroll-reveal] section"),
+    ).toBeInTheDocument();
+    expect(
+      container.querySelector("[data-stagger-reveal] ul"),
+    ).toBeInTheDocument();
+    expect(screen.getAllByRole("listitem")).toHaveLength(2);
+  });
+
+  it("supports a custom stagger interval for stagger reveals", () => {
+    setMotionPreference("standard");
+    const from = vi
+      .spyOn(gsap, "from")
+      .mockImplementation((targets) => gsap.to(targets, { duration: 0 }));
+    const { unmount } = render(
+      <MotionQualityContext.Provider value="full">
+        <StaggerReveal stagger={0.31}>
+          <ul>
+            <li>First item</li>
+            <li>Second item</li>
+          </ul>
+        </StaggerReveal>
+      </MotionQualityContext.Provider>,
+    );
+
+    expect(from).toHaveBeenCalledWith(
+      expect.any(Array),
+      expect.objectContaining({ stagger: 0.31 }),
+    );
+    unmount();
+    from.mockRestore();
+    setMotionPreference("standard");
+  });
+
+  it("publishes normalized scroll progress without component-local scroll state", () => {
+    resetScrollSample(0, 200);
+    const { result, unmount } = renderHook(() => useScrollProgress());
+    act(() => publishScroll(100, 300, 200));
+    expect(result.current).toBe(0.5);
+    unmount();
+    resetScrollSample();
+  });
+
+  it("pauses visibility-gated motion offscreen and releases its observer", () => {
+    let notify: ((entries: IntersectionObserverEntry[]) => void) | undefined;
+    const disconnect = vi.fn();
+    class MockIntersectionObserver {
+      constructor(callback: IntersectionObserverCallback) {
+        notify = (entries) => callback(entries, {} as IntersectionObserver);
+      }
+      observe = vi.fn();
+      disconnect = disconnect;
+    }
+    vi.stubGlobal("IntersectionObserver", MockIntersectionObserver);
+    const target: RefObject<Element | null> = {
+      current: document.createElement("div"),
+    };
+    const { result, unmount } = renderHook(() =>
+      useAnimationVisibility(target),
+    );
+    expect(result.current).toBe(false);
+    act(() =>
+      notify?.([{ isIntersecting: true } as IntersectionObserverEntry]),
+    );
+    expect(result.current).toBe(true);
+    unmount();
+    expect(disconnect).toHaveBeenCalledTimes(1);
+    vi.unstubAllGlobals();
+  });
+
+  it("keeps content static when IntersectionObserver is unavailable", () => {
+    vi.stubGlobal("IntersectionObserver", undefined);
+    const target: RefObject<Element | null> = {
+      current: document.createElement("div"),
+    };
+    const { result, unmount } = renderHook(() =>
+      useAnimationVisibility(target),
+    );
+    expect(result.current).toBe(false);
+    unmount();
+    vi.unstubAllGlobals();
   });
 });

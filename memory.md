@@ -37,7 +37,7 @@ These proposals require implementation-phase validation and are not deployment c
 
 ## 4. Current phase
 
-**Phase 10 — Complete Performance Optimization, SEO, Security, Accessibility and Production Readiness (Technically Complete Locally)**
+**Phase A1 — Motion Foundation (implementation complete; final verification in progress)**
 
 ## 5. Completed work
 
@@ -144,7 +144,7 @@ These proposals require implementation-phase validation and are not deployment c
 
 ## 11. Next recommended action
 
-Resolve the development dependency audit findings in a separately scoped maintenance change before final Phase 5 signoff. Wait for explicit Phase 6 authorization.
+Complete Phase A1 verification and record its results. Do not start Phase A2 or deploy without explicit authorization.
 
 ## Phase 6 project catalog
 
@@ -179,3 +179,25 @@ Phase 10 can cover comprehensive accessibility, SEO and performance optimization
 ## Full-width motion refinement
 
 The standalone gold sculpture and its scene resources were removed. Current motion uses a shader-backed hero with a static field fallback and an SVG/CSS section background component. The portfolio content, publication controls and existing contact pipeline remain the source of truth.
+
+## Advanced animation research program — Phase A0
+
+**Status:** Partial; research documents and source audit completed on 2026-12-08. Direct browser review of most Awwwards-linked sites was blocked and is documented in `docs/animation-research/10-phase-a0-research-summary.md`. A1 was subsequently authorized.
+
+- Ten research deliverables are in `docs/animation-research/`.
+- Verified installed versions: GSAP 3.15.1, `@gsap/react` 2.1.2, and Lenis 1.3.30. No dependency changes were made.
+- The current motion architecture, existing 37 animation component files, responsiveness, visibility gating, and reduced-motion behavior are documented in the A0 audit.
+- The proposed discreet global motion preference belongs in the existing fullscreen navigation menu; it is not implemented. Public sections remain free of standalone decorative Pause/Play controls.
+- A production browser check at 1441 × 900 showed an active hero renderer and automatically scrolling marquee; emulated reduced motion paused the marquee and removed the hero canvas. No visible Pause/Play labels or production Next.js issue portal were observed.
+- Existing modified screenshots, `debug.log`, and `test-results/` were left untouched.
+- No application code, CSS, dependencies, architecture, or deployment changes were made during A0.
+
+## Phase A1 implementation
+
+- Added the shared `MotionProvider`, persistent Standard/Reduced/Off preference, OS reduced-motion precedence, and discreet controls in the existing fullscreen menu.
+- Kept a single Lenis instance and GSAP ticker, added native scrolling fallback, scroll measurement/velocity/direction/progress coordination, coalesced layout refreshes, and active-engine diagnostics.
+- Added ownership-based scroll locks for the menu and cinematic preloader; visibility-gated CSS/renderer behavior now responds to viewport and page visibility.
+- Added scoped `ScrollReveal`/`StaggerReveal` primitives and Motion Lab examples/diagnostics.
+- The missing `metadataBase` warning was traced to an unset local `NEXT_PUBLIC_SITE_URL`; root metadata now declares Next.js's localhost fallback explicitly. Production still requires the approved HTTPS URL.
+- No dependencies were changed, and A2 opening redesign or deployment is outside this phase.
+- Final browser/build verification and the A1 report are pending.

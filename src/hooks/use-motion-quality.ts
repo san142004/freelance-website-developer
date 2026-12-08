@@ -5,6 +5,7 @@ import {
   selectMotionQuality,
   type MotionQuality,
 } from "@/lib/animations/animation-config";
+import { useMotionPreference } from "@/hooks/use-motion-preference";
 
 export const MotionQualityContext = createContext<MotionQuality | undefined>(
   undefined,
@@ -29,5 +30,7 @@ const serverSnapshot = () => "minimal" as const;
 export function useMotionQuality() {
   const detected = useSyncExternalStore(subscribe, snapshot, serverSnapshot);
   const preview = useContext(MotionQualityContext);
-  return detected === "reduced" ? detected : (preview ?? detected);
+  const preference = useMotionPreference();
+  if (detected === "reduced" || preference !== "standard") return "reduced";
+  return preview ?? detected;
 }

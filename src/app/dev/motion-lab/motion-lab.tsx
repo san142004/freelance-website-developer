@@ -1,29 +1,52 @@
 "use client";
-import { useCallback, useEffect, useState, type ReactNode } from "react";
+import {
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+  type ReactNode,
+} from "react";
 import { AdvancedTextReveal } from "@/components/animations/advanced-text-reveal";
 import { MotionPreview } from "@/components/animations/adaptive-motion";
 import { Preloader } from "@/components/animations/preloader";
 import { RevealMask } from "@/components/animations/reveal-mask";
 import { Parallax } from "@/components/animations/parallax";
 import { SectionTransition } from "@/components/animations/section-transition";
+import {
+  ScrollReveal,
+  StaggerReveal,
+} from "@/components/animations/scroll-reveal";
 import { MagneticButton } from "@/components/animations/magnetic-button";
 import { ContourBackground } from "@/components/animations/contour-background";
 import { TransitionLink } from "@/components/animations/transition-link";
 import { useRouteTransition } from "@/components/animations/transition-provider";
 import { Container } from "@/components/layout/Container";
 import { SceneFallback } from "@/components/three/scene-fallback";
+import { useMotionSettings } from "@/components/providers/motion-provider";
+import { useScrollDirection } from "@/hooks/use-scroll-direction";
+import { useScrollProgress } from "@/hooks/use-scroll-progress";
+import { useScrollVelocity } from "@/hooks/use-scroll-velocity";
 import { useMotionQuality } from "@/hooks/use-motion-quality";
 import { gsap, ScrollTrigger } from "@/lib/animations/gsap";
+import { getScrollEngine } from "@/lib/animations/scroll-coordinator";
+import { getScrollLockCount } from "@/lib/animations/scroll-lock";
+import { useGSAP } from "@/lib/animations/gsap";
 import type { MotionQuality } from "@/lib/animations/animation-config";
 
 function Diagnostics() {
   const quality = useMotionQuality();
   const route = useRouteTransition();
+  const settings = useMotionSettings();
+  const progress = useScrollProgress();
+  const getVelocity = useScrollVelocity();
+  const getDirection = useScrollDirection();
   const [sample, setSample] = useState({
     fps: 0,
     scroll: 0,
     triggers: 0,
     visibility: "visible",
+    engine: "native",
+    locks: 0,
   });
   useEffect(() => {
     let frames = 0;
@@ -41,6 +64,8 @@ function Diagnostics() {
         scroll: Math.round(window.scrollY),
         triggers: ScrollTrigger.getAll().length,
         visibility: document.visibilityState,
+        engine: getScrollEngine(),
+        locks: getScrollLockCount(),
       });
       frames = 0;
       previous = now;
@@ -52,10 +77,62 @@ function Diagnostics() {
   }, []);
   return (
     <p data-motion-diagnostics>
-      Motion {quality} · Curtain {route?.phase ?? "idle"} · Approx. {sample.fps}{" "}
-      FPS · Scroll {sample.scroll}px · {sample.triggers} triggers ·{" "}
+      Motion {quality} · Preference {settings.motionPreference}
+      {settings.systemReducedMotion ? " (system reduced)" : ""} · Curtain{" "}
+      {route?.phase ?? "idle"} · GSAP {gsap.version} · Approx. {sample.fps} FPS
+      · Scroll {sample.scroll}px · {Math.round(progress * 100)}% · Velocity{" "}
+      {Math.round(getVelocity())}px/s {getDirection()} · {sample.triggers}{" "}
+      triggers · {sample.engine} scroll · {sample.locks} scroll locks ·{" "}
       {sample.visibility}
     </p>
+  );
+}
+
+function ScrollScrubPreview() {
+  const root = useRef<HTMLDivElement>(null);
+  const quality = useMotionQuality();
+
+  useGSAP(
+    () => {
+      const track = root.current?.querySelector("[data-scroll-scrub-bar]");
+      if (
+        !root.current ||
+        !track ||
+        quality === "minimal" ||
+        quality === "reduced"
+      )
+        return;
+      const tween = gsap.fromTo(
+        track,
+        { scaleX: 0 },
+        {
+          scaleX: 1,
+          ease: "none",
+          scrollTrigger: {
+            trigger: root.current,
+            start: "top 85%",
+            end: "bottom 35%",
+            scrub: true,
+          },
+        },
+      );
+      return () => tween.scrollTrigger?.kill();
+    },
+    { scope: root, dependencies: [quality], revertOnUpdate: true },
+  );
+
+  return (
+    <div ref={root} className="motion-lab-scrub" data-scroll-scrub-preview>
+      <p className="eyebrow">Scroll-scrub sample</p>
+      <div className="motion-lab-scrub-track" aria-hidden="true">
+        <span
+          data-scroll-scrub-bar
+          data-static={
+            quality === "minimal" || quality === "reduced" || undefined
+          }
+        />
+      </div>
+    </div>
   );
 }
 
@@ -145,6 +222,36 @@ export function MotionLab({ children }: { children: ReactNode }) {
             </button>
           </div>
           <Diagnostics />
+          <section
+            aria-labelledby="scroll-primitives-heading"
+            className="motion-lab-primitives mt-8 grid gap-6"
+          >
+            <h2 id="scroll-primitives-heading" className="h2">
+              Scroll-triggered primitives
+            </h2>
+            <ScrollReveal className="motion-lab-card" direction="up">
+              <article>
+                <p className="eyebrow">Single reveal</p>
+                <h3 className="h3 mt-2">
+                  Content stays readable without motion.
+                </h3>
+                <p className="mt-3 max-w-prose text-secondary">
+                  This element uses a scoped ScrollTrigger and remains visible
+                  if motion is reduced or initialization is unavailable.
+                </p>
+              </article>
+            </ScrollReveal>
+            <StaggerReveal className="motion-lab-stagger" direction="right">
+              <ul className="grid gap-3 sm:grid-cols-3">
+                {["Scoped", "Responsive", "Reversible"].map((item) => (
+                  <li key={item} className="motion-lab-card">
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </StaggerReveal>
+            <ScrollScrubPreview />
+          </section>
           <div
             key={replay}
             className="motion-lab-card relative isolate mt-8 overflow-hidden"

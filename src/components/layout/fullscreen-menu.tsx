@@ -6,6 +6,13 @@ import { useEffect, useRef } from "react";
 import { gsap } from "@/lib/animations/gsap";
 import { motionTokens } from "@/lib/animations/motion-tokens";
 import { useReducedMotion } from "@/hooks/use-reduced-motion";
+import { useMotionPreference } from "@/hooks/use-motion-preference";
+import { useSystemReducedMotion } from "@/hooks/use-system-reduced-motion";
+import {
+  setMotionPreference,
+  type MotionPreference,
+} from "@/lib/animations/motion-preference";
+import { useScrollLock } from "@/components/providers/motion-provider";
 import { homepageSectionNavigation, siteNavigation } from "@/config/navigation";
 import { BrandLogo } from "@/components/layout/brand-logo";
 
@@ -22,8 +29,15 @@ export function FullscreenMenu({
 }: FullscreenMenuProps) {
   const panelRef = useRef<HTMLDivElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
-  const previousOverflow = useRef("");
   const reducedMotion = useReducedMotion();
+  const motionPreference = useMotionPreference();
+  const systemReducedMotion = useSystemReducedMotion();
+  useScrollLock(open);
+  const motionOptions: { value: MotionPreference; label: string }[] = [
+    { value: "standard", label: "Standard" },
+    { value: "reduced", label: "Reduced" },
+    { value: "off", label: "Off" },
+  ];
 
   const closeWithAnimation = () => {
     const panel = panelRef.current;
@@ -43,8 +57,6 @@ export function FullscreenMenu({
   useEffect(() => {
     if (!open) return;
 
-    previousOverflow.current = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
     closeRef.current?.focus();
 
     const panel = panelRef.current;
@@ -82,9 +94,16 @@ export function FullscreenMenu({
       if (event.key !== "Tab" || !panel) return;
       const focusable = Array.from(
         panel.querySelectorAll<HTMLElement>(
-          'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])',
+          'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])',
         ),
-      );
+      ).filter((element) => {
+        if (!(element instanceof HTMLInputElement) || element.type !== "radio")
+          return true;
+        const selected = panel.querySelector<HTMLInputElement>(
+          `input[type="radio"][name="${CSS.escape(element.name)}"]:checked`,
+        );
+        return !selected || selected === element;
+      });
       if (!focusable.length) return;
 
       const first = focusable[0];
@@ -101,7 +120,6 @@ export function FullscreenMenu({
     document.addEventListener("keydown", handleKeyDown);
     return () => {
       document.removeEventListener("keydown", handleKeyDown);
-      document.body.style.overflow = previousOverflow.current;
       gsap.killTweensOf(panel);
       if (panel) gsap.killTweensOf(panel.querySelectorAll("[data-menu-link]"));
     };
@@ -180,6 +198,44 @@ export function FullscreenMenu({
                 ))}
             </div>
           </div>
+          <fieldset className="mt-8 border-t border-border-subtle pt-6">
+            <legend className="eyebrow mb-3 px-0">Motion preference</legend>
+            <p
+              id="motion-preference-help"
+              className="mb-4 max-w-prose text-sm text-secondary"
+            >
+              Choose how much decorative motion to use. Your system&apos;s
+              reduced-motion setting always takes priority.
+            </p>
+            <div className="flex flex-wrap gap-2">
+              {motionOptions.map(({ value, label }) => (
+                <label
+                  key={value}
+                  className={`inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-sm border px-3 py-2 text-sm transition-colors ${
+                    motionPreference === value
+                      ? "border-border-accent text-accent-light"
+                      : "border-border-subtle text-secondary"
+                  }`}
+                >
+                  <input
+                    type="radio"
+                    name="motion-preference"
+                    value={value}
+                    checked={motionPreference === value}
+                    aria-describedby="motion-preference-help"
+                    className="accent-accent"
+                    onChange={() => setMotionPreference(value)}
+                  />
+                  {label}
+                </label>
+              ))}
+            </div>
+            {systemReducedMotion && (
+              <p className="mt-3 text-xs text-secondary">
+                Reduced motion is active because of your system setting.
+              </p>
+            )}
+          </fieldset>
         </nav>
       </div>
     </div>

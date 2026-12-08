@@ -29,7 +29,7 @@ const manrope = Manrope({
 const seo = getSeoConfig();
 
 export const metadata: Metadata = {
-  ...(seo.origin ? { metadataBase: new URL(seo.origin) } : {}),
+  metadataBase: new URL(seo.origin ?? "http://localhost:3000"),
   title: seo.defaultTitle,
   description: seo.defaultDescription,
   openGraph: {

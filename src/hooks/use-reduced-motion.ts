@@ -1,18 +1,10 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useMotionPreference } from "@/hooks/use-motion-preference";
+import { useSystemReducedMotion } from "@/hooks/use-system-reduced-motion";
 
 export function useReducedMotion() {
-  const [reducedMotion, setReducedMotion] = useState(false);
-
-  useEffect(() => {
-    const mediaQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const updatePreference = () => setReducedMotion(mediaQuery.matches);
-
-    updatePreference();
-    mediaQuery.addEventListener("change", updatePreference);
-    return () => mediaQuery.removeEventListener("change", updatePreference);
-  }, []);
-
-  return reducedMotion;
+  const preference = useMotionPreference();
+  const systemReducedMotion = useSystemReducedMotion();
+  return systemReducedMotion || preference !== "standard";
 }

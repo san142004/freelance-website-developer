@@ -163,7 +163,7 @@ The form shows unavailable when configuration is missing. A limiting service err
 
 ## Phase 9 Motion Lab
 
-Open `/dev/motion-lab` in development to preview the route curtain, simulated delay and cancellation, typography masks, static scene fallback, and the sample horizontal project track. The controls never send inquiries. The diagnostics show an approximate GSAP ticker sample, not GPU frame-rate instrumentation. The preview is blocked in production. The portfolio follows the system reduced-motion preference and uses native controls on small screens.
+Open `/dev/motion-lab` in development to preview the route curtain, simulated delay and cancellation, typography masks, static scene fallback, reusable scroll reveals, staggered reveals, and a scrub sample. Its diagnostics show the active motion preference, GSAP version and trigger count, approximate ticker rate, scroll progress/velocity/direction, Lenis/native engine, lock count, and page visibility; FPS is not GPU instrumentation. The preview is blocked in production. Use **Motion preference** in the fullscreen navigation menu to choose Standard, Reduced, or Off. The operating-system reduced-motion preference always takes priority.
 
 ## Phase 10 SEO, security, and verification reports
 
@@ -178,4 +178,4 @@ Run `npm run dev` and open http://localhost:3000 to view the full-width liquid g
 
 The local production build generated 32 pages, and all nine published page routes returned HTTP 200. The production smoke test opened Contact from the hero and recorded no browser console errors. Lint, type checking, formatting, and all 58 unit tests passed. All 47 Playwright tests passed on the serial run. The viewport sweep covered all nine public pages at 11 widths from 320px to 1920px. Visual review screenshots are in the local temporary directory under `portfolio-refinement`.
 
-The previous React Three Fiber scene emitted a deprecated `THREE.Clock` warning. The current hero renderer advances shader time directly from animation frame timestamps. The local build warns about its fallback metadata origin when `NEXT_PUBLIC_SITE_URL` is unset. Email delivery depends on local configuration. Browser verification used Chromium and exercised contact preview and mocked responses without sending email.
+The previous React Three Fiber scene emitted a deprecated `THREE.Clock` warning. The current hero renderer advances shader time directly from animation frame timestamps. When `NEXT_PUBLIC_SITE_URL` is unset, metadata uses an explicit localhost base to avoid a Next.js fallback warning; production still requires the approved HTTPS origin. Email delivery depends on local configuration. Browser verification used Chromium and exercised contact preview and mocked responses without sending email.

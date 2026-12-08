@@ -1,21 +1,26 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { useAnimationVisibility } from "@/hooks/use-animation-visibility";
+import { useReducedMotion } from "@/hooks/use-reduced-motion";
 
 export function FlowingLines() {
   const ref = useRef<SVGSVGElement>(null);
+  const visible = useAnimationVisibility(ref, "80px");
+  const reducedMotion = useReducedMotion();
 
   useEffect(() => {
     const element = ref.current;
-    if (!element || !("IntersectionObserver" in window)) return;
-    const observer = new IntersectionObserver(
-      ([entry]) => element.classList.toggle("is-visible", entry.isIntersecting),
-      { rootMargin: "80px" },
-    );
-    observer.observe(element);
+    if (!element) return;
+    element.classList.toggle("is-visible", visible && !reducedMotion);
+  }, [visible, reducedMotion]);
+
+  useEffect(() => {
+    const element = ref.current;
+    if (!element) return;
     let frame = 0;
     const replay = () => {
-      if (!element.classList.contains("is-visible")) return;
+      if (!visible || reducedMotion) return;
       element.classList.remove("is-visible");
       cancelAnimationFrame(frame);
       frame = requestAnimationFrame(() => element.classList.add("is-visible"));
@@ -23,10 +28,9 @@ export function FlowingLines() {
     document.addEventListener("replay-service-motion", replay);
     return () => {
       document.removeEventListener("replay-service-motion", replay);
-      observer.disconnect();
       cancelAnimationFrame(frame);
     };
-  }, []);
+  }, [visible, reducedMotion]);
 
   return (
     <svg

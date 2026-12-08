@@ -3,6 +3,7 @@ import { useEffect, useRef, type ReactNode, type PointerEvent } from "react";
 import { gsap } from "@/lib/animations/gsap";
 import { motionTokens } from "@/lib/animations/motion-tokens";
 import { useMotionQuality } from "@/hooks/use-motion-quality";
+import { motionConfig } from "@/lib/animations/motion-config";
 
 export function MagneticButton({
   children,
@@ -20,7 +21,8 @@ export function MagneticButton({
     x: (value: number) => void;
     y: (value: number) => void;
   } | null>(null);
-  const enabled = useMotionQuality() === "full";
+  const quality = useMotionQuality();
+  const enabled = motionConfig[quality].pointerEffects;
   useEffect(() => {
     const layer = surface.current;
     if (!layer || !enabled) return;

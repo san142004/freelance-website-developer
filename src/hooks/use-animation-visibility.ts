@@ -5,27 +5,25 @@ export function useAnimationVisibility(
   target: RefObject<Element | null>,
   margin = "0px",
 ) {
-  const [visible, setVisible] = useState(true);
+  const [visible, setVisible] = useState(false);
   useEffect(() => {
     const element = target.current;
     if (!element) return;
-    let intersecting = true;
+    if (typeof IntersectionObserver === "undefined") return;
+    let intersecting = false;
     const update = () => setVisible(intersecting && !document.hidden);
-    const observer =
-      typeof IntersectionObserver === "undefined"
-        ? null
-        : new IntersectionObserver(
-            ([entry]) => {
-              intersecting = entry.isIntersecting;
-              update();
-            },
-            { rootMargin: margin },
-          );
-    observer?.observe(element);
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        intersecting = entry?.isIntersecting ?? false;
+        update();
+      },
+      { rootMargin: margin },
+    );
+    observer.observe(element);
     document.addEventListener("visibilitychange", update);
     update();
     return () => {
-      observer?.disconnect();
+      observer.disconnect();
       document.removeEventListener("visibilitychange", update);
     };
   }, [target, margin]);

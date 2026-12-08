@@ -3,6 +3,7 @@ import { expect, test } from "@playwright/test";
 test("desktop routes reveal through a curtain, focus the new main and preserve history", async ({
   page,
 }) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.setViewportSize({ width: 1440, height: 1000 });
   await page.goto("/");
   await expect(page.locator("[data-preloader]")).toBeHidden();

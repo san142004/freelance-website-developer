@@ -159,6 +159,8 @@ Initialize Lenis once at the application animation boundary. Integrate it with G
 - Restore normal behavior after navigation.
 - Prevent Lenis lockout during open dialogs or menus.
 
+The application owns one Lenis instance and one GSAP ticker callback. Lenis scroll events update ScrollTrigger and the shared scroll coordinator; native tiers publish the same normalized sample from a passive scroll listener. Layout refreshes are coalesced after route changes, viewport resizes, image loads, font loads, and observed content-size changes. Anchor and back-to-top actions use the active scroll engine and respect the fixed header.
+
 ## 10. Three.js scene architecture
 
 - Lazy-load the hero scene.
@@ -325,3 +327,27 @@ The liquid field uses a single Three.js orthographic quad. The shader combines d
 Cards share a CSS metallic edge that sweeps on hover or keyboard focus. On fine pointers, GSAP interpolates the skills spotlight with custom properties and tilts the Frontend Engineering and 3D and Motion cards. Pointer effects clear when reduced motion is enabled. Projects reuse ScrollTrigger for a short entrance. SplitText line reveals leave glyph overhang visible and retain responsive resplitting.
 
 The hero defers WebGL initialization until the preloader releases the page. Its static field covers that interval so the shader and intro animation avoid competing for startup time.
+
+## Advanced animation research — Phase A0 (proposed, not implemented)
+
+The A0 research and architecture audit are documented in `docs/animation-research/`. The roadmap proposes refinements to the existing system; it does not authorize or describe implemented changes.
+
+- Keep the single GSAP registration point, component-owned GSAP/ScrollTrigger lifecycles, the Lenis/GSAP ticker integration, and the dynamic, visibility-gated hero renderer.
+- Preserve the current Royal Black + Champagne Gold palette, card designs/hover behavior, automatic marquees, cinematic intro, ScrollTrigger, Lenis, and background effects.
+- Any required continuous-motion control should be one discreet global motion preference in the existing fullscreen navigation menu. Do not add standalone Pause/Play controls to public sections.
+- Treat system `prefers-reduced-motion` as the highest-priority constraint; global Reduced/Off modes are proposals only.
+- The A0 reference study records Awwwards directory facts separately from live-site observations. Most linked live sites could not be opened in the browser; no behavior claims are inferred from their metadata.
+- The current registered plugins remain ScrollTrigger and SplitText (plus `useGSAP`). Other files present in `gsap/dist` are not currently registered or adopted by this application.
+- **Architecture correction:** the current hero renderer is a raw Three.js `WebGLRenderer` in `src/components/three/hero-canvas.tsx`, not a React Three Fiber scene. Earlier historical inventory text describing the current hero as a React Three Fiber renderer is superseded by the implementation.
+
+See `docs/animation-research/10-phase-a0-research-summary.md` for evidence limits and the A1–A11 handoff. A0 made no production code, CSS, dependency, or deployment changes.
+
+## Phase A1 motion preference and primitives
+
+- The fullscreen navigation menu contains a compact `Standard`, `Reduced`, and `Off` preference group. `Standard` follows responsive quality tiers; `Reduced` limits movement; `Off` disables decorative CSS and GSAP motion. The operating-system reduced-motion setting always remains authoritative.
+- The selection is persisted under `royal-portfolio-motion-preference`. If storage is unavailable, the in-memory selection applies for the current page and a development warning is emitted.
+- CSS loops pause when the document is hidden. Visibility-gated renderers and marquees start only after intersection; unsupported IntersectionObserver environments keep decorative loops static.
+- Preloader and menu scroll locks use ownership tokens, so closing either owner cannot unlock the page while another owner remains active.
+- `ScrollReveal` and `StaggerReveal` are opt-in, scoped ScrollTrigger primitives with configurable direction, distance, duration, trigger position, delay, once/reverse behavior, and explicit disabled support. Reduced and minimal tiers leave their content static.
+- The development-only Motion Lab demonstrates single, staggered, and scrubbed effects and exposes the scroll sample, quality, preference, visibility, trigger count, engine fallback, and lock count.
+- Phase A1 does not redesign the cinematic opening or add Phase A2 scroll storytelling.

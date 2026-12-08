@@ -87,14 +87,20 @@ test("fullscreen menu opens, closes, and restores focus", async ({ page }) => {
   await page.waitForTimeout(1500);
   const trigger = page.getByRole("button", { name: "Open menu" });
   await trigger.click();
-  await expect(page.getByRole("dialog", { name: "Site menu" })).toBeVisible();
+  const dialog = page.getByRole("dialog", { name: "Site menu" });
+  await expect(dialog).toBeVisible();
+  await dialog.getByRole("link").first().focus();
+  await page.keyboard.press("Shift+Tab");
+  await expect(dialog.getByRole("radio", { name: "Standard" })).toBeFocused();
+  await page.keyboard.press("Tab");
+  await expect(dialog.getByRole("link").first()).toBeFocused();
   await expect(
-    page
-      .getByRole("dialog", { name: "Site menu" })
-      .getByRole("button", { name: "Close menu" }),
+    dialog.getByRole("button", { name: "Close menu" }),
   ).toBeVisible();
+  await expect(page.locator("body")).toHaveCSS("overflow", "hidden");
   await page.keyboard.press("Escape");
   await expect(page.getByRole("dialog", { name: "Site menu" })).toBeHidden();
+  await expect(page.locator("body")).not.toHaveCSS("overflow", "hidden");
   await expect(
     page.getByRole("banner").getByRole("button", { name: "Open menu" }),
   ).toBeFocused();
@@ -108,6 +114,30 @@ test("animation preview is available in development", async ({ page }) => {
   await expect(
     page.getByRole("button", { name: "Replay preloader" }),
   ).toBeVisible();
+});
+
+test("motion lab exposes live diagnostics and reduced-motion fallbacks", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/dev/motion-lab");
+  await expect(
+    page.getByRole("heading", { name: "Scroll-triggered primitives" }),
+  ).toBeVisible();
+  await expect(page.locator("[data-scroll-reveal]")).toContainText(
+    "Content stays readable without motion.",
+  );
+  await expect(page.locator("[data-stagger-reveal] li")).toHaveCount(3);
+  await expect(page.locator("[data-scroll-scrub-bar]")).toHaveAttribute(
+    "data-static",
+    "true",
+  );
+  await expect(page.locator("[data-motion-diagnostics]")).toContainText(
+    "native scroll",
+  );
+  await expect(page.locator("[data-motion-diagnostics]")).toContainText(
+    "system reduced",
+  );
 });
 
 test("mobile navigation remains within the viewport", async ({ page }) => {
@@ -133,6 +163,41 @@ test("reduced motion removes smooth scrolling effects", async ({ page }) => {
     }),
   ).toBeVisible();
   await expect(page.locator("[data-preloader]")).toHaveCount(0);
+});
+
+test("global motion preference persists and system reduced motion takes priority", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.goto("/");
+  await page.getByRole("button", { name: "Open menu" }).click();
+  const dialog = page.getByRole("dialog", { name: "Site menu" });
+  await dialog.getByRole("radio", { name: "Off" }).check();
+  await expect(page.locator("html")).toHaveAttribute(
+    "data-motion-preference",
+    "off",
+  );
+  await expect(page.locator("html")).toHaveAttribute(
+    "data-motion-quality",
+    "reduced",
+  );
+  await expect(page.locator(".intro-marquee-track")).toHaveClass(/is-paused/);
+
+  await page.reload();
+  await page.getByRole("button", { name: "Open menu" }).click();
+  const reopened = page.getByRole("dialog", { name: "Site menu" });
+  await expect(reopened.getByRole("radio", { name: "Off" })).toBeChecked();
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await reopened.getByRole("radio", { name: "Standard" }).check();
+  await expect(page.locator("html")).toHaveAttribute(
+    "data-motion-preference",
+    "standard",
+  );
+  await expect(page.locator("html")).toHaveAttribute(
+    "data-motion-quality",
+    "reduced",
+  );
 });
 
 test("Phase 3 homepage hero and marquee are visible", async ({ page }) => {

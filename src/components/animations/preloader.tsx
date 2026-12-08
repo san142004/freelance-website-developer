@@ -5,6 +5,7 @@ import { gsap, useGSAP } from "@/lib/animations/gsap";
 import { motionTokens } from "@/lib/animations/motion-tokens";
 import { portfolioData } from "@/data/portfolio";
 import { useReducedMotion } from "@/hooks/use-reduced-motion";
+import { acquireScrollLock } from "@/lib/animations/scroll-lock";
 
 export function Preloader({ onComplete }: { onComplete?: () => void }) {
   const ref = useRef<HTMLDivElement>(null);
@@ -16,13 +17,19 @@ export function Preloader({ onComplete }: { onComplete?: () => void }) {
     () => {
       const root = ref.current;
       if (!root || finished.current) return;
+      let releaseScrollLock: (() => void) | undefined;
       const finish = () => {
         if (finished.current) return;
         finished.current = true;
         root.dataset.introComplete = "true";
         try {
           sessionStorage.setItem("royal-preloader-seen", "true");
-        } catch {}
+        } catch (error) {
+          if (process.env.NODE_ENV !== "production")
+            console.warn("Preloader session state could not be saved.", error);
+        }
+        releaseScrollLock?.();
+        releaseScrollLock = undefined;
         setVisible(false);
         document.dispatchEvent(new Event("portfolio-intro-ready"));
         onComplete?.();
@@ -32,11 +39,13 @@ export function Preloader({ onComplete }: { onComplete?: () => void }) {
         skip =
           !!onComplete &&
           sessionStorage.getItem("royal-preloader-seen") === "true";
-      } catch {}
+      } catch (error) {
+        if (process.env.NODE_ENV !== "production")
+          console.warn("Preloader session state could not be read.", error);
+      }
       if (
         skip ||
         reducedMotion ||
-        window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
         getComputedStyle(root).visibility === "hidden"
       ) {
         finish();
@@ -45,11 +54,11 @@ export function Preloader({ onComplete }: { onComplete?: () => void }) {
 
       const compact = window.matchMedia("(max-width: 767px)").matches;
       const timing = compact ? 0.53 : 1;
-      const overflow = document.body.style.overflow;
-      document.body.style.overflow = "hidden";
+      releaseScrollLock = acquireScrollLock();
       let timeline: gsap.core.Timeline | undefined;
       function release() {
-        document.body.style.overflow = overflow;
+        releaseScrollLock?.();
+        releaseScrollLock = undefined;
         finish();
       }
       const deadline = window.setTimeout(() => {
@@ -98,15 +107,21 @@ export function Preloader({ onComplete }: { onComplete?: () => void }) {
             { yPercent: -100, duration: 0.62 * timing, ease: "power3.inOut" },
             1.29 * timing,
           );
-      } catch {
+      } catch (error) {
         timeline?.kill();
+        if (process.env.NODE_ENV !== "production")
+          console.error(
+            "Preloader animation failed; continuing without it.",
+            error,
+          );
         release();
       }
       return () => {
         window.clearTimeout(deadline);
         window.removeEventListener("pagehide", release);
         timeline?.kill();
-        if (!finished.current) document.body.style.overflow = overflow;
+        releaseScrollLock?.();
+        releaseScrollLock = undefined;
       };
     },
     {

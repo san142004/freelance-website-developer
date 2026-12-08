@@ -1,6 +1,7 @@
 "use client";
 
 import { useReducedMotion } from "@/hooks/use-reduced-motion";
+import { scrollToElement } from "@/lib/animations/scroll-coordinator";
 
 export function ScrollIndicator() {
   const reducedMotion = useReducedMotion();
@@ -10,13 +11,13 @@ export function ScrollIndicator() {
       document.getElementById("intro-marquee") ??
       document.getElementById("about");
     if (!target) return;
-    target.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth" });
-    const top =
-      target.getBoundingClientRect().top +
-      window.scrollY -
-      (reducedMotion ? 0 : 8);
-    document.documentElement.scrollTop = top;
-    document.body.scrollTop = top;
+    const headerOffset =
+      document.querySelector(".site-header")?.getBoundingClientRect().height ??
+      0;
+    scrollToElement(target, {
+      offset: -headerOffset + 8,
+      immediate: reducedMotion,
+    });
   };
 
   return (
