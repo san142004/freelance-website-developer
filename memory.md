@@ -37,7 +37,7 @@ These proposals require implementation-phase validation and are not deployment c
 
 ## 4. Current phase
 
-**Phase A1 — Motion Foundation (implementation complete; final verification in progress)**
+**Phase A1 & Phase A2 — Motion Foundation and Cinematic Opening (Complete and verified locally; stop before Phase A3)**
 
 ## 5. Completed work
 
@@ -144,7 +144,7 @@ These proposals require implementation-phase validation and are not deployment c
 
 ## 11. Next recommended action
 
-Complete Phase A1 verification and record its results. Do not start Phase A2 or deploy without explicit authorization.
+Complete Phase A2 verification was completed locally (77 unit tests, 56 Chrome E2E tests, lint, typecheck, format:check, production build). Next authorized step: Phase A3 (Editorial Typography & Hero Copy Upgrade). Do not deploy without explicit authorization.
 
 ## Phase 6 project catalog
 
@@ -192,12 +192,8 @@ The standalone gold sculpture and its scene resources were removed. Current moti
 - Existing modified screenshots, `debug.log`, and `test-results/` were left untouched.
 - No application code, CSS, dependencies, architecture, or deployment changes were made during A0.
 
-## Phase A1 implementation
+## Phase A1 & Phase A2 implementation
 
-- Added the shared `MotionProvider`, persistent Standard/Reduced/Off preference, OS reduced-motion precedence, and discreet controls in the existing fullscreen menu.
-- Kept a single Lenis instance and GSAP ticker, added native scrolling fallback, scroll measurement/velocity/direction/progress coordination, coalesced layout refreshes, and active-engine diagnostics.
-- Added ownership-based scroll locks for the menu and cinematic preloader; visibility-gated CSS/renderer behavior now responds to viewport and page visibility.
-- Added scoped `ScrollReveal`/`StaggerReveal` primitives and Motion Lab examples/diagnostics.
-- The missing `metadataBase` warning was traced to an unset local `NEXT_PUBLIC_SITE_URL`; root metadata now declares Next.js's localhost fallback explicitly. Production still requires the approved HTTPS URL.
-- No dependencies were changed, and A2 opening redesign or deployment is outside this phase.
-- Final browser/build verification and the A1 report are pending.
+- **Phase A1 finalized (`reports/animation-research/11-animation-foundation.md`):** SSR-safe `src/lib/animations/gsap.ts` with `ignoreMobileResize: true`; `MotionProvider` unified context; Lenis + `gsap.ticker.lagSmoothing(0)` sync + `stopInertiaOnNavigate` + same-page anchor focus; removed double header offsets (`scroll-margin-top` vs `scroll-padding-top`); separated `src/components/animations/stagger-reveal.tsx`; cached pointer bounds in `HeroCanvas`/`SectionBackground`; eliminated per-frame `MotionLab` diagnostic re-renders; fixed `SplitText` `tag: "span"` HTML nesting; `useRenderQuality` converted to `useSyncExternalStore`.
+- **Phase A2 completed (`reports/animation-research/12-cinematic-opening.md`):** Original vector `SP` monogram (`sp-monogram.tsx`, `public/branding/sp-monogram.svg`), modular `intro/` system (`cinematic-intro.tsx`, `intro-curtain.tsx`, `intro-monogram.tsx`, `metallic-sweep.tsx`, `intro-name.tsx`, `intro-gold-line.tsx`, `intro-timeline.ts`), `intro-controller.ts` state machine & reload/bfcache policy, coordinated `.site-header` + `HeroAnimation` entrance, Motion Lab Phase A2 previews & diagnostics, and visual verification (`artifacts/phase-a1-a2/`).
+- **Verified checks:** `npm run lint`, `npm run typecheck`, `npm run format:check`, `npm run test` (7 files, 77 tests), `npm run build` (32/32 routes), `PLAYWRIGHT_BROWSER_CHANNEL='chrome' npm.cmd run test:e2e -- --workers=1` (56/56 tests), and production `next start` checks (`200` public, `404` `/dev/*` & unknown slugs, `0` console/page errors).

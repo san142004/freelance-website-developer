@@ -8,12 +8,18 @@ import {
   clampScrollVelocity,
   connectScrollSurface,
   getScrollSample,
+  getSectionScrollProgress,
   normalizeScrollProgress,
   publishScroll,
   resetScrollSample,
   subscribeToScroll,
 } from "@/lib/animations/scroll-coordinator";
-import { motionConfig } from "@/lib/animations/motion-config";
+import { getMotionConfig, motionConfig } from "@/lib/animations/motion-config";
+import { motionTokens } from "@/lib/animations/motion-tokens";
+import {
+  getRegisteredGsapPlugins,
+  isGsapRegistered,
+} from "@/lib/animations/gsap";
 import {
   getMotionPreferenceSnapshot,
   MOTION_PREFERENCE_STORAGE_KEY,
@@ -24,6 +30,32 @@ import {
   acquireScrollLock,
   getScrollLockCount,
 } from "@/lib/animations/scroll-lock";
+import {
+  getIntroDiagnostics,
+  isIntroEligible,
+  resetIntroDiagnostics,
+  subscribeToIntroDiagnostics,
+  transitionIntroState,
+  updateIntroDiagnostics,
+} from "@/lib/animations/intro-controller";
+import { normalizePointerCoordinates } from "@/hooks/use-smoothed-pointer";
+import {
+  getLiquidGoldConfig,
+  liquidGoldDefaults,
+  normalizeVelocityForShader,
+} from "@/shaders/liquid-gold/shader-config";
+import { createLiquidGoldUniforms } from "@/shaders/liquid-gold/uniforms";
+import {
+  getCardPresetConfig,
+  getRevealPresetVars,
+} from "@/lib/animations/reveal-presets";
+import {
+  clampVelocityOffset,
+  clampVelocitySkew,
+  getScrubSmoothing,
+  normalizeScrollVelocity,
+} from "@/lib/animations/scroll-config";
+import { getTypographyTiming } from "@/lib/animations/typography-motion";
 
 describe("route motion rules", () => {
   const here = new URL("https://portfolio.example.test/projects?category=all");
@@ -149,5 +181,243 @@ describe("route motion rules", () => {
     expect(document.body.style.overflow).toBe("clip");
     expect(getScrollLockCount()).toBe(0);
     document.body.style.overflow = "";
+  });
+
+  it("exposes centralized GSAP registration, motion tokens, and tier defaults", () => {
+    expect(isGsapRegistered()).toBe(true);
+    expect(getRegisteredGsapPlugins()).toEqual([
+      "ScrollTrigger",
+      "SplitText",
+      "useGSAP",
+    ]);
+    expect(motionTokens.distance.standard).toBe(24);
+    expect(motionTokens.tilt.maxDegrees).toBeLessThanOrEqual(5);
+    expect(getMotionConfig("full")).toMatchObject({
+      smoothScroll: true,
+      parallax: true,
+      magnetic: true,
+      webglQuality: "high",
+      continuousEffects: true,
+      scrubIntensity: 1,
+    });
+    expect(getMotionConfig("reduced")).toMatchObject({
+      smoothScroll: false,
+      parallax: false,
+      magnetic: false,
+      webglQuality: "static",
+      continuousEffects: false,
+      scrubIntensity: 0,
+    });
+  });
+
+  it("computes bounded section scroll progress safely", () => {
+    const section = document.createElement("section");
+    vi.spyOn(section, "getBoundingClientRect").mockReturnValue({
+      top: 400,
+      height: 400,
+      bottom: 800,
+      left: 0,
+      right: 1000,
+      width: 1000,
+      x: 0,
+      y: 400,
+      toJSON: () => ({}),
+    });
+    expect(getSectionScrollProgress(section, 800)).toBeCloseTo(400 / 1200);
+    expect(getSectionScrollProgress(section, 0)).toBe(0);
+    expect(getSectionScrollProgress(section, Number.NaN)).toBe(0);
+  });
+
+  it("keeps in-memory motion preference working when localStorage throws", () => {
+    const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
+    const setItem = vi
+      .spyOn(window.localStorage, "setItem")
+      .mockImplementation(() => {
+        throw new Error("QuotaExceededError");
+      });
+    setMotionPreference("reduced");
+    expect(getMotionPreferenceSnapshot()).toBe("reduced");
+    setMotionPreference("standard");
+    setItem.mockRestore();
+    warn.mockRestore();
+  });
+
+  it("evaluates cinematic intro eligibility across load, reload, back-forward, and reduced motion", () => {
+    expect(
+      isIntroEligible({
+        reducedMotion: false,
+        motionPreference: "standard",
+        navigationType: "navigate",
+        seenInSession: false,
+      }),
+    ).toBe(true);
+    expect(
+      isIntroEligible({
+        reducedMotion: false,
+        motionPreference: "standard",
+        navigationType: "reload",
+        seenInSession: true,
+      }),
+    ).toBe(true);
+    expect(
+      isIntroEligible({
+        reducedMotion: false,
+        motionPreference: "standard",
+        navigationType: "back_forward",
+        seenInSession: true,
+      }),
+    ).toBe(false);
+    expect(
+      isIntroEligible({
+        reducedMotion: true,
+        motionPreference: "standard",
+        navigationType: "reload",
+        seenInSession: false,
+      }),
+    ).toBe(false);
+    expect(
+      isIntroEligible({
+        reducedMotion: false,
+        motionPreference: "reduced",
+        navigationType: "navigate",
+        seenInSession: false,
+      }),
+    ).toBe(false);
+    expect(
+      isIntroEligible({
+        reducedMotion: false,
+        motionPreference: "standard",
+        navigationType: "navigate",
+        seenInSession: true,
+        replay: true,
+      }),
+    ).toBe(true);
+  });
+
+  it("enforces idempotent intro lifecycle transitions and bounded diagnostics", () => {
+    resetIntroDiagnostics();
+    const listener = vi.fn();
+    const unsubscribe = subscribeToIntroDiagnostics(listener);
+
+    expect(transitionIntroState("idle", "playing")).toBe("playing");
+    expect(transitionIntroState("completed", "interrupted")).toBe("completed");
+
+    updateIntroDiagnostics({
+      state: "playing",
+      progress: 1.5,
+      durationMs: 420.4,
+      overlayActive: true,
+      scrollLockOwned: true,
+    });
+    expect(getIntroDiagnostics()).toEqual({
+      state: "playing",
+      progress: 1,
+      durationMs: 420,
+      overlayActive: true,
+      scrollLockOwned: true,
+    });
+
+    updateIntroDiagnostics({ state: "completed", overlayActive: false });
+    updateIntroDiagnostics({ state: "failed" });
+    expect(getIntroDiagnostics().state).toBe("completed");
+    expect(listener).toHaveBeenCalledTimes(3);
+
+    unsubscribe();
+    resetIntroDiagnostics();
+  });
+
+  it("normalizes pointer coordinates and clamps velocity for the liquid gold shader", () => {
+    const bounds = { left: 100, top: 50, width: 800, height: 400 };
+    expect(normalizePointerCoordinates(500, 250, bounds)).toEqual({
+      x: 0.5,
+      y: 0.5,
+    });
+    expect(normalizePointerCoordinates(100, 50, bounds)).toEqual({
+      x: 0,
+      y: 1,
+    });
+    expect(normalizePointerCoordinates(1200, 600, bounds)).toEqual({
+      x: 1,
+      y: 0,
+    });
+    expect(
+      normalizePointerCoordinates(Number.NaN, 100, {
+        left: 0,
+        top: 0,
+        width: 0,
+        height: 0,
+      }),
+    ).toEqual({
+      x: liquidGoldDefaults.restingPointer[0],
+      y: liquidGoldDefaults.restingPointer[1],
+    });
+
+    expect(normalizeVelocityForShader(0)).toBe(0);
+    expect(normalizeVelocityForShader(1800)).toBe(1);
+    expect(normalizeVelocityForShader(-5000)).toBe(-1);
+    expect(normalizeVelocityForShader(Number.POSITIVE_INFINITY)).toBe(0);
+  });
+
+  it("configures liquid gold shader tiers and uniforms consistently", () => {
+    expect(getLiquidGoldConfig("high")).toMatchObject({
+      waveLayers: 3,
+      dprCap: 1.5,
+      particleDensity: 1,
+    });
+    expect(getLiquidGoldConfig("low")).toMatchObject({
+      waveLayers: 1,
+      dprCap: 1,
+    });
+    expect(getLiquidGoldConfig("static")).toMatchObject({
+      waveAmplitude: 0,
+      speed: 0,
+      particleDensity: 0,
+    });
+
+    const highUniforms = createLiquidGoldUniforms({ quality: "high" });
+    expect(highUniforms.uQuality.value).toBe(3);
+    expect(highUniforms.uMotionEnabled.value).toBe(1);
+    expect(highUniforms.uColorGold.value.x).toBeCloseTo(0.788, 3);
+
+    const suppressedUniforms = createLiquidGoldUniforms({
+      quality: "static",
+      liquidEnabled: false,
+      particlesEnabled: false,
+      spotlightEnabled: false,
+    });
+    expect(suppressedUniforms.uMotionEnabled.value).toBe(0);
+    expect(suppressedUniforms.uWaveAmplitude.value).toBe(0);
+    expect(suppressedUniforms.uIntensity.value).toBe(0);
+    expect(suppressedUniforms.uParticleDensity.value).toBe(0);
+    expect(suppressedUniforms.uSpotlight.value).toBe(0);
+  });
+
+  it("computes Phase A4 reveal presets, velocity bounds, scrub smoothing, and typography timings", () => {
+    expect(getRevealPresetVars("horizontal-left", "full", 24)).toMatchObject({
+      x: 26,
+      opacity: 0,
+    });
+    expect(getRevealPresetVars("mask", "balanced")).toMatchObject({
+      clipPath: "inset(0 0 100% 0)",
+    });
+    expect(getCardPresetConfig("tech", "full").stagger).toBe(0.04);
+    expect(getCardPresetConfig("project", "full").y).toBe(28);
+
+    expect(normalizeScrollVelocity(4000)).toBe(1);
+    expect(normalizeScrollVelocity(Number.NaN)).toBe(0);
+    expect(clampVelocitySkew(2000)).toBeCloseTo(1.8, 3);
+    expect(clampVelocityOffset(-2000)).toBeCloseTo(-26, 3);
+
+    expect(getScrubSmoothing("full")).toBe(0.65);
+    expect(getScrubSmoothing("minimal")).toBe(false);
+    expect(getScrubSmoothing("reduced")).toBe(false);
+
+    expect(getTypographyTiming("lines", "full")).toMatchObject({
+      duration: 0.82,
+      stagger: 0.09,
+    });
+    expect(getTypographyTiming("chars", "balanced").duration).toBeLessThan(
+      0.48,
+    );
   });
 });

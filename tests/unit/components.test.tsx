@@ -22,16 +22,42 @@ import { FullscreenMenu } from "@/components/layout/fullscreen-menu";
 import { MagneticButton } from "@/components/animations/magnetic-button";
 import { HeroSection } from "@/components/sections/hero-section";
 import { SceneFallback } from "@/components/three/scene-fallback";
+import { HeroBackgroundFallback } from "@/components/animations/hero/hero-background-fallback";
+import {
+  LiquidGoldScene,
+  type HeroDiagnosticsSnapshot,
+} from "@/components/animations/hero/liquid-gold-scene";
+import { HeroAnimation } from "@/components/animations/hero-animation";
+import { ScrollScrub } from "@/components/animations/scroll/scroll-scrub";
+import { StickyStorytelling } from "@/components/animations/scroll/sticky-storytelling";
+import { AnimatedPath } from "@/components/animations/svg/animated-path";
+import { ImageMaskReveal } from "@/components/animations/media/image-mask-reveal";
+import { KineticHeading } from "@/components/animations/typography/kinetic-heading";
+import { ScrollTextHighlight } from "@/components/animations/typography/scroll-text-highlight";
+import { VelocityMarquee } from "@/components/animations/typography/velocity-marquee";
+import { MotionPreview } from "@/components/animations/adaptive-motion";
+import { ScrollTrigger } from "@/lib/animations/gsap";
 import { profile } from "@/data/profile";
 import { skillCategories } from "@/data/skills";
 import { AboutSection } from "@/components/sections/about-section";
 import { SkillsSection } from "@/components/sections/skills-section";
 import { ScrollIndicator } from "@/components/animations/scroll-indicator";
 import { Preloader } from "@/components/animations/preloader";
+import { CinematicIntro } from "@/components/animations/intro/cinematic-intro";
+import { createIntroTimeline } from "@/components/animations/intro/intro-timeline";
+import { SpMonogram } from "@/components/branding/sp-monogram";
 import {
-  ScrollReveal,
-  StaggerReveal,
-} from "@/components/animations/scroll-reveal";
+  getIntroDiagnostics,
+  resetIntroDiagnostics,
+} from "@/lib/animations/intro-controller";
+import { getScrollLockCount } from "@/lib/animations/scroll-lock";
+import { ScrollReveal } from "@/components/animations/scroll-reveal";
+import { StaggerReveal } from "@/components/animations/stagger-reveal";
+import {
+  MotionProvider,
+  useMotionSettings,
+} from "@/components/providers/motion-provider";
+import { useReducedMotion } from "@/hooks/use-reduced-motion";
 import { useAnimationVisibility } from "@/hooks/use-animation-visibility";
 import { useScrollProgress } from "@/hooks/use-scroll-progress";
 import { MotionQualityContext } from "@/hooks/use-motion-quality";
@@ -223,13 +249,83 @@ describe("Phase 1 UI primitives", () => {
     scrollTo.mockRestore();
   });
 
-  it("skips preloader replay when already seen in session", () => {
+  it("skips preloader replay when already seen in session and replays when forced", () => {
     sessionStorage.setItem("royal-preloader-seen", "true");
     const onComplete = vi.fn();
     const { container } = render(<Preloader onComplete={onComplete} />);
     expect(onComplete).toHaveBeenCalledTimes(1);
     expect(container.querySelector("[data-preloader]")).not.toBeInTheDocument();
+
+    const replayResult = render(<Preloader replay />);
+    expect(
+      replayResult.container.querySelector("[data-preloader]"),
+    ).toBeInTheDocument();
+    replayResult.unmount();
     sessionStorage.removeItem("royal-preloader-seen");
+  });
+
+  it("keeps ScrollReveal content visible if GSAP animation initialization throws", () => {
+    setMotionPreference("standard");
+    const errSpy = vi.spyOn(console, "error").mockImplementation(() => {});
+    const from = vi.spyOn(gsap, "from").mockImplementation(() => {
+      throw new Error("GSAP init error");
+    });
+    render(
+      <MotionQualityContext.Provider value="full">
+        <ScrollReveal>
+          <p>Fallback readable copy</p>
+        </ScrollReveal>
+      </MotionQualityContext.Provider>,
+    );
+    expect(screen.getByText("Fallback readable copy")).toBeVisible();
+    from.mockRestore();
+    errSpy.mockRestore();
+  });
+
+  it("coordinates MotionProvider settings and system reduced-motion updates", () => {
+    let listener: (() => void) | undefined;
+    let matches = false;
+    const originalMatchMedia = window.matchMedia;
+    window.matchMedia = vi.fn().mockImplementation((query: string) => ({
+      matches: query.includes("prefers-reduced-motion") ? matches : false,
+      media: query,
+      onchange: null,
+      addListener: () => undefined,
+      removeListener: () => undefined,
+      addEventListener: (_event: string, cb: () => void) => {
+        if (query.includes("prefers-reduced-motion")) listener = cb;
+      },
+      removeEventListener: () => undefined,
+      dispatchEvent: () => false,
+    }));
+
+    function Probe() {
+      const settings = useMotionSettings();
+      const reduced = useReducedMotion();
+      return (
+        <output data-testid="probe">
+          {settings.motionPreference}|{String(reduced)}|{String(settings.ready)}
+        </output>
+      );
+    }
+
+    const { unmount } = render(
+      <MotionProvider>
+        <Probe />
+      </MotionProvider>,
+    );
+    expect(screen.getByTestId("probe")).toHaveTextContent(
+      "standard|false|true",
+    );
+
+    act(() => {
+      matches = true;
+      listener?.();
+    });
+    expect(screen.getByTestId("probe")).toHaveTextContent("standard|true|true");
+
+    unmount();
+    window.matchMedia = originalMatchMedia;
   });
 
   it("keeps reusable reveal content semantic and available in static markup", () => {
@@ -332,5 +428,209 @@ describe("Phase 1 UI primitives", () => {
     expect(result.current).toBe(false);
     unmount();
     vi.unstubAllGlobals();
+  });
+
+  it("renders original SP monogram and handles CinematicIntro Escape bypass and failure recovery", () => {
+    resetIntroDiagnostics();
+    const { container: monoContainer } = render(
+      <SpMonogram decorative={false} />,
+    );
+    expect(
+      monoContainer.querySelector('[role="img"][aria-label*="SP monogram"]'),
+    ).toBeInTheDocument();
+
+    const readyListener = vi.fn();
+    document.addEventListener("portfolio-intro-ready", readyListener);
+
+    const onComplete = vi.fn();
+    const { container: introContainer } = render(
+      <CinematicIntro replay onComplete={onComplete} />,
+    );
+    expect(
+      introContainer
+        .querySelector("[data-intro-name]")
+        ?.textContent?.replace(/\s+/g, ""),
+    ).toBe("SanchitPawar");
+    expect(screen.getByText("Independent Web Developer")).toBeInTheDocument();
+    expect(getScrollLockCount()).toBe(1);
+
+    fireEvent.keyDown(document, { key: "Escape" });
+    expect(onComplete).toHaveBeenCalledTimes(1);
+    expect(getScrollLockCount()).toBe(0);
+    expect(getIntroDiagnostics().state).toBe("interrupted");
+    expect(readyListener).toHaveBeenCalled();
+
+    resetIntroDiagnostics();
+    const errSpy = vi.spyOn(console, "error").mockImplementation(() => {});
+    const onFailComplete = vi.fn();
+    render(
+      <CinematicIntro replay simulateFailure onComplete={onFailComplete} />,
+    );
+    expect(onFailComplete).toHaveBeenCalledTimes(1);
+    expect(getScrollLockCount()).toBe(0);
+    expect(getIntroDiagnostics().state).toBe("failed");
+
+    errSpy.mockRestore();
+    document.removeEventListener("portfolio-intro-ready", readyListener);
+    sessionStorage.removeItem("royal-preloader-seen");
+    resetIntroDiagnostics();
+  });
+
+  it("safely builds intro timeline even when optional targets are absent", () => {
+    const emptyRoot = document.createElement("div");
+    const onReveal = vi.fn();
+    const onComplete = vi.fn();
+    const handle = createIntroTimeline({
+      root: emptyRoot,
+      compact: true,
+      onReveal,
+      onComplete,
+    });
+    expect(handle.timeline.labels).toHaveProperty("intro-start");
+    expect(handle.timeline.labels).toHaveProperty("logo-reveal");
+    expect(handle.timeline.labels).toHaveProperty("curtain-exit");
+    expect(handle.timeline.labels).toHaveProperty("hero-enter");
+    expect(handle.timeline.labels).toHaveProperty("intro-complete");
+    handle.cleanup();
+  });
+
+  it("renders HeroBackgroundFallback for static and animated mobile states", () => {
+    const { container: staticContainer } = render(
+      <HeroBackgroundFallback quality="static" />,
+    );
+    const staticFallback = staticContainer.querySelector(".scene-fallback");
+    expect(staticFallback).toHaveAttribute("data-quality", "static");
+    expect(staticFallback).not.toHaveClass("is-mobile-animated");
+    expect(
+      staticContainer.querySelector(".hero-particles-fallback"),
+    ).toBeInTheDocument();
+
+    const { container: mobileContainer } = render(
+      <HeroBackgroundFallback
+        quality="low"
+        animated
+        particlesEnabled={false}
+      />,
+    );
+    const mobileFallback = mobileContainer.querySelector(".scene-fallback");
+    expect(mobileFallback).toHaveAttribute("data-quality", "low");
+    expect(mobileFallback).toHaveClass("is-mobile-animated");
+    expect(
+      mobileContainer.querySelector(".hero-particles-fallback"),
+    ).not.toBeInTheDocument();
+  });
+
+  it("falls back cleanly in LiquidGoldScene when WebGL is unavailable or fails", () => {
+    const snapshots: HeroDiagnosticsSnapshot[] = [];
+    const { container } = render(
+      <LiquidGoldScene
+        quality="high"
+        simulateFailure
+        onDiagnostics={(snap) => snapshots.push(snap)}
+      />,
+    );
+    expect(
+      container.querySelector(
+        '[data-hero-rendering="fallback"] .scene-fallback',
+      ),
+    ).toBeInTheDocument();
+    expect(snapshots.at(-1)).toMatchObject({
+      webglAvailable: false,
+      shaderReady: false,
+    });
+  });
+
+  it("plays HeroAnimation entrance once and reverts SplitText cleanly on unmount", () => {
+    const preloader = document.createElement("div");
+    preloader.setAttribute("data-preloader", "");
+    document.body.appendChild(preloader);
+
+    const timelineSpy = vi.spyOn(gsap, "timeline");
+    const { unmount } = render(
+      <HeroAnimation>
+        <p data-hero-eyebrow>Sanchit Pawar</p>
+        <h1 data-hero-headline>Crafting Digital Experiences</h1>
+        <p data-hero-description>Developer portfolio</p>
+        <a data-hero-cta href="#projects">
+          Explore
+        </a>
+        <span data-hero-scroll>Scroll</span>
+      </HeroAnimation>,
+    );
+
+    expect(timelineSpy).not.toHaveBeenCalled();
+
+    act(() => {
+      document.dispatchEvent(new Event("portfolio-intro-ready"));
+    });
+    expect(timelineSpy).toHaveBeenCalledTimes(1);
+
+    act(() => {
+      document.dispatchEvent(new Event("portfolio-intro-ready"));
+    });
+    expect(timelineSpy).toHaveBeenCalledTimes(1);
+
+    act(() => {
+      document.dispatchEvent(new Event("portfolio-hero-replay"));
+    });
+    expect(timelineSpy).toHaveBeenCalledTimes(2);
+
+    unmount();
+    timelineSpy.mockRestore();
+    preloader.remove();
+  });
+
+  it("renders Phase A4 typography, media mask, SVG path, scrub, marquee, and sticky primitives safely without killing external triggers", () => {
+    const externalTrigger = ScrollTrigger.create({ start: 0, end: 100 });
+
+    const { unmount } = render(
+      <MotionPreview quality="reduced">
+        <KineticHeading
+          eyebrow="Selected"
+          title={
+            <>
+              Ideas Into <em>Experiences</em>
+            </>
+          }
+          description="Editorial typography check"
+        />
+        <ScrollTextHighlight>Legible scroll highlight text</ScrollTextHighlight>
+        <ScrollScrub>
+          <span>Scrub child</span>
+        </ScrollScrub>
+        <ImageMaskReveal direction="clip" tone="gold">
+          <span>Masked media</span>
+        </ImageMaskReveal>
+        <AnimatedPath variant="horizontal" selfAnimated />
+        <StickyStorytelling aside={<span>Aside</span>}>
+          <span>Main story</span>
+        </StickyStorytelling>
+        <VelocityMarquee
+          items={[{ id: "one", label: "WEB" }]}
+          containerClassName="intro-marquee"
+          trackClassName="intro-marquee-track"
+          itemClassName="intro-marquee-item"
+        />
+        <ScrollReveal preset="mask">
+          <span>Preset child</span>
+        </ScrollReveal>
+      </MotionPreview>,
+    );
+
+    expect(screen.getByText("Legible scroll highlight text")).toBeVisible();
+    expect(screen.getByText("Masked media")).toBeVisible();
+    expect(
+      document.querySelector('[data-animated-path="horizontal"]'),
+    ).toBeInTheDocument();
+    expect(
+      document.querySelector("[data-sticky-storytelling]"),
+    ).toBeInTheDocument();
+    expect(
+      document.querySelector(".intro-marquee-track.is-paused"),
+    ).toBeInTheDocument();
+
+    unmount();
+    expect(ScrollTrigger.getAll()).toContain(externalTrigger);
+    externalTrigger.kill();
   });
 });

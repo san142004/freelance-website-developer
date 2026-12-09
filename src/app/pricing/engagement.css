@@ -1,7 +1,6 @@
 .engagement-section {
   position: relative;
   isolation: isolate;
-  scroll-margin-top: 5rem;
   overflow-wrap: anywhere;
 }
 .engagement-intro {
@@ -185,7 +184,6 @@
   transform: scaleX(1);
 }
 .pricing-card {
-  scroll-margin-top: 6rem;
   padding: clamp(1rem, 2.7vw, 2.1rem);
   color: var(--color-text-secondary);
 }
@@ -271,7 +269,6 @@
 }
 .custom-quote,
 .pricing-chapter {
-  scroll-margin-top: 6rem;
   border-top: 1px solid var(--color-border-accent);
   margin-top: clamp(2rem, 5vw, 5rem);
   padding-top: clamp(1.35rem, 4vw, 3rem);

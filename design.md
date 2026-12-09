@@ -284,3 +284,8 @@ The homepage hero is a continuous Royal Black canvas with a Champagne Gold wave 
 Selected work uses a fluid two-line heading, content-sized project media, and a compact monogram for missing screenshots. On wide screens, fallback media and project details sit side by side. The skills grid uses three asymmetric pairs on desktop, two columns on tablet, and a single column on small screens. Each category has one heading and a distinct pattern. Technology badges use semantic Lucide symbols and a text fallback.
 
 The Selected Projects anchor keeps both lines below the header at 1366 by 480 and 1366 by 596. The published case studies currently render labeled placeholders where screenshot assets are absent. Chromium review captures are in the local temporary directory under portfolio-v2.
+
+## Phase A1 & A2 branding and anchor spacing
+
+- Anchor navigation uses a single `html { scroll-padding-top: calc(var(--header-height) + 1rem); }` offset without double `scroll-margin-top` stacking across sections or cards.
+- The Phase A2 opening features an original vector `SP` monogram (`src/components/branding/sp-monogram.tsx` and `public/branding/sp-monogram.svg`) with Royal Black (`#080808`) surfaces, Champagne Gold (`#806638 -> #C9A96E -> #F5E6C8 -> #C9A96E -> #806638`) gradient strokes, a soft metallic light sweep, `SANCHIT PAWAR` / `INDEPENDENT WEB DEVELOPER` editorial typography, decorative orbital rings on tablet/desktop (`hidden sm:block` on narrow screens), and a `1px` champagne-gold decorative rule.

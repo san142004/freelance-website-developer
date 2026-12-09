@@ -6,7 +6,7 @@ under active development.
 
 ## Current phase
 
-Phase 10 — Complete Performance Optimization, SEO, Security, Accessibility and Production Readiness (Technically Complete Locally; Release Blockers Documented).
+Phase A2 — Cinematic Opening, SP Monogram, and Coordinated Hero Entrance (Verified Locally; A1 & A2 Reports Published).
 
 ## Technology
 
@@ -163,7 +163,7 @@ The form shows unavailable when configuration is missing. A limiting service err
 
 ## Phase 9 Motion Lab
 
-Open `/dev/motion-lab` in development to preview the route curtain, simulated delay and cancellation, typography masks, static scene fallback, reusable scroll reveals, staggered reveals, and a scrub sample. Its diagnostics show the active motion preference, GSAP version and trigger count, approximate ticker rate, scroll progress/velocity/direction, Lenis/native engine, lock count, and page visibility; FPS is not GPU instrumentation. The preview is blocked in production. Use **Motion preference** in the fullscreen navigation menu to choose Standard, Reduced, or Off. The operating-system reduced-motion preference always takes priority.
+Open `/dev/motion-lab` in development to preview the Phase A2 cinematic opening (`Replay intro`, stage previews, desktop/mobile timing, interruption and failure simulations), route curtain, simulated delay and cancellation, typography masks, static scene fallback, reusable scroll reveals, staggered reveals, and a scrub sample. Its diagnostics show the active motion preference, GSAP readiness/version and trigger count, approximate ticker rate, scroll progress/velocity/direction, Lenis/native engine, lock count, intro lifecycle state/duration, and page visibility; FPS is not GPU instrumentation. The preview returns 404 in production. Use **Motion preference** in the fullscreen navigation menu to choose Standard, Reduced, or Off. The operating-system reduced-motion preference always takes priority.
 
 ## Phase 10 SEO, security, and verification reports
 

@@ -1,44 +1,26 @@
 "use client";
 
-import { useRef } from "react";
-import { useAnimationVisibility } from "@/hooks/use-animation-visibility";
-import { useReducedMotion } from "@/hooks/use-reduced-motion";
+import { VelocityMarquee } from "@/components/animations/typography/velocity-marquee";
 
 const phrases = [
-  "WEB DEVELOPMENT",
-  "CREATIVE DESIGN",
-  "DIGITAL EXPERIENCES",
-  "RESPONSIVE WEBSITES",
-  "FULL-STACK SOLUTIONS",
-];
+  { id: "web-dev", label: "WEB DEVELOPMENT" },
+  { id: "creative-design", label: "CREATIVE DESIGN" },
+  { id: "digital-exp", label: "DIGITAL EXPERIENCES" },
+  { id: "responsive-web", label: "RESPONSIVE WEBSITES" },
+  { id: "fullstack", label: "FULL-STACK SOLUTIONS" },
+] as const;
 
 export function IntroMarquee() {
-  const ref = useRef<HTMLDivElement>(null);
-  const visible = useAnimationVisibility(ref);
-  const reducedMotion = useReducedMotion();
-  const motionPaused = reducedMotion || !visible;
-  const repeatedPhrases = [...phrases, ...phrases];
-
   return (
-    <section
+    <VelocityMarquee
+      as="section"
       id="intro-marquee"
-      ref={ref}
-      className="intro-marquee overflow-hidden border-y border-border-accent bg-background"
-      aria-label="Areas of expertise"
-    >
-      <div
-        className={`intro-marquee-track ${motionPaused ? "is-paused" : ""}`}
-        aria-hidden="true"
-      >
-        {repeatedPhrases.map((phrase, index) => (
-          <span className="intro-marquee-item" key={`${phrase}-${index}`}>
-            {phrase}
-            <span className="intro-marquee-star" aria-hidden="true">
-              ✦
-            </span>
-          </span>
-        ))}
-      </div>
-    </section>
+      items={phrases}
+      ariaLabel="Areas of expertise"
+      containerClassName="intro-marquee overflow-hidden border-y border-border-accent bg-background"
+      trackClassName="intro-marquee-track"
+      itemClassName="intro-marquee-item"
+      starClassName="intro-marquee-star"
+    />
   );
 }

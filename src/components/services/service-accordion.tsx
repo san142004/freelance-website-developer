@@ -6,6 +6,7 @@ import { gsap, useGSAP } from "@/lib/animations/gsap";
 import { useReducedMotion } from "@/hooks/use-reduced-motion";
 import { useCardReveal } from "@/hooks/use-card-reveal";
 import { usePointerCapability } from "@/hooks/use-pointer-capability";
+import { scheduleScrollTriggerRefresh } from "@/lib/animations/scroll-config";
 import { HoverImagePreview } from "@/components/animations/hover-image-preview";
 import { ServiceCta } from "@/components/services/service-cta";
 import { ServiceDeliverables } from "@/components/services/service-deliverables";
@@ -78,6 +79,7 @@ export function ServiceAccordion({
   const toggle = (service: FreelanceService) => {
     setPreviewId(service.id);
     setExpandedId((current) => (current === service.id ? null : service.id));
+    window.setTimeout(() => scheduleScrollTriggerRefresh(), 320);
   };
 
   const previewService =

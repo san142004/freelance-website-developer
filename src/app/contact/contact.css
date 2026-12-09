@@ -1,7 +1,6 @@
 .contact-section {
   position: relative;
   isolation: isolate;
-  scroll-margin-top: 5rem;
   overflow-wrap: anywhere;
 }
 .contact-layout {

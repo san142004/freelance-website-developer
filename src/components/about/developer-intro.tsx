@@ -1,4 +1,8 @@
 import { ArrowUpRight, MapPin } from "lucide-react";
+import { ScrollReveal } from "@/components/animations/scroll/scroll-reveal";
+import { StaggerReveal } from "@/components/animations/scroll/scroll-stagger";
+import { AnimatedPath } from "@/components/animations/svg/animated-path";
+import { ScrollTextHighlight } from "@/components/animations/typography/scroll-text-highlight";
 import { profile } from "@/data/profile";
 
 export function DeveloperIntro() {
@@ -9,9 +13,9 @@ export function DeveloperIntro() {
           ? `${profile.developerName} · ${profile.professionalTitle}`
           : profile.professionalTitle}
       </p>
-      <p className="mt-5 text-body-large text-primary">
+      <ScrollTextHighlight className="mt-5">
         {profile.shortBiography}
-      </p>
+      </ScrollTextHighlight>
       {(profile.location || profile.githubUrl) && (
         <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-2 text-body-small text-secondary">
           {profile.location && (
@@ -34,25 +38,32 @@ export function DeveloperIntro() {
           )}
         </div>
       )}
-      <div className="mt-7">
-        <h3 className="h4">Background &amp; focus</h3>
-        <p className="mt-3 text-body text-secondary">
-          {profile.detailedBiography}
-        </p>
+      <div className="my-6" aria-hidden="true">
+        <AnimatedPath variant="horizontal" selfAnimated scrub />
       </div>
+      <ScrollReveal preset="editorial-up">
+        <div>
+          <h3 className="h4">Background &amp; focus</h3>
+          <p className="mt-3 text-body text-secondary">
+            {profile.detailedBiography}
+          </p>
+        </div>
+      </ScrollReveal>
       <div className="mt-7">
         <h3 className="h4">Areas of focus</h3>
-        <ul className="mt-3 grid gap-2 text-body text-secondary sm:grid-cols-2">
-          {profile.interests.map((interest) => (
-            <li key={interest} className="flex gap-3">
-              <span
-                aria-hidden="true"
-                className="mt-2 size-1.5 shrink-0 rotate-45 bg-accent"
-              />
-              {interest}
-            </li>
-          ))}
-        </ul>
+        <StaggerReveal cardPreset="editorial">
+          <ul className="mt-3 grid gap-2 text-body text-secondary sm:grid-cols-2">
+            {profile.interests.map((interest) => (
+              <li key={interest} className="flex gap-3">
+                <span
+                  aria-hidden="true"
+                  className="mt-2 size-1.5 shrink-0 rotate-45 bg-accent"
+                />
+                {interest}
+              </li>
+            ))}
+          </ul>
+        </StaggerReveal>
       </div>
     </div>
   );

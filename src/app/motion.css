@@ -191,7 +191,8 @@
 [data-orbital-paused] .orbital-ring {
   animation-play-state: paused;
 }
-body:has([data-route-transition]) [data-motion-cursor] {
+body:has([data-route-transition]) [data-motion-cursor],
+body:has([data-preloader]:not([data-intro-complete])) [data-motion-cursor] {
   visibility: hidden;
 }
 .scroll-storytelling {
@@ -248,9 +249,21 @@ html[data-motion-preference="off"] *::after {
 }
 .intro-name {
   font:
-    600 clamp(1.5rem, 4vw, 2.7rem)/1.2 var(--font-display),
+    600 clamp(1.35rem, 3.8vw, 2.55rem) / 1.2 var(--font-display),
     Georgia,
     serif;
+  letter-spacing: clamp(0.1em, 0.25vw, 0.22em);
+  text-transform: uppercase;
+}
+.intro-metallic-sweep {
+  background: linear-gradient(
+    108deg,
+    transparent 18%,
+    rgb(201 169 110 / 0.22) 40%,
+    rgb(245 230 200 / 0.56) 50%,
+    rgb(201 169 110 / 0.22) 60%,
+    transparent 82%
+  );
 }
 .intro-line {
   width: clamp(6rem, 24vw, 17rem);
@@ -258,4 +271,9 @@ html[data-motion-preference="off"] *::after {
   margin-top: 1.25rem;
   transform-origin: left;
   background: var(--metallic-gold);
+}
+@media (max-height: 540px) {
+  [data-intro-motto] {
+    display: none;
+  }
 }

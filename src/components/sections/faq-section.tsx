@@ -1,6 +1,8 @@
 import { SectionBackground } from "@/components/animations/section-background";
 import Link from "next/link";
-import { TextReveal } from "@/components/animations/text-reveal";
+import { CharacterReveal } from "@/components/animations/typography/character-reveal";
+import { LineReveal } from "@/components/animations/typography/line-reveal";
+import { WordReveal } from "@/components/animations/typography/word-reveal";
 import { FaqFilter } from "@/components/faq/faq-filter";
 import { Container } from "@/components/layout/Container";
 import { Section } from "@/components/layout/Section";
@@ -16,13 +18,15 @@ export function FaqSection() {
       <SectionBackground variant="faq" />
       <Container className="faq-layout">
         <header>
-          <p className="eyebrow">Frequently Asked Questions</p>
-          <TextReveal as="h2" className="project-display">
+          <CharacterReveal as="p" className="eyebrow" once>
+            Frequently Asked Questions
+          </CharacterReveal>
+          <LineReveal as="h2" className="project-display" masked once>
             Your Questions <em>Answered</em>
-          </TextReveal>
-          <p className="project-lede">
+          </LineReveal>
+          <WordReveal as="p" className="project-lede" once>
             What to expect before, during and after a website project.
-          </p>
+          </WordReveal>
           <Link className="project-action" href="/contact">
             Ask about your project
           </Link>

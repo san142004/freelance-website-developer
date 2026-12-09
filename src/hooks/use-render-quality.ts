@@ -1,23 +1,37 @@
 "use client";
 
-import { useState } from "react";
+import { useSyncExternalStore } from "react";
+import { useReducedMotion } from "@/hooks/use-reduced-motion";
 
 export type RenderQuality = "high" | "medium" | "low" | "static";
 
+const smallScreenQuery = "(max-width: 768px)";
+
+function subscribe(callback: () => void) {
+  const media = window.matchMedia(smallScreenQuery);
+  media.addEventListener("change", callback);
+  return () => media.removeEventListener("change", callback);
+}
+
+function getDetectedQuality(): Exclude<RenderQuality, "static"> {
+  const smallScreen = window.matchMedia(smallScreenQuery).matches;
+  const memory = (navigator as Navigator & { deviceMemory?: number })
+    .deviceMemory;
+  if (smallScreen || (memory !== undefined && memory <= 4)) return "low";
+  return "high";
+}
+
+const getServerQuality = () => "medium" as const;
+
 export function useRenderQuality(forcedQuality?: RenderQuality): RenderQuality {
-  const [quality] = useState<RenderQuality>(() => {
-    if (typeof window === "undefined") return "medium";
-    const reduceMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)",
-    ).matches;
-    const smallScreen = window.matchMedia("(max-width: 768px)").matches;
-    const memory = (navigator as Navigator & { deviceMemory?: number })
-      .deviceMemory;
+  const detected = useSyncExternalStore(
+    subscribe,
+    getDetectedQuality,
+    getServerQuality,
+  );
+  const reducedMotion = useReducedMotion();
 
-    if (reduceMotion) return "static";
-    if (smallScreen || (memory && memory <= 4)) return "low";
-    return "high";
-  });
-
-  return forcedQuality ?? quality;
+  if (forcedQuality) return forcedQuality;
+  if (reducedMotion) return "static";
+  return detected;
 }

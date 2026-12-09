@@ -318,3 +318,10 @@ The hero dynamically loads a small Three.js renderer with one material, one mesh
 - `ScrollReveal` and `StaggerReveal` use component-scoped `useGSAP` contexts. Their content remains present and readable when motion is disabled or the device uses the minimal tier.
 - The Motion Lab remains development-only and reports the active preference, scroll engine, lock count, scroll sample, GSAP version, and active trigger count.
 - When `NEXT_PUBLIC_SITE_URL` is unset, root metadata uses an explicit localhost base to avoid Next.js metadata warnings. Production still requires the approved HTTPS origin.
+
+## Phase A2 opening architecture
+
+- `src/components/branding/sp-monogram.tsx` and `public/branding/sp-monogram.svg` provide the vector SP monogram asset.
+- `src/lib/animations/intro-controller.ts` owns intro eligibility (`navigate`, `reload`, `back_forward`, reduced motion, session state), lifecycle states (`idle` through `completed`/`skipped`/`interrupted`/`failed`), and subscriber diagnostics.
+- `src/components/animations/intro/` (`cinematic-intro.tsx`, `intro-curtain.tsx`, `intro-monogram.tsx`, `metallic-sweep.tsx`, `intro-name.tsx`, `intro-gold-line.tsx`, `intro-timeline.ts`) implements the modular opening sequence, re-exported via `src/components/animations/preloader.tsx` so `RootLayout` remains a Server Component.
+- `HeroAnimation` (`src/components/animations/hero-animation.tsx`) coordinates `.site-header` logo/nav/action entrances with the homepage hero sequence upon `portfolio-intro-ready`.

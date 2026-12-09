@@ -38,7 +38,9 @@ export function Header() {
         }`}
       >
         <div className="mx-auto flex h-[var(--header-content-height)] w-[calc(100%-32px)] max-w-[1440px] items-center justify-between gap-4 sm:w-[calc(100%-64px)] lg:w-[calc(100%-96px)]">
-          <BrandLogo compact />
+          <div data-header-logo>
+            <BrandLogo compact />
+          </div>
           <nav
             aria-label="Primary section navigation"
             className="hidden items-center gap-6 lg:flex"
@@ -47,6 +49,7 @@ export function Header() {
               <Link
                 key={item.href}
                 href={item.href}
+                data-header-nav-item
                 className="text-xs font-medium tracking-[0.14em] text-secondary uppercase transition-colors hover:text-accent-light"
               >
                 {item.label}
@@ -54,17 +57,20 @@ export function Header() {
             ))}
           </nav>
           <div className="flex items-center gap-2 sm:gap-4">
-            <MagneticButton strength={8}>
-              <Link
-                href="/contact"
-                className="hidden min-h-11 items-center rounded-sm border border-border-interactive px-5 text-sm font-semibold text-accent-light md:inline-flex"
-              >
-                Start a Project
-              </Link>
-            </MagneticButton>
+            <div data-header-action>
+              <MagneticButton strength={8}>
+                <Link
+                  href="/contact"
+                  className="hidden min-h-11 items-center rounded-sm border border-border-interactive px-5 text-sm font-semibold text-accent-light md:inline-flex"
+                >
+                  Start a Project
+                </Link>
+              </MagneticButton>
+            </div>
             <button
               ref={triggerRef}
               type="button"
+              data-header-action
               className="grid size-12 place-items-center rounded-full border border-border-subtle text-primary"
               aria-expanded={menuOpen}
               aria-haspopup="dialog"

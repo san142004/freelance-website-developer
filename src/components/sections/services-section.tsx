@@ -6,6 +6,8 @@ import { Section } from "@/components/layout/Section";
 import { SectionHeading } from "@/components/layout/SectionHeading";
 import { ServiceAccordion } from "@/components/services/service-accordion";
 import { FlowingLines } from "@/components/animations/flowing-lines";
+import { AnimatedPath } from "@/components/animations/svg/animated-path";
+import { WordReveal } from "@/components/animations/typography/word-reveal";
 
 export function ServicesSection() {
   return (
@@ -26,12 +28,15 @@ export function ServicesSection() {
             }
             level={2}
           />
-          <p className="max-w-lg text-body text-secondary">
+          <WordReveal as="p" className="max-w-lg text-body text-secondary" once>
             Modern, responsive and interactive web experiences, shaped around
             your business goals.
-          </p>
+          </WordReveal>
         </div>
-        <div className="mt-12 lg:mt-16">
+        <div className="mt-8" aria-hidden="true">
+          <AnimatedPath variant="horizontal" selfAnimated once />
+        </div>
+        <div className="mt-10 lg:mt-14">
           <ServiceAccordion services={publishedServices} compact />
         </div>
         <Link className="service-index-link" href="/services">

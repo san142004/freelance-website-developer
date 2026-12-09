@@ -133,6 +133,7 @@ export function FullscreenMenu({
       role="dialog"
       aria-modal="true"
       aria-label="Site menu"
+      data-lenis-prevent
       className="fixed inset-0 z-[80] min-h-dvh overflow-y-auto bg-background"
     >
       <div className="mx-auto flex min-h-dvh w-[calc(100%-32px)] max-w-[1440px] flex-col py-4 sm:w-[calc(100%-64px)] lg:w-[calc(100%-96px)]">

@@ -17,6 +17,17 @@ export const motionTokens = {
     standard: 0.07,
     editorial: 0.1,
   },
+  distance: {
+    small: 12,
+    standard: 24,
+    large: 40,
+  },
+  tilt: {
+    maxDegrees: 4,
+  },
+  scale: {
+    subtleImage: 1.045,
+  },
   ease: {
     hover: "power2.out",
     entrance: "power3.out",

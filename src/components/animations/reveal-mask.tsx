@@ -1,30 +1,20 @@
 import type { ReactNode } from "react";
-import { ImageReveal } from "./image-reveal";
+import { ImageMaskReveal } from "@/components/animations/media/image-mask-reveal";
 
 export function RevealMask({
   children,
   direction = "vertical",
   tone = "dark",
+  once = true,
 }: {
   children: ReactNode;
-  direction?: "vertical" | "horizontal";
+  direction?: "vertical" | "horizontal" | "clip";
   tone?: "dark" | "gold";
+  once?: boolean;
 }) {
   return (
-    <ImageReveal direction={direction}>
-      <div className="relative overflow-hidden">
-        <div data-image-media>{children}</div>
-        <div
-          data-image-mask
-          className={`project-reveal-mask reveal-mask--${tone} reveal-mask--${direction}`}
-          aria-hidden="true"
-        />
-        <span
-          data-image-frame
-          className="pointer-events-none absolute inset-x-0 bottom-0 h-px bg-accent-dark"
-          aria-hidden="true"
-        />
-      </div>
-    </ImageReveal>
+    <ImageMaskReveal direction={direction} tone={tone} once={once}>
+      {children}
+    </ImageMaskReveal>
   );
 }

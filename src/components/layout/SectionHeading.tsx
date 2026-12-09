@@ -1,8 +1,10 @@
 "use client";
 
 import type { ReactNode } from "react";
+import { CharacterReveal } from "@/components/animations/typography/character-reveal";
+import { LineReveal } from "@/components/animations/typography/line-reveal";
+import { WordReveal } from "@/components/animations/typography/word-reveal";
 import { cn } from "@/lib/utils";
-import { TextReveal } from "@/components/animations/text-reveal";
 
 type SectionHeadingProps = {
   eyebrow?: string;
@@ -32,20 +34,24 @@ export function SectionHeading({
         className,
       )}
     >
-      {eyebrow ? <p className="eyebrow">{eyebrow}</p> : null}
-      <TextReveal
+      {eyebrow ? (
+        <CharacterReveal as="p" className="eyebrow" once>
+          {eyebrow}
+        </CharacterReveal>
+      ) : null}
+      <LineReveal
         as={Heading}
-        type="lines"
         reveal="scroll"
+        masked
         once
-        duration={0.8}
-        stagger={0.055}
-        className={cn("mt-4", headingClass)}
+        className={cn(eyebrow ? "mt-4" : undefined, headingClass)}
       >
         {title}
-      </TextReveal>
+      </LineReveal>
       {description ? (
-        <p className="mt-5 max-w-2xl text-body text-secondary">{description}</p>
+        <WordReveal as="p" className="mt-5 max-w-2xl text-body text-secondary">
+          {description}
+        </WordReveal>
       ) : null}
     </header>
   );

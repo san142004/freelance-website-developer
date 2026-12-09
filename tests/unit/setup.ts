@@ -26,6 +26,7 @@ afterEach(() => {
 });
 
 afterAll(async () => {
+  await new Promise((resolve) => setTimeout(resolve, 60));
   const { gsap, ScrollTrigger } = await import("@/lib/animations/gsap");
   ScrollTrigger.disable();
   gsap.ticker.sleep();

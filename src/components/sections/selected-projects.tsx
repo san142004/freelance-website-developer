@@ -5,6 +5,10 @@ import type { Project } from "@/types/project";
 import { getFeaturedProjects } from "@/lib/projects/queries";
 import { Container } from "@/components/layout/Container";
 import { HorizontalScroll } from "@/components/animations/horizontal-scroll";
+import { CharacterReveal } from "@/components/animations/typography/character-reveal";
+import { LineReveal } from "@/components/animations/typography/line-reveal";
+import { WordReveal } from "@/components/animations/typography/word-reveal";
+import { AnimatedPath } from "@/components/animations/svg/animated-path";
 import { ProjectCard } from "@/components/projects/project-card";
 
 export function SelectedProjects({
@@ -28,22 +32,25 @@ export function SelectedProjects({
       <SectionBackground variant="projects" staticMotion={staticPreview} />
       <Container className="relative">
         <div className="project-intro">
-          <div>
-            <p className="eyebrow">
+          <div className="min-w-0">
+            <CharacterReveal as="p" className="eyebrow" once>
               {staticPreview ? "Static motion alternative" : "Selected works"}
-            </p>
-            <h2
+            </CharacterReveal>
+            <LineReveal
+              as="h2"
               id={headingId}
               className="project-display selected-projects-heading"
+              masked={!staticPreview}
+              once
             >
               Ideas Into <em>Experiences</em>
-            </h2>
+            </LineReveal>
           </div>
           {projects.length > 0 && (
-            <p className="text-secondary">
+            <WordReveal as="p" className="text-secondary" once>
               A selection of digital experiences built with creativity,
               precision and purpose.
-            </p>
+            </WordReveal>
           )}
         </div>
         {projects.length ? (
@@ -64,7 +71,10 @@ export function SelectedProjects({
             Project case studies are currently being prepared for publication.
           </p>
         )}
-        <Link className="project-action mt-8" href="/projects">
+        <div className="mt-8" aria-hidden="true">
+          <AnimatedPath variant="horizontal" selfAnimated once />
+        </div>
+        <Link className="project-action mt-6" href="/projects">
           View All Projects <ArrowUpRight size={18} aria-hidden="true" />
         </Link>
       </Container>

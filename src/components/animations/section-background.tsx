@@ -81,19 +81,32 @@ export function SectionBackground({
         duration: 0.6,
         ease: "power2.out",
       });
+      let cachedBounds: DOMRect | null = null;
+      const enter = () => {
+        cachedBounds = section.getBoundingClientRect();
+      };
       const move = (event: PointerEvent) => {
         if (event.pointerType !== "mouse") return;
-        const bounds = section.getBoundingClientRect();
-        x(((event.clientX - bounds.left) / bounds.width - 0.5) * 48);
-        y(((event.clientY - bounds.top) / bounds.height - 0.5) * 40);
+        const bounds = (cachedBounds ??= section.getBoundingClientRect());
+        x(
+          ((event.clientX - bounds.left) / Math.max(1, bounds.width) - 0.5) *
+            48,
+        );
+        y(
+          ((event.clientY - bounds.top) / Math.max(1, bounds.height) - 0.5) *
+            40,
+        );
       };
       const reset = () => {
+        cachedBounds = null;
         x(0);
         y(0);
       };
+      section.addEventListener("pointerenter", enter);
       section.addEventListener("pointermove", move);
       section.addEventListener("pointerleave", reset);
       return () => {
+        section.removeEventListener("pointerenter", enter);
         section.removeEventListener("pointermove", move);
         section.removeEventListener("pointerleave", reset);
       };

@@ -1,5 +1,9 @@
 import { ContactBackground } from "@/components/animations/contact-background";
-import { AdvancedTextReveal as TextReveal } from "@/components/animations/advanced-text-reveal";
+import { ScrollReveal } from "@/components/animations/scroll/scroll-reveal";
+import { AnimatedPath } from "@/components/animations/svg/animated-path";
+import { CharacterReveal } from "@/components/animations/typography/character-reveal";
+import { LineReveal } from "@/components/animations/typography/line-reveal";
+import { WordReveal } from "@/components/animations/typography/word-reveal";
 import { ContactInfo } from "@/components/contact/contact-info";
 import { InquiryForm } from "@/components/contact/inquiry-form";
 import { Container } from "@/components/layout/Container";
@@ -16,19 +20,28 @@ export function ContactSection() {
       <ContactBackground />
       <Container className="contact-layout">
         <header>
-          <p className="eyebrow">Get in Touch</p>
+          <CharacterReveal as="p" className="eyebrow" once>
+            Get in Touch
+          </CharacterReveal>
           <div id="home-contact-heading">
-            <TextReveal as="h2" className="project-display">
+            <LineReveal as="h2" className="project-display" masked once>
               Create Something <em>Exceptional</em>
-            </TextReveal>
+            </LineReveal>
           </div>
-          <p className="project-lede">
+          <WordReveal as="p" className="project-lede" once>
             Share your goals, scope, and budget to start a conversation about
             your website.
-          </p>
-          <ContactInfo config={getPublicContact()} />
+          </WordReveal>
+          <div className="my-6" aria-hidden="true">
+            <AnimatedPath variant="horizontal" selfAnimated once />
+          </div>
+          <ScrollReveal preset="editorial-up">
+            <ContactInfo config={getPublicContact()} />
+          </ScrollReveal>
         </header>
-        <InquiryForm source="home" />
+        <ScrollReveal preset="scale" delay={0.08}>
+          <InquiryForm source="home" />
+        </ScrollReveal>
       </Container>
     </Section>
   );

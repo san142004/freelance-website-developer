@@ -166,6 +166,17 @@ export function getScrollSample() {
   return sample;
 }
 
+export function getSectionScrollProgress(
+  element: Element,
+  viewportHeight = typeof window === "undefined" ? 0 : window.innerHeight,
+) {
+  if (!Number.isFinite(viewportHeight) || viewportHeight <= 0) return 0;
+  const rect = element.getBoundingClientRect();
+  const totalTravel = viewportHeight + rect.height;
+  if (!Number.isFinite(totalTravel) || totalTravel <= 0) return 0;
+  return normalizeScrollProgress(viewportHeight - rect.top, totalTravel);
+}
+
 export function setScrollEngine(engine: ScrollEngine) {
   scrollEngine = engine;
 }

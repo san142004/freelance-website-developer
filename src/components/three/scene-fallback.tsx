@@ -1,16 +1,22 @@
 import type { RenderQuality } from "@/hooks/use-render-quality";
+import { HeroBackgroundFallback } from "@/components/animations/hero/hero-background-fallback";
 
 type SceneFallbackProps = {
   quality: RenderQuality;
+  animated?: boolean;
+  particlesEnabled?: boolean;
 };
 
-export function SceneFallback({ quality }: SceneFallbackProps) {
+export function SceneFallback({
+  quality,
+  animated = false,
+  particlesEnabled = true,
+}: SceneFallbackProps) {
   return (
-    <div
-      className="scene-fallback"
-      data-quality={quality}
-      role="presentation"
-      aria-hidden="true"
-    ></div>
+    <HeroBackgroundFallback
+      quality={quality}
+      animated={animated}
+      particlesEnabled={particlesEnabled}
+    />
   );
 }

@@ -7,6 +7,7 @@ import type { Project } from "@/types/project";
 import { useCardReveal } from "@/hooks/use-card-reveal";
 import { ProjectHover } from "@/components/animations/project-hover";
 import { ProjectImageReveal } from "@/components/animations/project-image-reveal";
+import { ImageParallax } from "@/components/animations/media/image-parallax";
 import { TechnologyIcon } from "@/components/skills/technology-icon";
 import { ProjectMockup } from "./project-mockup";
 
@@ -42,13 +43,15 @@ export function ProjectCard({
             aria-label={`View case study for ${project.title}`}
             className="project-card-media"
           >
-            <ProjectMockup
-              image={project.cover}
-              mobile={project.mobile?.[0]}
-              variant={project.mockup}
-              title={project.title}
-              category={project.category}
-            />
+            <ImageParallax distance={10} disabled={horizontal}>
+              <ProjectMockup
+                image={project.cover}
+                mobile={project.mobile?.[0]}
+                variant={project.mockup}
+                title={project.title}
+                category={project.category}
+              />
+            </ImageParallax>
           </Link>
         </ProjectImageReveal>
         <div className="project-card-info">

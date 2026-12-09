@@ -2,7 +2,7 @@
 
 ## Advanced Animation Research Program — Phase A0–A11
 
-**Current status: Phase A1 implementation complete; final verification in progress.** Phase A0 remains partial because direct browser review of most Awwwards-linked live sites was blocked; the limitation and evidence are recorded in `docs/animation-research/`.
+**Current status: Phase A1 and Phase A2 complete and verified locally.** Phase A0 remains partial because direct browser review of most Awwwards-linked live sites was blocked; the limitation and evidence are recorded in `docs/animation-research/`.
 
 ### Phase A0 — Awwwards and GSAP Advanced Animation Research
 
@@ -17,7 +17,7 @@
 
 ## Phase A1 — Motion Foundation
 
-**Status: Implementation complete; final full-suite verification in progress.**
+**Status: Complete and verified locally**
 
 - [x] Add one application-level motion provider with persisted Standard, Reduced, and Off preferences; system reduced motion remains authoritative.
 - [x] Coordinate one Lenis instance with one GSAP ticker, ScrollTrigger updates, native-scroll fallback, layout refresh, and fixed-header-aware scrolling.
@@ -27,8 +27,20 @@
 - [x] Add scoped `ScrollReveal` and `StaggerReveal` primitives and extend the development-only Motion Lab diagnostics/examples.
 - [x] Fix the verified Next.js metadata warning by explicitly setting the metadata base for local builds.
 - [x] Add focused unit and browser coverage for preferences, system precedence, scroll samples, locks, visibility cleanup, and mobile menu focus.
-- [ ] Complete the full Chrome E2E run and final production build, then record results in `reports/animation-research/11-animation-foundation.md`.
-- [ ] Update the A1 handoff with final checks and stop before A2; do not deploy.
+- [x] Complete the full Chrome E2E run and final production build, then record results in `reports/animation-research/11-animation-foundation.md`.
+- [x] Update the A1 handoff with final checks and stop before A2; do not deploy.
+
+## Phase A2 — Cinematic Website Opening, SP Monogram & Hero Coordination
+
+**Status: Complete and verified locally**
+
+- [x] Create original vector `SP` monogram (`src/components/branding/sp-monogram.tsx` and `public/branding/sp-monogram.svg`).
+- [x] Implement modular cinematic intro components (`src/components/animations/intro/`) with Royal Black curtain, metallic gold sweep, desktop orbital geometry, `Sanchit Pawar` (`SplitText` `tag: "span"`), `Independent Web Developer` label, and decorative champagne-gold rule.
+- [x] Implement `src/lib/animations/intro-controller.ts` lifecycle states, fresh-load/reload eligibility, bfcache/internal-navigation exclusion, `Escape` bypass, scroll-lock ownership, and `3200ms` fail-safe recovery.
+- [x] Coordinate `.site-header` navbar and `HeroAnimation` entrances on `portfolio-intro-ready`.
+- [x] Extend `/dev/motion-lab` with Phase A2 stage previews, desktop/mobile timing mode, interruption/failure simulations, and intro diagnostics.
+- [x] Pass lint, strict TypeScript, Prettier, 77 unit tests, 56 Chrome E2E tests, production build (32/32), production route smoke check, and visual inspection (`artifacts/phase-a1-a2/`).
+- [x] Record evidence in `reports/animation-research/12-cinematic-opening.md` and stop before Phase A3; do not deploy.
 
 ## Phase 11 — Cinematic Opening and Scroll Storytelling
 

@@ -8,7 +8,6 @@
   padding-block: clamp(7.5rem, 15vw, 12rem) clamp(4rem, 9vw, 9rem);
 }
 .project-section {
-  scroll-margin-top: 5rem;
   padding-block: clamp(4rem, 9vw, 9rem);
 }
 .project-contours {

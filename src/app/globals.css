@@ -278,6 +278,15 @@
   padding-block: 0.02em;
 }
 
+.text-reveal-line-mask {
+  display: block;
+  overflow-clip-margin: 0.16em;
+  padding-block: 0.05em;
+  margin-block: -0.05em;
+  padding-inline-end: 0.16em;
+  margin-inline-end: -0.16em;
+}
+
 :root {
   --header-content-height: 4rem;
   --header-height: calc(
@@ -327,8 +336,48 @@
 .hero-shade {
   z-index: -2;
   background:
-    linear-gradient(90deg, var(--color-background), transparent 78%),
-    linear-gradient(0deg, var(--color-background), transparent 22%);
+    linear-gradient(90deg, var(--color-background) 4%, transparent 78%),
+    linear-gradient(0deg, var(--color-background) 2%, transparent 26%);
+}
+.hero-spotlight {
+  --hero-spot-x: 76;
+  --hero-spot-y: 62;
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse 46% 42% at calc(var(--hero-spot-x) * 1%)
+      calc(var(--hero-spot-y) * 1%),
+    rgb(201 169 110 / 0.14),
+    rgb(128 102 56 / 0.05) 42%,
+    transparent 74%
+  );
+  transition: opacity 280ms ease;
+}
+.hero-cta-primary,
+.hero-cta-secondary {
+  position: relative;
+  transition:
+    border-color 240ms ease,
+    background-color 240ms ease,
+    box-shadow 240ms ease,
+    transform 240ms ease;
+}
+.hero-cta-arrow {
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+@media (hover: hover) and (pointer: fine) {
+  .hero-cta-primary:hover {
+    background-color: var(--color-accent-hover);
+    box-shadow: 0 10px 30px rgb(201 169 110 / 0.16);
+  }
+  .hero-cta-primary:hover .hero-cta-arrow {
+    transform: translateX(3px);
+  }
+  .hero-cta-secondary:hover {
+    border-color: var(--color-accent);
+    background-color: rgb(201 169 110 / 0.07);
+  }
 }
 .hero-grain {
   z-index: -1;
@@ -474,9 +523,11 @@
 }
 
 .scene-fallback {
+  position: relative;
   width: 100%;
   height: 100%;
   min-height: 100%;
+  overflow: hidden;
   background:
     radial-gradient(ellipse at 86% 64%, #80663855, transparent 55%),
     repeating-radial-gradient(
@@ -487,6 +538,42 @@
       transparent 22px 34px
     );
   mask-image: radial-gradient(ellipse at 86% 70%, #000 7%, transparent 68%);
+}
+.hero-fallback-waves,
+.hero-particles-fallback {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.hero-fallback-waves path {
+  fill: none;
+  stroke: var(--color-accent);
+  stroke-width: 0.9;
+  stroke-opacity: 0.32;
+  vector-effect: non-scaling-stroke;
+}
+.hero-fallback-waves path:nth-child(2) {
+  stroke: var(--color-accent-light);
+  stroke-opacity: 0.24;
+}
+.hero-fallback-waves path:nth-child(3) {
+  stroke: var(--color-accent-dark);
+  stroke-opacity: 0.38;
+}
+.scene-fallback.is-mobile-animated .hero-fallback-waves {
+  animation: hero-fallback-drift 14s ease-in-out infinite alternate;
+}
+@keyframes hero-fallback-drift {
+  from {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.88;
+  }
+  to {
+    transform: translate3d(-12px, -8px, 0) scale(1.03);
+    opacity: 1;
+  }
 }
 
 .technology-marquee {
@@ -931,7 +1018,6 @@
 
 .service-card-wrap {
   min-width: 0;
-  scroll-margin-top: 108px;
 }
 
 .animated-border {
@@ -1033,7 +1119,6 @@
   margin-top: 72px;
   border-top: 1px solid var(--color-border-accent);
   padding-top: 38px;
-  scroll-margin-top: 110px;
 }
 
 .services-reduced-preview {

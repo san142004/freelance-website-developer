@@ -2,35 +2,38 @@
 
 import { useRef } from "react";
 import { gsap, useGSAP } from "@/lib/animations/gsap";
+import { motionTokens } from "@/lib/animations/motion-tokens";
 import { skillCategories } from "@/data/skills";
 import { SkillCard } from "@/components/skills/skill-card";
-import { useReducedMotion } from "@/hooks/use-reduced-motion";
+import { useMotionQuality } from "@/hooks/use-motion-quality";
 
 export function SkillGrid() {
   const ref = useRef<HTMLDivElement>(null);
-  const reducedMotion = useReducedMotion();
+  const quality = useMotionQuality();
 
   useGSAP(
     () => {
-      if (!ref.current || reducedMotion) return;
+      if (!ref.current || quality === "minimal" || quality === "reduced")
+        return;
       const cards = ref.current.querySelectorAll("[data-skill-card]");
-      const timeline = gsap.timeline({
+      if (!cards.length) return;
+      gsap.from(cards, {
+        y: quality === "full" ? 20 : 12,
+        scale: quality === "full" ? 0.97 : 0.985,
+        immediateRender: false,
+        opacity: 0.48,
+        duration: motionTokens.duration.cardReveal,
+        stagger: motionTokens.stagger.small,
+        ease: motionTokens.ease.entrance,
+        clearProps: "transform,opacity",
         scrollTrigger: {
           trigger: ref.current,
-          start: "top 82%",
+          start: "top 84%",
           once: true,
         },
       });
-      timeline.from(cards, {
-        y: 16,
-        immediateRender: false,
-        opacity: 0.58,
-        duration: 0.8,
-        stagger: 0.07,
-        ease: "power3.out",
-      });
     },
-    { scope: ref, dependencies: [reducedMotion], revertOnUpdate: true },
+    { scope: ref, dependencies: [quality], revertOnUpdate: true },
   );
 
   return (

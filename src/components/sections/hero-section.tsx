@@ -11,6 +11,8 @@ import {
 import { useMotionQuality } from "@/hooks/use-motion-quality";
 import { useReducedMotion } from "@/hooks/use-reduced-motion";
 import { HeroAnimation } from "@/components/animations/hero-animation";
+import { HeroParallax } from "@/components/animations/hero/hero-parallax";
+import { HeroSpotlight } from "@/components/animations/hero/hero-spotlight";
 import { MagneticButton } from "@/components/animations/magnetic-button";
 import { ScrollIndicator } from "@/components/animations/scroll-indicator";
 import { SceneFallback } from "@/components/three/scene-fallback";
@@ -64,24 +66,45 @@ export function HeroSection({
     getIntroSnapshot,
     getServerIntroSnapshot,
   );
+  const useAnimatedMobileFallback =
+    !forcedQuality && motionQuality === "minimal" && !reducedMotion;
 
   return (
     <HeroAnimation>
       <section className="hero-section" aria-labelledby="hero-heading">
         <div data-hero-visual className="hero-visual" aria-hidden="true">
-          {!introReady || quality === "static" || reducedMotion ? (
-            <SceneFallback quality="static" />
-          ) : (
-            <HeroCanvas
-              quality={quality}
-              liquidEnabled={liquidEnabled}
-              spotlightEnabled={spotlightEnabled}
-              particlesEnabled={
-                particlesEnabled &&
-                (motionQuality === "full" || !!forcedQuality)
-              }
-            />
-          )}
+          <HeroParallax className="h-full w-full">
+            {!introReady || quality === "static" || reducedMotion ? (
+              <SceneFallback
+                quality={
+                  reducedMotion
+                    ? "static"
+                    : useAnimatedMobileFallback
+                      ? "low"
+                      : "static"
+                }
+                animated={useAnimatedMobileFallback}
+                particlesEnabled={particlesEnabled && !reducedMotion}
+              />
+            ) : (
+              <HeroCanvas
+                quality={quality}
+                liquidEnabled={liquidEnabled}
+                spotlightEnabled={spotlightEnabled}
+                particlesEnabled={
+                  particlesEnabled &&
+                  (motionQuality === "full" || !!forcedQuality)
+                }
+              />
+            )}
+          </HeroParallax>
+          <HeroSpotlight
+            enabled={
+              spotlightEnabled &&
+              !reducedMotion &&
+              (motionQuality === "full" || !!forcedQuality)
+            }
+          />
         </div>
         <div className="hero-shade" aria-hidden="true" />
         <div
@@ -113,17 +136,21 @@ export function HeroSection({
                 <Link
                   data-hero-cta
                   href="/contact"
-                  className="inline-flex min-h-12 items-center justify-center gap-2 rounded-sm border border-border-accent bg-accent px-6 text-sm font-semibold text-background"
+                  className="hero-cta-primary inline-flex min-h-12 items-center justify-center gap-2 rounded-sm border border-border-accent bg-accent px-6 text-sm font-semibold text-background"
                 >
                   Start a Project
-                  <ArrowRight size={16} aria-hidden="true" />
+                  <ArrowRight
+                    size={16}
+                    aria-hidden="true"
+                    className="hero-cta-arrow"
+                  />
                 </Link>
               </MagneticButton>
               <MagneticButton strength={8}>
                 <Link
                   data-hero-cta
                   href="/#projects"
-                  className="inline-flex min-h-12 items-center justify-center rounded-sm border border-border-interactive px-6 text-sm font-semibold text-accent-light"
+                  className="hero-cta-secondary inline-flex min-h-12 items-center justify-center rounded-sm border border-border-interactive px-6 text-sm font-semibold text-accent-light"
                 >
                   Explore My Work
                 </Link>

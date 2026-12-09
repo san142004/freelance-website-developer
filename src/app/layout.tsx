@@ -52,7 +52,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${cormorant.variable} ${manrope.variable} h-full antialiased`}
     >
-      <body id="site-top" tabIndex={-1} className="min-h-full flex flex-col">
+      <body
+        id="site-top"
+        tabIndex={-1}
+        className="min-h-full flex flex-col"
+        suppressHydrationWarning
+      >
         <a className="skip-link" href="#main-content">
           Skip to main content
         </a>
